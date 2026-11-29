@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parser comparison PDF viewer</title>
+<style>
+  :root{color-scheme:dark;font:14px system-ui,sans-serif;background:#34434a;color:#e2e9eb}
+  *{box-sizing:border-box}html,body{height:100%;margin:0}#pages{height:100%;overflow:auto;padding:12px;scrollbar-gutter:stable}
+  .page{position:relative;margin:0 auto 16px;background:white;box-shadow:0 2px 10px #0008;transform-origin:top center}
+  .page img{display:block;width:100%;height:auto}.overlay{position:absolute;inset:0;pointer-events:none}
+  .region{position:absolute;border:2px solid var(--color);background:color-mix(in srgb,var(--color) 8%,transparent)}
+  .region.figure{border-style:dashed}.region span{position:absolute;left:-2px;top:-2px;transform:translateY(-100%);max-width:190px;padding:1px 4px;background:var(--color);color:#101719;font:700 9px ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .page-number{position:absolute;right:4px;top:4px;padding:2px 5px;background:#142226cc;color:white;font-size:11px;z-index:4}
+  #loading{padding:1rem;color:#dbe5e7}.region[hidden]{display:none}
+</style></head><body><div id="pages"><div id="loading">Loading comparison pages…</div></div>
+<script>
+const params=new URLSearchParams(location.search);const side=params.get('side')||'source';const annotated=side==='comparison';
+const host=document.getElementById('pages');let pages=[];let zoom=100;let syncing=false;let frame=0;let enabled=new Set();
+function boxStyle(box,width,height){return{left:`${box[0]/width*100}%`,top:`${box[1]/height*100}%`,width:`${(box[2]-box[0])/width*100}%`,height:`${(box[3]-box[1])/height*100}%`}}
+function applyZoom(){for(const page of host.querySelectorAll('.page'))page.style.width=`${zoom}%`}
+function applyParsers(){for(const box of host.querySelectorAll('.region'))box.hidden=!enabled.has(box.dataset.parser)}
+async function load(){const response=await fetch('/api/compare',{cache:'no-store'});if(!response.ok)throw Error(`Comparison failed (${response.status})`);const data=await response.json();pages=data.pages;enabled=new Set(data.parsers.filter(row=>row.status==='completed').map(row=>row.id));host.textContent='';
+  for(const row of pages){const page=document.createElement('article');page.className='page';page.dataset.page=row.page;page.style.aspectRatio=`${row.width}/${row.height}`;page.innerHTML=`<span class="page-number">PDF page ${row.page}</span><img loading="lazy" src="${row.source}" alt="PDF page ${row.page}"><div class="overlay"></div>`;
+    if(annotated){const overlay=page.querySelector('.overlay');for(const mark of row.boxes){const box=document.createElement('div');box.className=`region ${mark.kind}`;box.dataset.parser=mark.parser;box.style.setProperty('--color',mark.color);Object.assign(box.style,boxStyle(mark.bbox,row.width,row.height));box.title=`${mark.parser_label} ${mark.kind}: ${mark.evidence}`;box.innerHTML=`<span>${mark.parser_label} · ${mark.kind}</span>`;overlay.append(box)}}host.append(page)}applyZoom();applyParsers();parent.postMessage({type:'compare-viewer-ready',side,pageCount:pages.length},location.origin)}
+function position(){const viewport=host.getBoundingClientRect();let chosen=host.querySelector('.page');for(const page of host.querySelectorAll('.page')){const rect=page.getBoundingClientRect();if(rect.bottom>viewport.top+8){chosen=page;break}}if(!chosen)return null;const rect=chosen.getBoundingClientRect();return{page:Number(chosen.dataset.page),ratio:Math.max(0,Math.min(1,(viewport.top-rect.top)/rect.height))}}
+function go(page,ratio=0){const target=host.querySelector(`[data-page="${Math.max(1,Math.min(pages.length,Number(page)||1))}"]`);if(!target)return;syncing=true;host.scrollTop=Math.max(0,target.offsetTop+Number(ratio||0)*target.offsetHeight);setTimeout(()=>syncing=false,180);const value=position();if(value)parent.postMessage({type:'compare-viewer-page',side,...value},location.origin)}
+host.addEventListener('scroll',()=>{if(syncing)return;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const value=position();if(value)parent.postMessage({type:'compare-viewer-scroll',side,...value},location.origin)})},{passive:true});
+addEventListener('message',event=>{if(event.origin!==location.origin)return;const data=event.data||{};if(data.type==='compare-viewer-zoom'&&data.side===side){zoom=Math.max(50,Math.min(220,Number(data.zoom)||100));applyZoom()}if(data.type==='compare-viewer-sync'&&data.side===side)go(data.page,data.ratio);if(data.type==='compare-viewer-page'&&data.side===side)go(data.page,0);if(data.type==='compare-viewer-parsers'&&side==='comparison'){enabled=new Set(data.parsers||[]);applyParsers()}if(data.type==='compare-viewer-reload'){load().catch(showError)}});
+function showError(error){host.innerHTML=`<div id="loading">${String(error.message||error)}</div>`}
+load().catch(showError);
+</script></body></html>

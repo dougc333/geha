@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00516",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    78
+  ],
+  "page_start": 78,
+  "page_end": 78,
+  "section": "More Personal Computing",
+  "section_path": [
+    "More Personal Computing"
+  ],
+  "content_types": [
+    "table"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 78,
+      "bbox": [
+        38.189,
+        516.383,
+        556.222,
+        599.07
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        0
+      ],
+      "content_type": "table",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "78": [
+      38.189,
+      516.383,
+      556.222,
+      599.07
+    ]
+  },
+  "text_sha256": "20cebb4f2a3ccadf8254b30c2e7cf319233257e04042778798933007a268d229",
+  "text": "United States (a), 2026 = $ 170,794. United States (a), 2025 = $ 144,546. United States (a), 2024 = $ 124,704. Other countries, 2026 = 161,045. Other countries, 2025 = 137,178. Other countries, 2024 = 120,418. Total, 2026 = $ 331,839. Total, 2025 = $ 281,724. Total, 2024 = $ 245,122",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00516.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk is from the geographic revenue table in Note 18 – Segment Information and Geographic Data of Microsoft's fiscal year 2026 annual report, showing revenue by major geographic area for fiscal years 2026, 2025, and 2024.",
+  "contextual_retrieval_text": "This chunk is from the geographic revenue table in Note 18 – Segment Information and Geographic Data of Microsoft's fiscal year 2026 annual report, showing revenue by major geographic area for fiscal years 2026, 2025, and 2024.\n\nUnited States (a), 2026 = $ 170,794. United States (a), 2025 = $ 144,546. United States (a), 2024 = $ 124,704. Other countries, 2026 = 161,045. Other countries, 2025 = 137,178. Other countries, 2024 = 120,418. Total, 2026 = $ 331,839. Total, 2025 = $ 281,724. Total, 2024 = $ 245,122",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:48:39.937066+00:00",
+  "usage": {
+    "prompt_tokens": 55760,
+    "completion_tokens": 52,
+    "total_tokens": 55812,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55760,
+      "completion_tokens": 52,
+      "total_tokens": 55812,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:48:38.744633+00:00",
+  "seconds": 1.1921,
+  "cost": {
+    "available": true,
+    "usd": 0.00047693,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nUnited States (a), 2026 = $ 170,794. United States (a), 2025 = $ 144,546. United States (a), 2024 = $ 124,704. Other countries, 2026 = 161,045. Other countries, 2025 = 137,178. Other countries, 2024 = 120,418. Total, 2026 = $ 331,839. Total, 2025 = $ 281,724. Total, 2024 = $ 245,122\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

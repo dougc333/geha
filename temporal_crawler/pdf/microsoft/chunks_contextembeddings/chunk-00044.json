@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00044",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    6
+  ],
+  "page_start": 6,
+  "page_end": 6,
+  "section": "Our responsibility",
+  "section_path": [
+    "Our responsibility"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 6,
+      "bbox": [
+        39.0,
+        706.81,
+        555.072,
+        728.023
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        187
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "6": [
+      39.0,
+      706.81,
+      555.072,
+      728.023
+    ]
+  },
+  "text_sha256": "182f3af6f717ed999b24b5270479e29a1a71cf7a3f2e27a303b894dbd2e7fa27",
+  "text": "At Microsoft, we take this responsibility seriously. We have long believed that we do well when the world around us does well, and that our permission to operate must be earned every day.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00044.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the \"Our responsibility\" section of the CEO's shareholder letter in Microsoft's Annual Report 2026, following the discussion of the company's \"why,\" \"what,\" and \"how.\" It introduces Microsoft's stance on responsibility and trust as Super Intelligence moves toward broad adoption.",
+  "contextual_retrieval_text": "This chunk appears in the \"Our responsibility\" section of the CEO's shareholder letter in Microsoft's Annual Report 2026, following the discussion of the company's \"why,\" \"what,\" and \"how.\" It introduces Microsoft's stance on responsibility and trust as Super Intelligence moves toward broad adoption.\n\nAt Microsoft, we take this responsibility seriously. We have long believed that we do well when the world around us does well, and that our permission to operate must be earned every day.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:18:34.986745+00:00",
+  "usage": {
+    "prompt_tokens": 55680,
+    "completion_tokens": 60,
+    "total_tokens": 55740,
+    "cached_tokens": 55508,
+    "provider": {
+      "prompt_tokens": 55680,
+      "completion_tokens": 60,
+      "total_tokens": 55740,
+      "prompt_tokens_details": {
+        "cached_tokens": 55508
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55508,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:18:33.908968+00:00",
+  "seconds": 1.0775,
+  "cost": {
+    "available": true,
+    "usd": 0.00045665,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nAt Microsoft, we take this responsibility seriously. We have long believed that we do well when the world around us does well, and that our permission to operate must be earned every day.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

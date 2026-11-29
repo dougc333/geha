@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00409",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    61
+  ],
+  "page_start": 61,
+  "page_end": 61,
+  "section": "Activision Blizzard, Inc.",
+  "section_path": [
+    "Activision Blizzard, Inc."
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 61,
+      "bbox": [
+        39.0,
+        423.011,
+        555.044,
+        468.224
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        391
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "61": [
+      39.0,
+      423.011,
+      555.044,
+      468.224
+    ]
+  },
+  "text_sha256": "cb2442db7a3166486d5f1568cf23d4104f78df80e0c5e4c0e1c957c9e038554c",
+  "text": "The measurement periods for the valuation of assets acquired and liabilities assumed end as soon as information on the facts and circumstances that existed as of the acquisition dates becomes available, but do not exceed 12 months. Adjustments in purchase price allocations may require a change in the amounts allocated to goodwill during the periods in which the adjustments are determined.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00409.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the Notes to Financial Statements, in the discussion of goodwill following the Activision Blizzard business combination disclosure (Note 7 - Business Combinations). It addresses purchase price allocation measurement periods and goodwill adjustments for fiscal year 2026.",
+  "contextual_retrieval_text": "This chunk appears in the Notes to Financial Statements, in the discussion of goodwill following the Activision Blizzard business combination disclosure (Note 7 - Business Combinations). It addresses purchase price allocation measurement periods and goodwill adjustments for fiscal year 2026.\n\nThe measurement periods for the valuation of assets acquired and liabilities assumed end as soon as information on the facts and circumstances that existed as of the acquisition dates becomes available, but do not exceed 12 months. Adjustments in purchase price allocations may require a change in the amounts allocated to goodwill during the periods in which the adjustments are determined.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:46:21.516188+00:00",
+  "usage": {
+    "prompt_tokens": 55709,
+    "completion_tokens": 50,
+    "total_tokens": 55759,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55709,
+      "completion_tokens": 50,
+      "total_tokens": 55759,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:46:19.779145+00:00",
+  "seconds": 1.7367,
+  "cost": {
+    "available": true,
+    "usd": 0.00045923,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nThe measurement periods for the valuation of assets acquired and liabilities assumed end as soon as information on the facts and circumstances that existed as of the acquisition dates becomes available, but do not exceed 12 months. Adjustments in purchase price allocations may require a change in the amounts allocated to goodwill during the periods in which the adjustments are determined.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}
