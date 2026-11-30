@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00103",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    15
+  ],
+  "page_start": 15,
+  "page_end": 15,
+  "section": "Dynamics Products and Cloud Services",
+  "section_path": [
+    "Dynamics Products and Cloud Services"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 15,
+      "bbox": [
+        39.0,
+        365.01,
+        555.123,
+        446.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        680
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "15": [
+      39.0,
+      365.01,
+      555.123,
+      446.223
+    ]
+  },
+  "text_sha256": "aa2e68cc33f601e4c3bc0a3a6a2fa1c7496f8fa6a9d3b9c6c57197ed8a2c9b96",
+  "text": "Dynamics provides cloud-based and on-premises business solutions for financial management, enterprise resource planning (\"ERP\"), customer relationship management (\"CRM\"), and supply chain management, as well as agentic AI and other low code application development platforms, for small and medium businesses, large organizations, and divisions of global enterprises. Dynamics revenue is driven by the number of users licensed and applications consumed, expansion of average revenue per user, and the continued shift to Dynamics 365, a unified set of cloudbased intelligent business applications, including our low code development platforms, such as Power Apps and Power Automate.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00103.json",
+  "context_status": "completed",
+  "retrieval_context": "In the Business section of Microsoft's Annual Report 2026, under the \"Productivity and Business Processes\" operating segment description, this chunk describes the Dynamics products and cloud services offering.",
+  "contextual_retrieval_text": "In the Business section of Microsoft's Annual Report 2026, under the \"Productivity and Business Processes\" operating segment description, this chunk describes the Dynamics products and cloud services offering.\n\nDynamics provides cloud-based and on-premises business solutions for financial management, enterprise resource planning (\"ERP\"), customer relationship management (\"CRM\"), and supply chain management, as well as agentic AI and other low code application development platforms, for small and medium businesses, large organizations, and divisions of global enterprises. Dynamics revenue is driven by the number of users licensed and applications consumed, expansion of average revenue per user, and the continued shift to Dynamics 365, a unified set of cloudbased intelligent business applications, including our low code development platforms, such as Power Apps and Power Automate.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:39:38.844254+00:00",
+  "usage": {
+    "prompt_tokens": 55760,
+    "completion_tokens": 38,
+    "total_tokens": 55798,
+    "cached_tokens": 55508,
+    "provider": {
+      "prompt_tokens": 55760,
+      "completion_tokens": 38,
+      "total_tokens": 55798,
+      "prompt_tokens_details": {
+        "cached_tokens": 55508
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55508,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:39:38.016770+00:00",
+  "seconds": 0.8269,
+  "cost": {
+    "available": true,
+    "usd": 0.00045425,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nDynamics provides cloud-based and on-premises business solutions for financial management, enterprise resource planning (\"ERP\"), customer relationship management (\"CRM\"), and supply chain management, as well as agentic AI and other low code application development platforms, for small and medium businesses, large organizations, and divisions of global enterprises. Dynamics revenue is driven by the number of users licensed and applications consumed, expansion of average revenue per user, and the continued shift to Dynamics 365, a unified set of cloudbased intelligent business applications, including our low code development platforms, such as Power Apps and Power Automate.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

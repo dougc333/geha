@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Original and contextual chunk</title>
+  <style>
+    :root{font:16px system-ui,sans-serif;color:#e2e9eb;background:#1c2a2e;--muted:#a7b7b9;--accent:#88dac5;--line:#40565b}
+    *{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+    section{display:flex;flex-direction:column;min-height:0;border-bottom:1px solid var(--line)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .7rem;background:#152023;border-bottom:1px solid var(--line)}
+    h1{font-size:.88rem;margin:0}small{color:var(--muted)}.status{color:var(--accent)}
+    .text{flex:1;overflow:auto;padding:1rem 1.1rem;white-space:pre-wrap;line-height:1.48;overflow-wrap:anywhere}
+    .empty{color:var(--muted);font-style:italic}.context{background:#223236}.original{background:#1c2a2e}
+  </style>
+</head>
+<body>
+  <section><header><h1>Original chunk</h1><small id="original-meta">Waiting for PDF scroll…</small></header><div id="original" class="text original empty">Select a PDF page to load its first chunk.</div></section>
+  <section><header><h1>Contextual chunk</h1><small id="context-meta" class="status">Unprocessed</small></header><div id="context" class="text context empty">This chunk has not been contextualized yet.</div></section>
+  <script>
+    let current = 0;
+    async function show(number) {
+      if (!number || number === current) return;
+      current = number;
+      const response = await fetch(`/api/contextassy/chunks/${number}`, {cache:'no-store'});
+      if (!response.ok) return;
+      const row = await response.json();
+      document.getElementById('original-meta').textContent = `Chunk ${String(number).padStart(5,'0')} · page ${row.pages.join(', ')}${row.section ? ` · ${row.section}` : ''}`;
+      const original = document.getElementById('original');
+      original.textContent = row.text;
+      original.classList.remove('empty');
+      const context = document.getElementById('context');
+      const meta = document.getElementById('context-meta');
+      meta.textContent = row.context_status === 'completed' ? `Completed · ${row.context_model.split('/').at(-1)}` : row.context_status;
+      if (row.contextual_retrieval_text) {
+        context.textContent = row.contextual_retrieval_text;
+        context.classList.remove('empty');
+      } else {
+        context.textContent = row.context_status === 'processing' ? 'Fireworks is processing this chunk…' :
+          row.context_status === 'failed' ? `Processing failed: ${row.error}` : 'This chunk has not been contextualized yet.';
+        context.classList.add('empty');
+      }
+      original.scrollTop = 0; context.scrollTop = 0;
+    }
+    addEventListener('message', event => {
+      if (event.origin !== location.origin) return;
+      if (event.data?.type === 'context-viewer-select') show(Number(event.data.chunk));
+      if (event.data?.type === 'context-viewer-zoom') document.documentElement.style.fontSize = `${Math.max(60, Math.min(220, Number(event.data.zoom)))}%`;
+      if (event.data?.type === 'context-viewer-refresh') { const n=current; current=0; show(n); }
+    });
+    parent.postMessage({type:'context-viewer-ready'}, location.origin);
+  </script>
+</body>
+</html>
