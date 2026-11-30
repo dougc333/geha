@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00246",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    34
+  ],
+  "page_start": 34,
+  "page_end": 34,
+  "section": "Contractual Obligations",
+  "section_path": [
+    "Contractual Obligations"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 34,
+      "bbox": [
+        39.0,
+        288.011,
+        400.453,
+        297.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        82
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "34": [
+      39.0,
+      288.011,
+      400.453,
+      297.223
+    ]
+  },
+  "text_sha256": "1bec17c2112a8653d2ed186e4d711bcc4110fef6339a1b74aa8838ef74e4d261",
+  "text": "(b) Refer to Note 6 - Property and Equipment of the Notes to Financial Statements.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00246.json",
+  "context_status": "completed",
+  "retrieval_context": "In the Annual Report 2026, within the \"Material Cash Requirements and Other Obligations\" section of MD&A, this footnote accompanies the contractual obligations table for fiscal year 2026 and cross-references Note 6 on Property and Equipment.",
+  "contextual_retrieval_text": "In the Annual Report 2026, within the \"Material Cash Requirements and Other Obligations\" section of MD&A, this footnote accompanies the contractual obligations table for fiscal year 2026 and cross-references Note 6 on Property and Equipment.\n\n(b) Refer to Note 6 - Property and Equipment of the Notes to Financial Statements.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:42:36.555790+00:00",
+  "usage": {
+    "prompt_tokens": 55661,
+    "completion_tokens": 50,
+    "total_tokens": 55711,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55661,
+      "completion_tokens": 50,
+      "total_tokens": 55711,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:42:35.301648+00:00",
+  "seconds": 1.2538,
+  "cost": {
+    "available": true,
+    "usd": 0.00044483,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\n(b) Refer to Note 6 - Property and Equipment of the Notes to Financial Statements.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00189",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    27
+  ],
+  "page_start": 27,
+  "page_end": 27,
+  "section": "Fiscal Year 2026 Compared with Fiscal Year 2025",
+  "section_path": [
+    "Fiscal Year 2026 Compared with Fiscal Year 2025"
+  ],
+  "content_types": [
+    "list_item"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 27,
+      "bbox": [
+        64.0,
+        119.61,
+        555.0,
+        140.823
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        190
+      ],
+      "content_type": "list_item",
+      "item_index": 0
+    },
+    {
+      "page": 27,
+      "bbox": [
+        64.0,
+        149.81,
+        555.035,
+        183.023
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        221
+      ],
+      "content_type": "list_item",
+      "item_index": 1
+    }
+  ],
+  "page_bounds": {
+    "27": [
+      64.0,
+      119.61,
+      555.035,
+      183.023
+    ]
+  },
+  "text_sha256": "ad410c36919777e0cc746c8befef3a1ad7cc9f2357056ddc3547413035c2d9aa",
+  "text": "- Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.\n- Microsoft Cloud gross margin percentage decreased to 66% driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365 Commercial cloud.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00189.json",
+  "context_status": "completed",
+  "retrieval_context": "In the Management's Discussion and Analysis, under \"Fiscal Year 2026 Compared with Fiscal Year 2025,\" this chunk follows the summary results of operations and explains the drivers of gross margin percentage changes for fiscal year 2026.",
+  "contextual_retrieval_text": "In the Management's Discussion and Analysis, under \"Fiscal Year 2026 Compared with Fiscal Year 2025,\" this chunk follows the summary results of operations and explains the drivers of gross margin percentage changes for fiscal year 2026.\n\n- Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.\n- Microsoft Cloud gross margin percentage decreased to 66% driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365 Commercial cloud.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:41:29.246039+00:00",
+  "usage": {
+    "prompt_tokens": 55712,
+    "completion_tokens": 49,
+    "total_tokens": 55761,
+    "cached_tokens": 55510,
+    "provider": {
+      "prompt_tokens": 55712,
+      "completion_tokens": 49,
+      "total_tokens": 55761,
+      "prompt_tokens_details": {
+        "cached_tokens": 55510
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55510,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:41:28.323855+00:00",
+  "seconds": 0.9219,
+  "cost": {
+    "available": true,
+    "usd": 0.00045246,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\n- Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.\n- Microsoft Cloud gross margin percentage decreased to 66% driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365 Commercial cloud.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00083",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    12
+  ],
+  "page_start": 12,
+  "page_end": 12,
+  "section": "What We Offer",
+  "section_path": [
+    "What We Offer"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 12,
+      "bbox": [
+        39.0,
+        564.111,
+        555.113,
+        585.323
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        180
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "12": [
+      39.0,
+      564.111,
+      555.113,
+      585.323
+    ]
+  },
+  "text_sha256": "dbf6b29ca5c136af06011f673df787acf224f0018f9a34306b5c5fe86ba4df60",
+  "text": "Founded in 1975, we develop and support software, services, devices, and solutions that deliver new value for customers and help people and businesses realize their full potential.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00083.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the \"Business\" section of Microsoft's Annual Report 2026, within the \"General\" subsection describing the company's offerings. It provides the company's founding year and a general description of its products and services.",
+  "contextual_retrieval_text": "This chunk appears in the \"Business\" section of Microsoft's Annual Report 2026, within the \"General\" subsection describing the company's offerings. It provides the company's founding year and a general description of its products and services.\n\nFounded in 1975, we develop and support software, services, devices, and solutions that deliver new value for customers and help people and businesses realize their full potential.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:19:19.639304+00:00",
+  "usage": {
+    "prompt_tokens": 55677,
+    "completion_tokens": 48,
+    "total_tokens": 55725,
+    "cached_tokens": 55508,
+    "provider": {
+      "prompt_tokens": 55677,
+      "completion_tokens": 48,
+      "total_tokens": 55725,
+      "prompt_tokens_details": {
+        "cached_tokens": 55508
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55508,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:19:18.740660+00:00",
+  "seconds": 0.8982,
+  "cost": {
+    "available": true,
+    "usd": 0.00044135,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nFounded in 1975, we develop and support software, services, devices, and solutions that deliver new value for customers and help people and businesses realize their full potential.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00427",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    63
+  ],
+  "page_start": 63,
+  "page_end": 63,
+  "section": "NOTE 10 - DEBT",
+  "section_path": [
+    "NOTE 10 - DEBT"
+  ],
+  "content_types": [
+    "table"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 63,
+      "bbox": [
+        38.169,
+        593.827,
+        556.462,
+        726.338
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        0
+      ],
+      "content_type": "table",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "63": [
+      38.169,
+      593.827,
+      556.462,
+      726.338
+    ]
+  },
+  "text_sha256": "1c3cc125b82b165ab15c3cf95178cf6d27c4357aaef17afed0046ce2d7eabdff",
+  "text": "(In millions), 1 = . Year Ending June 30,, 1 = . 2027, 1 = $ 9,250. 2028, 1 = 0. 2029, 1 = 2,001. 2030, 1 = 0. 2031, 1 = 500. Thereafter, 1 = 34,385. Total, 1 = $ 46,136",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00427.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk is the long-term debt maturities table from Note 10 – Debt in the Notes to Financial Statements of Microsoft's fiscal year 2026 annual report. It lists principal payments due by fiscal year as of June 30, 2026.",
+  "contextual_retrieval_text": "This chunk is the long-term debt maturities table from Note 10 – Debt in the Notes to Financial Statements of Microsoft's fiscal year 2026 annual report. It lists principal payments due by fiscal year as of June 30, 2026.\n\n(In millions), 1 = . Year Ending June 30,, 1 = . 2027, 1 = $ 9,250. 2028, 1 = 0. 2029, 1 = 2,001. 2030, 1 = 0. 2031, 1 = 500. Thereafter, 1 = 34,385. Total, 1 = $ 46,136",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:46:46.545887+00:00",
+  "usage": {
+    "prompt_tokens": 55736,
+    "completion_tokens": 52,
+    "total_tokens": 55788,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55736,
+      "completion_tokens": 52,
+      "total_tokens": 55788,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:46:45.317094+00:00",
+  "seconds": 1.2284,
+  "cost": {
+    "available": true,
+    "usd": 0.00046973,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\n(In millions), 1 = . Year Ending June 30,, 1 = . 2027, 1 = $ 9,250. 2028, 1 = 0. 2029, 1 = 2,001. 2030, 1 = 0. 2031, 1 = 500. Thereafter, 1 = 34,385. Total, 1 = $ 46,136\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

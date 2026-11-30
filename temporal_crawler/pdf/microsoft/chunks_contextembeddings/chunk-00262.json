@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00262",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    36
+  ],
+  "page_start": 36,
+  "page_end": 36,
+  "section": "Measurement and Impairment of Investment Securities",
+  "section_path": [
+    "Measurement and Impairment of Investment Securities"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 36,
+      "bbox": [
+        39.0,
+        252.91,
+        555.27,
+        358.123
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        987
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "36": [
+      39.0,
+      252.91,
+      555.27,
+      358.123
+    ]
+  },
+  "text_sha256": "283bc52692f8f1fb071be6a96663399bfc4a7a427ee7b6aa1965763f3d52771f",
+  "text": "For equity investments accounted for under the measurement alternative, we evaluate whether observable changes in price have occurred in orderly transactions for identical or similar investments of the same issuer. This determination requires judgment in evaluating whether transactions are orderly and whether the securities are comparable, including consideration of the rights and preferences of the securities, investor composition, and other relevant facts and circumstances. Equity investments without readily determinable fair values are written down to fair value if a qualitative assessment indicates that the investment is impaired and the fair value of the investment is less than carrying value. We perform a qualitative assessment on a periodic basis. We are required to estimate the fair value of the investment to determine the amount of the impairment loss. Once an investment is determined to be impaired, an impairment charge is recorded in other income (expense), net.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00262.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the \"Critical Accounting Estimates\" section of Microsoft's FY2026 Annual Report, within the \"Measurement and Impairment of Investment Securities\" subsection. It follows the discussion of debt investment impairments and precedes the \"Goodwill\" subsection.",
+  "contextual_retrieval_text": "This chunk appears in the \"Critical Accounting Estimates\" section of Microsoft's FY2026 Annual Report, within the \"Measurement and Impairment of Investment Securities\" subsection. It follows the discussion of debt investment impairments and precedes the \"Goodwill\" subsection.\n\nFor equity investments accounted for under the measurement alternative, we evaluate whether observable changes in price have occurred in orderly transactions for identical or similar investments of the same issuer. This determination requires judgment in evaluating whether transactions are orderly and whether the securities are comparable, including consideration of the rights and preferences of the securities, investor composition, and other relevant facts and circumstances. Equity investments without readily determinable fair values are written down to fair value if a qualitative assessment indicates that the investment is impaired and the fair value of the investment is less than carrying value. We perform a qualitative assessment on a periodic basis. We are required to estimate the fair value of the investment to determine the amount of the impairment loss. Once an investment is determined to be impaired, an impairment charge is recorded in other income (expense), net.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:43:03.707126+00:00",
+  "usage": {
+    "prompt_tokens": 55803,
+    "completion_tokens": 52,
+    "total_tokens": 55855,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55803,
+      "completion_tokens": 52,
+      "total_tokens": 55855,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:43:02.004695+00:00",
+  "seconds": 1.7019,
+  "cost": {
+    "available": true,
+    "usd": 0.00048983,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nFor equity investments accounted for under the measurement alternative, we evaluate whether observable changes in price have occurred in orderly transactions for identical or similar investments of the same issuer. This determination requires judgment in evaluating whether transactions are orderly and whether the securities are comparable, including consideration of the rights and preferences of the securities, investor composition, and other relevant facts and circumstances. Equity investments without readily determinable fair values are written down to fair value if a qualitative assessment indicates that the investment is impaired and the fair value of the investment is less than carrying value. We perform a qualitative assessment on a periodic basis. We are required to estimate the fair value of the investment to determine the amount of the impairment loss. Once an investment is determined to be impaired, an impairment charge is recorded in other income (expense), net.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

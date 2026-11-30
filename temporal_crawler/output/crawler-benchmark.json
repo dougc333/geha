@@ -1,0 +1,20 @@
+[
+  {
+    "workflow": "sec-crawl-threads-1-cae763a41c",
+    "config": "threads-1",
+    "slots": 1,
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "workflow": "sec-crawl-threads-2-72d88e30b2",
+    "config": "threads-2",
+    "slots": 2,
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "workflow": "sec-crawl-processes-2-b3f7508eba",
+    "config": "processes-2",
+    "slots": 2,
+    "error": "_RemoteTraceback: \n\"\"\"\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/dc/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/process.py\", line 220, in _sendback_result\n    result_queue.put(_ResultItem(work_id, result=result,\n  File \"/Users/dc/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py\", line 393, in put\n    obj = _ForkingPickler.dumps(obj)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/dc/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/reduction.py\", line 51, in dumps\n    cls(buf, protocol).dump(obj)\nTypeError: cannot pickle 'BufferedReader' instances\n\"\"\""
+  }
+]

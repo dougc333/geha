@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00116",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    16,
+    17
+  ],
+  "page_start": 16,
+  "page_end": 17,
+  "section": "Competition",
+  "section_path": [
+    "Competition"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 16,
+      "bbox": [
+        39.0,
+        695.01,
+        555.142,
+        728.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        343
+      ],
+      "content_type": "text",
+      "item_index": 0
+    },
+    {
+      "page": 17,
+      "bbox": [
+        39.0,
+        77.01,
+        555.317,
+        146.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        344,
+        990
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "16": [
+      39.0,
+      695.01,
+      555.142,
+      728.223
+    ],
+    "17": [
+      39.0,
+      77.01,
+      555.317,
+      146.223
+    ]
+  },
+  "text_sha256": "30e18afbe8464f43f05471e4f48ba456d1a6ae9180875f2269667fc404541c0a",
+  "text": "Azure faces diverse competition from cloud service providers and open-source offerings. Azure's competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure, and the ability to run at a scale that meets the needs of businesses of all sizes and complexities. Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners. Our Azure Security offerings include our cloud security solution and our security information and event management solution, which compete with providers in the cybersecurity and cloud security space. We believe our cloud's global scale, coupled with our broad portfolio of identity and security solutions, allows us to effectively solve complex cybersecurity challenges for our customers and differentiates us from the competition.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00116.json",
+  "context_status": "completed",
+  "retrieval_context": "In the \"Business\" section of Microsoft's Annual Report 2026, under the \"Intelligent Cloud\" operating segment, the \"Competition\" subsection describes Azure's competitive landscape. It covers cloud service providers, AI offerings, and security solutions.",
+  "contextual_retrieval_text": "In the \"Business\" section of Microsoft's Annual Report 2026, under the \"Intelligent Cloud\" operating segment, the \"Competition\" subsection describes Azure's competitive landscape. It covers cloud service providers, AI offerings, and security solutions.\n\nAzure faces diverse competition from cloud service providers and open-source offerings. Azure's competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure, and the ability to run at a scale that meets the needs of businesses of all sizes and complexities. Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners. Our Azure Security offerings include our cloud security solution and our security information and event management solution, which compete with providers in the cybersecurity and cloud security space. We believe our cloud's global scale, coupled with our broad portfolio of identity and security solutions, allows us to effectively solve complex cybersecurity challenges for our customers and differentiates us from the competition.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:39:51.995579+00:00",
+  "usage": {
+    "prompt_tokens": 55808,
+    "completion_tokens": 51,
+    "total_tokens": 55859,
+    "cached_tokens": 55508,
+    "provider": {
+      "prompt_tokens": 55808,
+      "completion_tokens": 51,
+      "total_tokens": 55859,
+      "prompt_tokens_details": {
+        "cached_tokens": 55508
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55508,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:39:50.794902+00:00",
+  "seconds": 1.2003,
+  "cost": {
+    "available": true,
+    "usd": 0.00048425,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nAzure faces diverse competition from cloud service providers and open-source offerings. Azure's competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure, and the ability to run at a scale that meets the needs of businesses of all sizes and complexities. Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners. Our Azure Security offerings include our cloud security solution and our security information and event management solution, which compete with providers in the cybersecurity and cloud security space. We believe our cloud's global scale, coupled with our broad portfolio of identity and security solutions, allows us to effectively solve complex cybersecurity challenges for our customers and differentiates us from the competition.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

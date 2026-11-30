@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00081",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    12
+  ],
+  "page_start": 12,
+  "page_end": 12,
+  "section": "GENERAL",
+  "section_path": [
+    "GENERAL"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 12,
+      "bbox": [
+        39.0,
+        451.811,
+        555.18,
+        485.023
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        282
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "12": [
+      39.0,
+      451.811,
+      555.18,
+      485.023
+    ]
+  },
+  "text_sha256": "3b45a6532643ee6ce1d250067caf6fe2f0028aa0c345ff5e26b5858897b53b31",
+  "text": "AI is fundamentally transforming productivity for every individual, organization, and industry. Microsoft's AI offerings span every layer of the technology stack, enabling transformative outcomes across sectors and unlocking opportunity for every country, community, and individual.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00081.json",
+  "context_status": "completed",
+  "retrieval_context": "This passage appears in the \"Business\" section under the \"General\" subsection of Microsoft's Annual Report 2026, following the company's mission statement. It introduces Microsoft's AI offerings and their role across the technology stack.",
+  "contextual_retrieval_text": "This passage appears in the \"Business\" section under the \"General\" subsection of Microsoft's Annual Report 2026, following the company's mission statement. It introduces Microsoft's AI offerings and their role across the technology stack.\n\nAI is fundamentally transforming productivity for every individual, organization, and industry. Microsoft's AI offerings span every layer of the technology stack, enabling transformative outcomes across sectors and unlocking opportunity for every country, community, and individual.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:19:17.254492+00:00",
+  "usage": {
+    "prompt_tokens": 55686,
+    "completion_tokens": 46,
+    "total_tokens": 55732,
+    "cached_tokens": 55508,
+    "provider": {
+      "prompt_tokens": 55686,
+      "completion_tokens": 46,
+      "total_tokens": 55732,
+      "prompt_tokens_details": {
+        "cached_tokens": 55508
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55508,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:19:13.415688+00:00",
+  "seconds": 3.8384,
+  "cost": {
+    "available": true,
+    "usd": 0.00044165,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nAI is fundamentally transforming productivity for every individual, organization, and industry. Microsoft's AI offerings span every layer of the technology stack, enabling transformative outcomes across sectors and unlocking opportunity for every country, community, and individual.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

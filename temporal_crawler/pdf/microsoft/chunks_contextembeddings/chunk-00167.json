@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00167",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    24
+  ],
+  "page_start": 24,
+  "page_end": 24,
+  "section": "Economic Conditions, Challenges, and Risks",
+  "section_path": [
+    "Economic Conditions, Challenges, and Risks"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 24,
+      "bbox": [
+        39.0,
+        377.01,
+        555.245,
+        434.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        489
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "24": [
+      39.0,
+      377.01,
+      555.245,
+      434.223
+    ]
+  },
+  "text_sha256": "573bd4da9e9cc8525e681510970ac9d2cc5e09f455b7ed7f3caf56fdb42c096b",
+  "text": "Our international operations provide a significant portion of our total revenue and expenses. Many of these revenue and expenses are denominated in currencies other than the U.S. dollar. As a result, changes in foreign exchange rates may significantly affect revenue and expenses. Fluctuations in the U.S. dollar relative to certain foreign currencies increased reported revenue and did not have a material impact on reported expenses from our international operations in fiscal year 2026.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00167.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the \"Economic Conditions, Challenges, and Risks\" subsection of the Management's Discussion and Analysis (MD&A) in Microsoft's Annual Report for fiscal year 2026. It discusses the impact of foreign exchange rate fluctuations on international revenue and expenses.",
+  "contextual_retrieval_text": "This chunk appears in the \"Economic Conditions, Challenges, and Risks\" subsection of the Management's Discussion and Analysis (MD&A) in Microsoft's Annual Report for fiscal year 2026. It discusses the impact of foreign exchange rate fluctuations on international revenue and expenses.\n\nOur international operations provide a significant portion of our total revenue and expenses. Many of these revenue and expenses are denominated in currencies other than the U.S. dollar. As a result, changes in foreign exchange rates may significantly affect revenue and expenses. Fluctuations in the U.S. dollar relative to certain foreign currencies increased reported revenue and did not have a material impact on reported expenses from our international operations in fiscal year 2026.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:41:06.550609+00:00",
+  "usage": {
+    "prompt_tokens": 55731,
+    "completion_tokens": 54,
+    "total_tokens": 55785,
+    "cached_tokens": 55510,
+    "provider": {
+      "prompt_tokens": 55731,
+      "completion_tokens": 54,
+      "total_tokens": 55785,
+      "prompt_tokens_details": {
+        "cached_tokens": 55510
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55510,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:41:05.385746+00:00",
+  "seconds": 1.1644,
+  "cost": {
+    "available": true,
+    "usd": 0.00046416,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nOur international operations provide a significant portion of our total revenue and expenses. Many of these revenue and expenses are denominated in currencies other than the U.S. dollar. As a result, changes in foreign exchange rates may significantly affect revenue and expenses. Fluctuations in the U.S. dollar relative to certain foreign currencies increased reported revenue and did not have a material impact on reported expenses from our international operations in fiscal year 2026.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

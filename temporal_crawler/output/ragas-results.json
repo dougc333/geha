@@ -1,0 +1,1247 @@
+{
+  "dataset": "sec",
+  "k": 3,
+  "questions": 11,
+  "summary": [
+    {
+      "strategy": "docling",
+      "method": "bm25",
+      "status": "scored",
+      "precision": 0.2348,
+      "recall": 0.6364,
+      "rr": 0.5758,
+      "misses": 4
+    },
+    {
+      "strategy": "docling",
+      "method": "vector",
+      "status": "scored",
+      "precision": 0.2424,
+      "recall": 0.5909,
+      "rr": 0.5909,
+      "misses": 5
+    },
+    {
+      "strategy": "docling",
+      "method": "hybrid",
+      "status": "scored",
+      "precision": 0.2273,
+      "recall": 0.6364,
+      "rr": 0.5303,
+      "misses": 4
+    },
+    {
+      "strategy": "single-page",
+      "method": "bm25",
+      "status": "scored",
+      "precision": 0.2424,
+      "recall": 0.6818,
+      "rr": 0.5152,
+      "misses": 4
+    },
+    {
+      "strategy": "single-page",
+      "method": "vector",
+      "status": "scored",
+      "precision": 0.2424,
+      "recall": 0.6818,
+      "rr": 0.6364,
+      "misses": 4
+    },
+    {
+      "strategy": "single-page",
+      "method": "hybrid",
+      "status": "scored",
+      "precision": 0.2424,
+      "recall": 0.6818,
+      "rr": 0.6364,
+      "misses": 4
+    }
+  ],
+  "queries": [
+    {
+      "case": "alphabet-revenue",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "alphabet:39",
+        "microsoft:3",
+        "microsoft:24"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-buybacks",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "alphabet:88",
+        "alphabet:48"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-workspace",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:37"
+      ],
+      "retrieved_pages": [
+        "alphabet:37",
+        "alphabet:96",
+        "alphabet:63"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-gemini",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.5,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:9"
+      ],
+      "retrieved_pages": [
+        "alphabet:9",
+        "alphabet:10"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-rpo",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.3333333333333333,
+      "references": [
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:69",
+        "microsoft:25",
+        "microsoft:23"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-datacenters",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:5"
+      ],
+      "retrieved_pages": [
+        "microsoft:5",
+        "alphabet:12",
+        "microsoft:15"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-commitments",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.25,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:34"
+      ],
+      "retrieved_pages": [
+        "microsoft:34",
+        "microsoft:7",
+        "microsoft:8",
+        "microsoft:5"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-azure",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "microsoft:28"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:27",
+        "microsoft:45"
+      ],
+      "missing": [
+        "microsoft:28"
+      ]
+    },
+    {
+      "case": "cross-company-cloud",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:26",
+        "microsoft:27",
+        "microsoft:25",
+        "microsoft:28"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "cross-company-finance",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:69",
+        "microsoft:25",
+        "alphabet:32"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "microsoft-stock-chart",
+      "strategy": "docling",
+      "method": "bm25",
+      "precision": 0.5,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:11"
+      ],
+      "retrieved_pages": [
+        "microsoft:11",
+        "alphabet:33"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-revenue",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "microsoft:3",
+        "alphabet:33"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-buybacks",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "alphabet:88",
+        "alphabet:32"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-workspace",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:37"
+      ],
+      "retrieved_pages": [
+        "alphabet:37",
+        "alphabet:12",
+        "alphabet:96"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-gemini",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.5,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:9"
+      ],
+      "retrieved_pages": [
+        "alphabet:9",
+        "alphabet:3"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-rpo",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5,
+      "references": [
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:23",
+        "microsoft:69"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-datacenters",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:5"
+      ],
+      "retrieved_pages": [
+        "microsoft:5",
+        "microsoft:14",
+        "microsoft:76"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-commitments",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:34"
+      ],
+      "retrieved_pages": [
+        "microsoft:34",
+        "microsoft:86",
+        "microsoft:5"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-azure",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "microsoft:28"
+      ],
+      "retrieved_pages": [
+        "microsoft:26",
+        "microsoft:25",
+        "microsoft:27"
+      ],
+      "missing": [
+        "microsoft:28"
+      ]
+    },
+    {
+      "case": "cross-company-cloud",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 1.0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:23",
+        "microsoft:26",
+        "microsoft:27"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "cross-company-finance",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "alphabet:32",
+        "microsoft:69"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "microsoft-stock-chart",
+      "strategy": "docling",
+      "method": "vector",
+      "precision": 0.5,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:11"
+      ],
+      "retrieved_pages": [
+        "microsoft:11",
+        "alphabet:33"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-revenue",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "microsoft:3",
+        "alphabet:39",
+        "microsoft:24"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-buybacks",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "alphabet:88"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-workspace",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:37"
+      ],
+      "retrieved_pages": [
+        "alphabet:37",
+        "alphabet:96",
+        "alphabet:12"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-gemini",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:9"
+      ],
+      "retrieved_pages": [
+        "alphabet:9",
+        "alphabet:10",
+        "alphabet:3"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-rpo",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.3333333333333333,
+      "references": [
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:69",
+        "microsoft:23"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-datacenters",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:5"
+      ],
+      "retrieved_pages": [
+        "microsoft:5",
+        "alphabet:12",
+        "microsoft:14"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-commitments",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:34"
+      ],
+      "retrieved_pages": [
+        "microsoft:34",
+        "microsoft:86",
+        "microsoft:5"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-azure",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "microsoft:28"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:27",
+        "microsoft:15"
+      ],
+      "missing": [
+        "microsoft:28"
+      ]
+    },
+    {
+      "case": "cross-company-cloud",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:26",
+        "microsoft:27",
+        "microsoft:28"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "cross-company-finance",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:69",
+        "alphabet:32"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "microsoft-stock-chart",
+      "strategy": "docling",
+      "method": "hybrid",
+      "precision": 0.5,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:11"
+      ],
+      "retrieved_pages": [
+        "microsoft:11",
+        "alphabet:33"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-revenue",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "microsoft:3",
+        "microsoft:24",
+        "microsoft:33"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-buybacks",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "alphabet:88",
+        "alphabet:32",
+        "alphabet:48"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-workspace",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5,
+      "references": [
+        "alphabet:37"
+      ],
+      "retrieved_pages": [
+        "alphabet:96",
+        "alphabet:37",
+        "microsoft:15"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-gemini",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:9"
+      ],
+      "retrieved_pages": [
+        "alphabet:9",
+        "alphabet:10",
+        "alphabet:11"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-rpo",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5,
+      "references": [
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:23",
+        "microsoft:69"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-datacenters",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:5"
+      ],
+      "retrieved_pages": [
+        "microsoft:5",
+        "microsoft:3",
+        "microsoft:13"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-commitments",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:34"
+      ],
+      "retrieved_pages": [
+        "microsoft:34",
+        "microsoft:86",
+        "microsoft:3"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-azure",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.3333333333333333,
+      "references": [
+        "microsoft:28"
+      ],
+      "retrieved_pages": [
+        "alphabet:34",
+        "microsoft:23",
+        "microsoft:28"
+      ],
+      "missing": []
+    },
+    {
+      "case": "cross-company-cloud",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 0.3333333333333333,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:28",
+        "microsoft:26",
+        "microsoft:23"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "cross-company-finance",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "alphabet:32",
+        "microsoft:25",
+        "microsoft:69"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "microsoft-stock-chart",
+      "strategy": "single-page",
+      "method": "bm25",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:11"
+      ],
+      "retrieved_pages": [
+        "microsoft:11",
+        "alphabet:33",
+        "alphabet:32"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-revenue",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "microsoft:3",
+        "microsoft:33",
+        "microsoft:23"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-buybacks",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "alphabet:88",
+        "alphabet:28",
+        "alphabet:32"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-workspace",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:37"
+      ],
+      "retrieved_pages": [
+        "alphabet:37",
+        "alphabet:96",
+        "alphabet:12"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-gemini",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:9"
+      ],
+      "retrieved_pages": [
+        "alphabet:9",
+        "alphabet:13",
+        "alphabet:3"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-rpo",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5,
+      "references": [
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:23",
+        "microsoft:69"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-datacenters",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:5"
+      ],
+      "retrieved_pages": [
+        "microsoft:5",
+        "microsoft:25",
+        "microsoft:14"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-commitments",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:34"
+      ],
+      "retrieved_pages": [
+        "microsoft:34",
+        "microsoft:14",
+        "microsoft:23"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-azure",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:28"
+      ],
+      "retrieved_pages": [
+        "microsoft:28",
+        "microsoft:25",
+        "microsoft:23"
+      ],
+      "missing": []
+    },
+    {
+      "case": "cross-company-cloud",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 0.5,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:28",
+        "microsoft:23",
+        "microsoft:25"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "cross-company-finance",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:69",
+        "microsoft:76"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "microsoft-stock-chart",
+      "strategy": "single-page",
+      "method": "vector",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:11"
+      ],
+      "retrieved_pages": [
+        "microsoft:11",
+        "alphabet:33",
+        "microsoft:25"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-revenue",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "microsoft:3",
+        "microsoft:33",
+        "microsoft:24"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-buybacks",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39"
+      ],
+      "retrieved_pages": [
+        "alphabet:88",
+        "alphabet:32",
+        "alphabet:28"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "alphabet-workspace",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:37"
+      ],
+      "retrieved_pages": [
+        "alphabet:37",
+        "alphabet:96",
+        "microsoft:15"
+      ],
+      "missing": []
+    },
+    {
+      "case": "alphabet-gemini",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "alphabet:9"
+      ],
+      "retrieved_pages": [
+        "alphabet:9",
+        "alphabet:10",
+        "alphabet:13"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-rpo",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 0.5,
+      "references": [
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:23",
+        "microsoft:69"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-datacenters",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:5"
+      ],
+      "retrieved_pages": [
+        "microsoft:5",
+        "microsoft:14",
+        "microsoft:25"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-commitments",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:34"
+      ],
+      "retrieved_pages": [
+        "microsoft:34",
+        "microsoft:86",
+        "microsoft:5"
+      ],
+      "missing": []
+    },
+    {
+      "case": "microsoft-azure",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:28"
+      ],
+      "retrieved_pages": [
+        "microsoft:28",
+        "microsoft:23",
+        "alphabet:34"
+      ],
+      "missing": []
+    },
+    {
+      "case": "cross-company-cloud",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "rr": 0.5,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:28",
+        "microsoft:23",
+        "microsoft:26"
+      ],
+      "missing": [
+        "alphabet:39"
+      ]
+    },
+    {
+      "case": "cross-company-finance",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.0,
+      "recall": 0.0,
+      "rr": 0,
+      "references": [
+        "alphabet:39",
+        "microsoft:23"
+      ],
+      "retrieved_pages": [
+        "microsoft:25",
+        "microsoft:69",
+        "alphabet:32"
+      ],
+      "missing": [
+        "alphabet:39",
+        "microsoft:23"
+      ]
+    },
+    {
+      "case": "microsoft-stock-chart",
+      "strategy": "single-page",
+      "method": "hybrid",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "rr": 1.0,
+      "references": [
+        "microsoft:11"
+      ],
+      "retrieved_pages": [
+        "microsoft:11",
+        "alphabet:33",
+        "alphabet:32"
+      ],
+      "missing": []
+    }
+  ]
+}

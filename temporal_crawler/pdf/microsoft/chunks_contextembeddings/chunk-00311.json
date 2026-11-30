@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00311",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    47
+  ],
+  "page_start": 47,
+  "page_end": 47,
+  "section": "Significant Judgments",
+  "section_path": [
+    "Significant Judgments"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 47,
+      "bbox": [
+        39.0,
+        305.01,
+        555.261,
+        362.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        526
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "47": [
+      39.0,
+      305.01,
+      555.261,
+      362.223
+    ]
+  },
+  "text_sha256": "8cbf3598dc374cb98cf586a5b358c5b7921f3f9c7da29d6b6c5b6e4843f72579",
+  "text": "Our products are generally sold with a right of return, we may provide other credits or incentives, and in certain instances we estimate customer usage of our products and services, which are accounted for as variable consideration when determining the amount of revenue to recognize. Returns and credits are estimated at contract inception and updated at the end of each reporting period if additional information becomes available. Changes to our estimated variable consideration were not material for the periods presented.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00311.json",
+  "context_status": "completed",
+  "retrieval_context": "This passage appears in Note 1 – Accounting Policies in the Notes to Financial Statements, within the Revenue Recognition discussion of significant judgments. It addresses variable consideration, returns, and credits for Microsoft's product sales in fiscal year 2026.",
+  "contextual_retrieval_text": "This passage appears in Note 1 – Accounting Policies in the Notes to Financial Statements, within the Revenue Recognition discussion of significant judgments. It addresses variable consideration, returns, and credits for Microsoft's product sales in fiscal year 2026.\n\nOur products are generally sold with a right of return, we may provide other credits or incentives, and in certain instances we estimate customer usage of our products and services, which are accounted for as variable consideration when determining the amount of revenue to recognize. Returns and credits are estimated at contract inception and updated at the end of each reporting period if additional information becomes available. Changes to our estimated variable consideration were not material for the periods presented.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:44:00.301667+00:00",
+  "usage": {
+    "prompt_tokens": 55729,
+    "completion_tokens": 48,
+    "total_tokens": 55777,
+    "cached_tokens": 55600,
+    "provider": {
+      "prompt_tokens": 55729,
+      "completion_tokens": 48,
+      "total_tokens": 55777,
+      "prompt_tokens_details": {
+        "cached_tokens": 55600
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55600,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:43:59.548053+00:00",
+  "seconds": 0.7533,
+  "cost": {
+    "available": true,
+    "usd": 0.0004299,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nOur products are generally sold with a right of return, we may provide other credits or incentives, and in certain instances we estimate customer usage of our products and services, which are accounted for as variable consideration when determining the amount of revenue to recognize. Returns and credits are estimated at contract inception and updated at the end of each reporting period if additional information becomes available. Changes to our estimated variable consideration were not material for the periods presented.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

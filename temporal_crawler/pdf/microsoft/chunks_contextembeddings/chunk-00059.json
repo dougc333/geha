@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00059",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    8
+  ],
+  "page_start": 8,
+  "page_end": 8,
+  "section": "OUR HOW",
+  "section_path": [
+    "OUR HOW"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 8,
+      "bbox": [
+        39.0,
+        371.01,
+        555.212,
+        404.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        281
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "8": [
+      39.0,
+      371.01,
+      555.212,
+      404.223
+    ]
+  },
+  "text_sha256": "321234ba1b1f458cac25384920c4c0288f844eb96f9ed72cea53c79820570103",
+  "text": "And to help customers accelerate their own transformation, we launched Microsoft Frontier Co., which will bring together more than 6,000 industry and engineering experts to work alongside customers-co-designing, co-innovating, and continuously improving their own systems at scale.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00059.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the CEO's shareholder letter near the end of the \"OUR HOW\" section, which discusses Microsoft's culture and operating changes in the Super Intelligence era. It describes the launch of Microsoft Frontier Co. in fiscal year 2026.",
+  "contextual_retrieval_text": "This chunk appears in the CEO's shareholder letter near the end of the \"OUR HOW\" section, which discusses Microsoft's culture and operating changes in the Super Intelligence era. It describes the launch of Microsoft Frontier Co. in fiscal year 2026.\n\nAnd to help customers accelerate their own transformation, we launched Microsoft Frontier Co., which will bring together more than 6,000 industry and engineering experts to work alongside customers-co-designing, co-innovating, and continuously improving their own systems at scale.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:18:50.576742+00:00",
+  "usage": {
+    "prompt_tokens": 55694,
+    "completion_tokens": 51,
+    "total_tokens": 55745,
+    "cached_tokens": 55508,
+    "provider": {
+      "prompt_tokens": 55694,
+      "completion_tokens": 51,
+      "total_tokens": 55745,
+      "prompt_tokens_details": {
+        "cached_tokens": 55508
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55508,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:18:49.696399+00:00",
+  "seconds": 0.8799,
+  "cost": {
+    "available": true,
+    "usd": 0.00045005,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nAnd to help customers accelerate their own transformation, we launched Microsoft Frontier Co., which will bring together more than 6,000 industry and engineering experts to work alongside customers-co-designing, co-innovating, and continuously improving their own systems at scale.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

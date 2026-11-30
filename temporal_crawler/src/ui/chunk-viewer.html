@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft chunk viewer</title>
+<style>
+  :root{color-scheme:dark;font:14px system-ui,sans-serif;background:#34434a;color:#e2e9eb}
+  *{box-sizing:border-box}html,body{height:100%;margin:0}#pages{height:100%;overflow:auto;padding:12px;scrollbar-gutter:stable}
+  .page{position:relative;margin:0 auto 16px;background:white;box-shadow:0 2px 10px #0008;transform-origin:top center}
+  .page img{display:block;width:100%;height:auto}.overlay{position:absolute;inset:0;pointer-events:none}
+  .chunk{position:absolute;border:1.5px solid #ee5a47;background:#ee5a4710}.chunk.selected{z-index:2;border:3px solid #08a766;background:#16c47f2e;box-shadow:0 0 0 2px #fff9}.chunk span{position:absolute;left:-1px;top:-1px;transform:translateY(-100%);padding:1px 4px;background:#a52f25;color:white;font:600 10px ui-monospace,monospace;white-space:nowrap}.chunk.selected span{background:#087348;font-size:12px}
+  .page-number{position:absolute;right:4px;top:4px;padding:2px 5px;background:#142226cc;color:white;font-size:11px;z-index:3}
+  #loading{padding:1rem;color:#dbe5e7}
+</style></head><body><div id="pages"><div id="loading">Loading PDF pages…</div></div>
+<script>
+const params=new URLSearchParams(location.search); const annotated=params.get('annotated')==='1'; const side=params.get('side')||'source'; const chunkSet=params.get('chunk_set')||'docling';
+const host=document.getElementById('pages'); let pages=[]; let zoom=100; let syncing=false; let frame=0;
+function boundsStyle(box,width,height){return {left:`${box[0]/width*100}%`,top:`${box[1]/height*100}%`,width:`${(box[2]-box[0])/width*100}%`,height:`${(box[3]-box[1])/height*100}%`}}
+function applyZoom(){for(const page of host.querySelectorAll('.page')) page.style.width=`${zoom}%`}
+async function load(){const response=await fetch(`/api/chunk-annotations?chunk_set=${encodeURIComponent(chunkSet)}`,{cache:'no-store'}); if(!response.ok) throw Error(`Annotations failed (${response.status})`); const data=await response.json(); pages=data.pages; host.textContent='';
+  for(const row of pages){const page=document.createElement('article'); page.className='page'; page.dataset.page=row.page; page.style.aspectRatio=`${row.width}/${row.height}`; page.innerHTML=`<span class="page-number">PDF page ${row.page}</span><img loading="lazy" src="${row.source}" alt="PDF page ${row.page}"><div class="overlay"></div>`;
+    if(annotated){const overlay=page.querySelector('.overlay'); for(const mark of row.annotations){const box=document.createElement('div'); box.className='chunk'; box.dataset.chunkId=mark.id; Object.assign(box.style,boundsStyle(mark.bbox,row.width,row.height)); box.title=`Chunk ${mark.label}: ${mark.id}`; box.innerHTML=`<span>${mark.label}</span>`; overlay.append(box)}} host.append(page)} applyZoom(); parent.postMessage({type:'chunk-viewer-ready',side},location.origin)}
+function position(){const viewport=host.getBoundingClientRect(); let chosen=host.querySelector('.page'); for(const page of host.querySelectorAll('.page')){const rect=page.getBoundingClientRect(); if(rect.bottom>viewport.top+8){chosen=page;break}} if(!chosen)return null; const rect=chosen.getBoundingClientRect(); return {page:Number(chosen.dataset.page),ratio:Math.max(0,Math.min(1,(viewport.top-rect.top)/rect.height))}}
+host.addEventListener('scroll',()=>{if(syncing)return; cancelAnimationFrame(frame); frame=requestAnimationFrame(()=>{const value=position(); if(value)parent.postMessage({type:'chunk-viewer-scroll',side,...value},location.origin)})},{passive:true});
+addEventListener('message',event=>{if(event.origin!==location.origin)return; const data=event.data||{}; if(data.type==='chunk-viewer-zoom'&&data.side===side){zoom=Math.max(50,Math.min(220,Number(data.zoom)||100)); applyZoom()} if(data.type==='chunk-viewer-highlight'&&data.side===side){for(const box of host.querySelectorAll('.chunk'))box.classList.toggle('selected',box.dataset.chunkId===data.id)} if(data.type==='chunk-viewer-sync'&&data.side===side){const page=host.querySelector(`[data-page="${data.page}"]`); if(!page)return; const metadata=pages.find(row=>row.page===Number(data.page)); const ratio=Number.isFinite(Number(data.pdfY))&&metadata ? Number(data.pdfY)/metadata.height : Number(data.ratio)||0; syncing=true; host.scrollTop=Math.max(0,page.offsetTop+ratio*page.offsetHeight-host.clientHeight*.22); setTimeout(()=>syncing=false,250)}});
+load().catch(error=>host.innerHTML=`<div id="loading">${error.message}</div>`);
+</script></body></html>

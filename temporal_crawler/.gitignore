@@ -1,0 +1,20 @@
+# Machine-local runtimes and caches
+src/.cache/
+src/.venv/
+src/bin/
+src/ui/node_modules/
+src/ui/dist/
+
+# Regenerable local workflow state
+output/*
+!output/*.json
+!output/qa/
+output/qa/*
+!output/qa/*.json
+
+# Platform and Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
