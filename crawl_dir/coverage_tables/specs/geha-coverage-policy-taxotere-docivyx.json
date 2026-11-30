@@ -1,0 +1,74 @@
+{
+  "document_id": "geha-coverage-policy-taxotere-docivyx",
+  "source": "geha-coverage-policy-taxotere-docivyx/batch-20261009-token-safe/input/source.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 1,
+      "section": "Taxotere, Docivyx (docetaxel)",
+      "headers": [
+        "Preference",
+        "Requires Prior Auth",
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "No",
+          "Drug Name": "Taxotere (docetaxel)",
+          "HCPCS Code": "J9171",
+          "Description": "Injection, docetaxel, 1 mg"
+        },
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "No",
+          "Drug Name": "Docetaxel (Hospira 505(b)(2))",
+          "HCPCS Code": "J9232",
+          "Description": "Injection, docetaxel (Hospira), not therapeutically equivalent to J9171, 1 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Docetaxel (Docivyx)",
+          "HCPCS Code": "J9172",
+          "Description": "Injection, docetaxel (docivyx), 1 mg"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "Billing",
+      "headers": [
+        "Drug Name",
+        "HCPC S Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Taxotere",
+          "HCPC S Code": "J9171",
+          "Description": "Injection, docetaxel, 1 mg"
+        },
+        {
+          "Drug Name": "Docetaxel (Hospira 505(b)(2))",
+          "HCPC S Code": "J9232",
+          "Description": "Injection, docetaxel (Hospira), not therapeutically equivalent to J9171, 1 mg"
+        },
+        {
+          "Drug Name": "Docivyx",
+          "HCPC S Code": "J9172",
+          "Description": "Injection, docetaxel (docivyx), 1 mg"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": []
+}
