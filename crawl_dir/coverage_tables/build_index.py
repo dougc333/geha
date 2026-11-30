@@ -2,6 +2,7 @@
 
     python build_index.py        # after run_all.py
 """
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -30,6 +31,12 @@ def render_pages(pdf_path: Path, pages: set[int], boxes: dict[int, list], folder
     return out
 
 
+def table_hash(t: dict) -> str:
+    """Fingerprint of the extracted content; an approval is void once this changes."""
+    blob = json.dumps({"headers": t["headers"], "rows": t["rows"]}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
 def table_html(t: dict) -> str:
     head = "".join(f"<th>{html.escape(h)}</th>" for h in t["headers"])
     body = "".join("<tr>" + "".join(f"<td>{html.escape(r[h])}</td>" for h in t["headers"]) + "</tr>"
@@ -53,7 +60,11 @@ def section(sp: Path) -> tuple[str, str]:
     imgs = render_pages(pdf, pages, boxes, OUT / short)
 
     notes = "".join(f'<li class="{"w" if e.startswith("WAIVED") else "f"}">{html.escape(e)}</li>' for e in errs)
-    parts = [f'<section id="{short}" data-status="{status}"><h2>{short} <span class="b {status}">{status}</span></h2>',
+    approve_all = (f'<span class="ap-all"><span class="cnt" data-policy="{short}"></span>'
+                   f'<button class="apall" data-policy="{short}">Approve all tables</button></span>'
+                   if res["tables"] else "")
+    parts = [f'<section id="{short}" data-status="{status}" data-policy="{short}">'
+             f'<h2>{short} <span class="b {status}">{status}</span>{approve_all}</h2>',
              f'<p class="src">{html.escape(spec["source"])}</p>', f"<ul>{notes}</ul>" if notes else ""]
     for p in res["needs_ocr_pages"]:
         parts.append(f'<div class="row"><div class="pg"><b>Page {p}: no text layer, needs OCR</b>'
@@ -65,7 +76,9 @@ def section(sp: Path) -> tuple[str, str]:
         rep = f'<p class="d">Text repairs: {html.escape(", ".join(t["repairs"]))}</p>' if t["repairs"] else ""
         parts.append(f'<div class="row"><div class="pg">{pg}</div><div class="tb">'
                      f'<h3>{html.escape(t["section"] or "(no heading)")}</h3>'
-                     f'<p class="d">{t["table_id"]} &middot; pages {t["pages"]} &middot; {len(t["rows"])} rows</p>'
+                     f'<p class="d">{t["table_id"]} &middot; pages {t["pages"]} &middot; {len(t["rows"])} rows '
+                     f'<button class="ap" data-key="{short}/{t["table_id"]}" data-hash="{table_hash(t)}" '
+                     f'data-status="{status}">Approve</button><span class="stale"></span></p>'
                      f'{table_html(t)}{dropped}{rep}</div></div>')
     if res["excluded"]:
         parts.append(f'<p class="d">Excluded: {html.escape(json.dumps(res["excluded"]))}</p>')
@@ -85,12 +98,61 @@ h2{margin:0 0 4px}h3{margin:0 0 2px}.src,.d{color:#5f6f7f;font-size:12px;margin:
 .pg img{width:100%;border:1px solid #d6dee6}.pg figure{margin:0 0 8px}figcaption{font-size:11px;color:#5f6f7f}
 .tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th{background:#06233d;color:#fff;text-align:left}
 th,td{padding:6px 10px;border-bottom:1px solid #d6dee6;vertical-align:top}tbody tr:nth-child(even){background:#f4f7f9}
+button{font:inherit;font-size:12px;padding:3px 10px;border:1px solid #9aa9b8;border-radius:6px;background:#fff;cursor:pointer;margin-left:8px}
+button.ap.on{background:#d9f2e3;border-color:#2f9e5b;color:#145a32}.ap-all{float:right;font-size:12px;font-weight:normal}
+.cnt{color:#5f6f7f}.stale{color:#a00;font-size:11px;margin-left:8px}nav .tools{float:right}
 li.w{color:#7a5b00}li.f{color:#a00}ul{margin:6px 0;padding-left:18px;font-size:12px}"""
 
 JS = """document.querySelectorAll('nav input').forEach(i=>i.addEventListener('change',()=>{
 const on=[...document.querySelectorAll('nav input:checked')].map(x=>x.value);
 document.querySelectorAll('section').forEach(s=>s.hidden=!on.includes(s.dataset.status));
 document.querySelectorAll('nav a').forEach(a=>a.hidden=!on.includes(a.dataset.status));}));"""
+
+
+APPROVE_JS = """
+const KEY='coverage-table-approvals';
+let store=JSON.parse(localStorage.getItem(KEY)||'{}');   // key -> {hash, approved_at}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(store));
+function paint(){
+  let ok=0,all=0;const per={};
+  document.querySelectorAll('button.ap').forEach(b=>{
+    all++;const a=store[b.dataset.key];const p=b.dataset.key.split('/')[0];
+    per[p]=per[p]||[0,0];per[p][1]++;
+    const valid=a&&a.hash===b.dataset.hash;
+    b.classList.toggle('on',!!valid);b.textContent=valid?'Approved \u2713 (undo)':'Approve';
+    b.nextElementSibling.textContent=a&&!valid?'approval void: table changed since '+a.approved_at.slice(0,10):'';
+    if(valid){ok++;per[p][0]++;}
+  });
+  document.querySelectorAll('.cnt').forEach(c=>{const x=per[c.dataset.policy]||[0,0];c.textContent=x[0]+'/'+x[1]+' approved';});
+  document.getElementById('total').textContent=ok+'/'+all+' tables approved';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('ap')){
+    const a=store[b.dataset.key];
+    if(a&&a.hash===b.dataset.hash)delete store[b.dataset.key];
+    else store[b.dataset.key]={hash:b.dataset.hash,approved_at:new Date().toISOString(),extractor_status:b.dataset.status};
+  }else if(b.classList.contains('apall')){
+    const bs=[...document.querySelectorAll('button.ap')].filter(x=>x.dataset.key.startsWith(b.dataset.policy+'/'));
+    const allOn=bs.every(x=>store[x.dataset.key]&&store[x.dataset.key].hash===x.dataset.hash);
+    bs.forEach(x=>{if(allOn)delete store[x.dataset.key];else store[x.dataset.key]={hash:x.dataset.hash,approved_at:new Date().toISOString(),extractor_status:x.dataset.status};});
+  }else if(b.id==='export'){
+    const rows=Object.entries(store).map(([k,v])=>({policy:k.split('/')[0],table_id:k.split('/')[1],...v}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({exported_at:new Date().toISOString(),approvals:rows},null,2)],{type:'application/json'}));
+    Object.assign(document.createElement('a'),{href:url,download:'approvals.json'}).click();return;
+  }else if(b.id==='clear'){
+    if(!confirm('Remove all approvals stored in this browser?'))return;store={};
+  }else return;
+  save();paint();
+});
+document.getElementById('import').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  for(const r of JSON.parse(await f.text()).approvals||[])store[r.policy+'/'+r.table_id]={hash:r.hash,approved_at:r.approved_at,extractor_status:r.extractor_status};
+  save();paint();
+});
+document.querySelector('label.imp').addEventListener('click',()=>document.getElementById('import').click());
+paint();
+"""
 
 
 def main() -> None:
@@ -101,10 +163,13 @@ def main() -> None:
         counts[status] = counts.get(status, 0) + 1
         sections.append(body)
         links.append(f'<a href="#{short}" data-status="{status}"><span class="b {status}">{status[0].upper()}</span> {short}</a>')
-    boxes = "".join(f'<label><input type="checkbox" value="{k}" checked> {k} ({v})</label>' for k, v in sorted(counts.items()))
+    tools = ('<span class="tools"><span id="total"></span><button id="export">Export approvals</button>'
+             '<label class="imp">Import <input id="import" type="file" accept="application/json" hidden></label>'
+             '<button id="clear">Clear all</button></span>')
+    boxes = tools + "".join(f'<label><input type="checkbox" value="{k}" checked> {k} ({v})</label>' for k, v in sorted(counts.items()))
     (OUT / "index.html").write_text(
         f'<!doctype html><html><head><meta charset="utf-8"><title>Coverage policy tables</title><style>{CSS}</style></head>'
-        f'<body><nav>{boxes}<div>{"".join(links)}</div></nav><main>{"".join(sections)}</main><script>{JS}</script></body></html>')
+        f'<body><nav>{boxes}<div>{"".join(links)}</div></nav><main>{"".join(sections)}</main><script>{JS}{APPROVE_JS}</script></body></html>')
     print(f"out/index.html: {sum(counts.values())} policies, {counts}")
 
 
