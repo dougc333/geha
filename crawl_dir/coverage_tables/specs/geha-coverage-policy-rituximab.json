@@ -1,0 +1,103 @@
+{
+  "document_id": "geha-coverage-policy-rituximab",
+  "source": "geha-coverage-policy-rituximab/batch-20261009-token-safe/input/source.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 1,
+      "section": "Rituximab: Riabni, Rituxan, Rituxan Hycela, Ruxience, Truxima",
+      "headers": [
+        "Preference",
+        "Requires Prior Drug",
+        "Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Preference": "Preferred",
+          "Requires Prior Drug": "Auth Yes",
+          "Name": "Ruxience",
+          "HCPCS Code": "Q5119",
+          "Description": "Injection, rituximab-pvvr, biosimilar, (Ruxience), 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Drug": "Yes",
+          "Name": "Truxima",
+          "HCPCS Code": "Q5115",
+          "Description": "Injection, rituximab-abbs, biosimilar, (Truxima), 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Drug": "Yes",
+          "Name": "Rituxan Hycela",
+          "HCPCS Code": "J9311",
+          "Description": "Injection, rituximab 10 mg and hyaluronidase"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Drug": "Yes",
+          "Name": "Rituxan",
+          "HCPCS Code": "J9312",
+          "Description": "Injection, rituximab, 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Drug": "Yes",
+          "Name": "Riabni",
+          "HCPCS Code": "Q5123",
+          "Description": "Injection, rituximab-arrx, biosimilar, (Riabni), 10 mg"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "Billing",
+      "headers": [
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Rituxan Hycela",
+          "HCPCS Code": "J9311",
+          "Description": "Injection, rituximab 10 mg and hyaluronidase"
+        },
+        {
+          "Drug Name": "Rituxan",
+          "HCPCS Code": "J9312",
+          "Description": "Injection, rituximab, 10 mg"
+        },
+        {
+          "Drug Name": "Truxima",
+          "HCPCS Code": "Q5115",
+          "Description": "Injection, rituximab-abbs, biosimilar, (Truxima), 10 mg"
+        },
+        {
+          "Drug Name": "Ruxience",
+          "HCPCS Code": "Q5119",
+          "Description": "Injection, rituximab-pvvr, biosimilar, (Ruxience), 10 mg"
+        },
+        {
+          "Drug Name": "Riabni",
+          "HCPCS Code": "Q5123",
+          "Description": "Injection, rituximab-arrx, biosimilar, (Riabni), 10 mg"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": [
+    {
+      "match": "table 1 (page 1)",
+      "reason": "reviewed headers are garbled ('Requires Prior Drug', 'Name')"
+    }
+  ]
+}

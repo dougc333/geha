@@ -1,0 +1,86 @@
+{
+  "document_id": "geha-coverage-policy-paclitaxel-protein-bound",
+  "source": "geha-coverage-policy-paclitaxel-protein-bound/batch-20261009-token-safe/input/source.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 1,
+      "section": "Paclitaxel Protein Bound: Abraxane",
+      "headers": [
+        "Preference",
+        "Requires Prior Auth",
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "No",
+          "Drug Name": "Docetaxel (Taxotere)",
+          "HCPCS Code": "J9171",
+          "Description": "Injection, docetaxel, 1 mg"
+        },
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "No",
+          "Drug Name": "Docetaxel (Hospira 505(b)(2))",
+          "HCPCS Code": "J9232",
+          "Description": "Injection, docetaxel (Hospira), not therapeutically equivalent to J9171, 1 mg"
+        },
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Paclitaxel (Taxol)",
+          "HCPCS Code": "J9267",
+          "Description": "Injection, paclitaxel, 1 mg"
+        },
+        {
+          "Preference": "Non- Preferred**",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Paclitaxel Protein- Bound (Abraxane)",
+          "HCPCS Code": "J9264",
+          "Description": "Injection, paclitaxel protein-bound particles, 1 mg"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "Billing",
+      "headers": [
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Docetaxel (Taxotere)",
+          "HCPCS Code": "J9171",
+          "Description": "Injection, docetaxel, 1 mg"
+        },
+        {
+          "Drug Name": "Docetaxel (Hospira 505(b)(2))",
+          "HCPCS Code": "J9232",
+          "Description": "Injection, docetaxel (hospira), not therapeutically equivalent to J9171, 1 mg"
+        },
+        {
+          "Drug Name": "Abraxane",
+          "HCPCS Code": "J9264",
+          "Description": "Injection, paclitaxel protein-bound particles, 1 mg"
+        },
+        {
+          "Drug Name": "Paclitaxel (Taxol)",
+          "HCPCS Code": "J9267",
+          "Description": "Injection, paclitaxel, 1 mg"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": []
+}

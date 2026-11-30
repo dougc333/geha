@@ -1,0 +1,62 @@
+{
+  "document_id": "geha-coverage-policy-vectibix",
+  "source": "geha-coverage-policy-vectibix/batch-20261009-token-safe/input/source.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 1,
+      "section": "Vectibix (panitumumab)",
+      "headers": [
+        "Preference",
+        "Requires Prior Auth",
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Cetuximab (Erbitux)",
+          "HCPCS Code": "J9055",
+          "Description": "Injection, cetuximab, 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Panitumumab (Vectibix)",
+          "HCPCS Code": "J9303",
+          "Description": "Injection, panitumumab, 10 mg"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "Billing",
+      "headers": [
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Cetuximab",
+          "HCPCS Code": "J9055",
+          "Description": "Injection, cetuximab, 10 mg"
+        },
+        {
+          "Drug Name": "Panitumumab",
+          "HCPCS Code": "J9303",
+          "Description": "Injection, panitumumab, 10 mg"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": []
+}
