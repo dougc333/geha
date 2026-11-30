@@ -79,8 +79,8 @@ def grid_to_table(raw: list[list], forced_headers: list[str] | None = None) -> d
 
     if forced_headers:  # headerless continuation of a table from the previous page
         head_idx, headers, body = list(range(n)), forced_headers, 0
-        if [c for _, c in _nonempty(grid[0])] == forced_headers:  # repeated header row
-            body = 1
+        repeated = [c for _, c in _nonempty(grid[0])] == forced_headers  # header row repeated on this page
+        body = 1 if repeated else 0
     else:
         head_idx = [i for i, _ in _nonempty(grid[first])]
         stacked = {i: [] for i in head_idx}
@@ -111,7 +111,8 @@ def grid_to_table(raw: list[list], forced_headers: list[str] | None = None) -> d
         else:
             dropped.append(" | ".join(c for _, c in cells))
     out = [{h: repair(v, log) for h, v in zip(headers, r)} for r in rows]
-    return {"headers": headers, "rows": out, "dropped_rows": dropped, "repairs": sorted(log)}
+    return {"headers": headers, "rows": out, "dropped_rows": dropped, "repairs": sorted(log),
+            "repeated_header": bool(forced_headers) and body == 1}
 
 
 # --------------------------------------------------------------------------- headings
@@ -157,6 +158,9 @@ def extract_tables(pdf_path: Path) -> dict:
                 if cont and tbl["rows"]:
                     prev[0]["rows"].extend(tbl["rows"])
                     prev[0]["pages"].append(pno)
+                    prev[0]["page_bboxes"][pno] = [round(v, 1) for v in t.bbox]
+                    prev[0]["page_rows"][pno] = list(tbl["rows"])
+                    prev[0].setdefault("page_repeated", {})[pno] = tbl["repeated_header"]
                     prev[0]["dropped_rows"] += tbl["dropped_rows"]
                     prev[1] = t.bbox[3]; prev[3] = pno
                     continue
@@ -164,10 +168,12 @@ def extract_tables(pdf_path: Path) -> dict:
                     continue  # prose/list or reference text that find_tables mistook for a grid
                 key = tuple(h.lower() for h in tbl["headers"])
                 if key in EXCLUDE_HEADERS:
-                    excluded.append({"page": pno, "reason": EXCLUDE_HEADERS[key]})
+                    excluded.append({"page": pno, "reason": EXCLUDE_HEADERS[key], "bbox": [round(v, 1) for v in t.bbox],
+                                     "headers": tbl["headers"], "rows": tbl["rows"]})
                     continue
                 rec = {"table_id": f"table-{len(tables) + 1:03d}", "page": pno, "pages": [pno],
-                       "section": section, "bbox": [round(v, 1) for v in t.bbox], **tbl}
+                       "section": section, "bbox": [round(v, 1) for v in t.bbox], **tbl,
+                       "page_bboxes": {pno: [round(v, 1) for v in t.bbox]}, "page_rows": {pno: list(tbl["rows"])}}
                 tables.append(rec)
                 prev = [rec, t.bbox[3], page.rect.height, pno]
             if groups:
