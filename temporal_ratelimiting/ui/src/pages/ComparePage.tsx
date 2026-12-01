@@ -1,0 +1,2 @@
+import {ViewerPanel} from '../components/ViewerPanel';import './ComparePage.css';const legacy='http://127.0.0.1:4190';
+export default function ComparePage(){return <main className="compare-page"><ViewerPanel title="Original PDF"><iframe src={`${legacy}/compare-viewer?side=source`} title="Original PDF"/></ViewerPanel><ViewerPanel title="Parser overlays"><iframe src={`${legacy}/compare-viewer?side=comparison`} title="Parser overlays"/></ViewerPanel></main>}

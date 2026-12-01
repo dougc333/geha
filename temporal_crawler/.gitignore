@@ -1,20 +1,27 @@
-# Machine-local runtimes and caches
-src/.cache/
-src/.venv/
-src/bin/
-src/ui/node_modules/
-src/ui/dist/
-
-# Regenerable local workflow state
-output/*
-!output/*.json
-!output/qa/
-output/qa/*
-!output/qa/*.json
-
-# Platform and Python artifacts
 .DS_Store
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
 .ruff_cache/
+
+# Node and UI build products
+node_modules
+dist/
+*.tsbuildinfo
+
+# Downloaded tool/model caches and binaries
+src/.cache/
+src/bin/
+
+# Runtime-generated artifacts
+output/
+*.log
+*.tmp

@@ -135,68 +135,6 @@ def pages_from_payload(source: Path, payload: dict) -> list[dict]:
     return list(pages.values())
 
 
-def _element_markdown(element: dict) -> str:
-    """Render one Transform element without discarding structured table HTML."""
-    category = str(element.get("type", "")).strip().lower()
-    text = str(element.get("text") or "").strip()
-    metadata = element.get("metadata") or {}
-    if category in {"table", "tablechunk"}:
-        table_html = str(
-            metadata.get("table_html") or metadata.get("text_as_html") or ""
-        ).strip()
-        return table_html or text
-    if not text:
-        return ""
-    if category == "title":
-        return f"## {text}"
-    if category in {"listitem", "list_item"}:
-        return f"- {text}"
-    if category in {"image", "figure", "picture"}:
-        return f"**Figure:** {text}"
-    return text
-
-
-def markdown_pages(source: Path, payload: dict) -> dict[int, str]:
-    """Group ordered Transform elements into Markdown for every PDF page."""
-    with pymupdf.open(source) as pdf:
-        page_count = len(pdf)
-    blocks: dict[int, list[str]] = {page: [] for page in range(1, page_count + 1)}
-    for element in payload.get("elements") or []:
-        if not isinstance(element, dict):
-            continue
-        metadata = element.get("metadata") or {}
-        page = int(metadata.get("page_number") or 0)
-        if page not in blocks:
-            continue
-        rendered = _element_markdown(element)
-        if rendered:
-            blocks[page].append(rendered)
-    return {
-        page: ("\n\n".join(content).strip() + "\n" if content else "")
-        for page, content in blocks.items()
-    }
-
-
-def write_markdown_artifacts(source: Path, payload: dict, output: Path) -> dict:
-    """Write a whole-document Markdown file and one page-aware file per page."""
-    pages = markdown_pages(source, payload)
-    pages_dir = output / "pages"
-    pages_dir.mkdir(parents=True, exist_ok=True)
-    for page, markdown in pages.items():
-        (pages_dir / f"page-{page:04d}.md").write_text(markdown, encoding="utf-8")
-    document_markdown = "\n\n".join(
-        f"<!-- page: {page} -->\n\n{markdown.rstrip()}"
-        for page, markdown in pages.items()
-    ).rstrip() + "\n"
-    document_path = output / "document.md"
-    document_path.write_text(document_markdown, encoding="utf-8")
-    return {
-        "document_markdown": str(document_path),
-        "page_markdown_dir": str(pages_dir),
-        "page_markdown_count": len(pages),
-    }
-
-
 def detect(source: Path, output: Path) -> tuple[list[dict], dict]:
     api_key = os.environ.get("UNSTRUCTURED_API_KEY", "").strip()
     if not api_key:
@@ -217,11 +155,9 @@ def detect(source: Path, output: Path) -> tuple[list[dict], dict]:
     raw = output / "raw-transform-v2.json"
     raw.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     pages = pages_from_payload(source, payload)
-    markdown_artifacts = write_markdown_artifacts(source, payload, output)
     state = payload.get("status", "completed")
     return pages, {
         "message": f"Unstructured Transform API v2 detection {state}",
         "raw_artifact": str(raw),
-        **markdown_artifacts,
     }
 
