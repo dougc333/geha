@@ -15,6 +15,15 @@ checkpoint.sqlite
 *.sqlite-wal
 *.sqlite-shm
 
+# Local crawler and review artifacts. Existing historical fixtures already
+# tracked by Git remain tracked; new executions belong in artifact storage.
+crawl_dir/cache/page-splits/
+crawl_dir/runs/
+temporal_crawler/output/
+
+# TypeScript incremental compiler state
+*.tsbuildinfo
+
 # Local vector stores and embedding caches (rebuilt from the source documents)
 chroma_db/
 index_cache/
