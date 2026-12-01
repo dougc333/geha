@@ -1,0 +1,86 @@
+{
+  "document_id": "geha-coverage-policy-erythropoietin-stimulating-agents",
+  "source": "geha-coverage-policy-erythropoietin-stimulating-agents/batch-20261009-token-safe/input/source.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 1,
+      "section": "Erythropoietin Stimulating Agents:",
+      "headers": [
+        "Preference",
+        "Requires Prior Auth",
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Retacrit",
+          "HCPCS Code": "Q5106",
+          "Description": "Injection, Epoetin alfa-epbx, biosimilar, (retacrit) (for non-esrd use), 1000 units"
+        },
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Aranesp",
+          "HCPCS Code": "J0881",
+          "Description": "Injection, Darbepoetin alfa, 1 microgram (non-esrd use)"
+        },
+        {
+          "Preference": "Non- Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Epogen",
+          "HCPCS Code": "J0885",
+          "Description": "Injection, Epoetin alfa, (for non-esrd use), 1000 units"
+        },
+        {
+          "Preference": "Non- Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Procrit",
+          "HCPCS Code": "J0885",
+          "Description": "Injection, Epoetin alfa, (for non-esrd use), 1000 units"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "Billing",
+      "headers": [
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Aranesp",
+          "HCPCS Code": "J0881 (non-ESRD)",
+          "Description": "Injection, darbepoetin alfa, 1 microgram (non-esrd use)"
+        },
+        {
+          "Drug Name": "Epogen/Procrit",
+          "HCPCS Code": "J0885 (non-ESRD)",
+          "Description": "Injection, epoetin alfa, (for non-esrd use), 1000 units"
+        },
+        {
+          "Drug Name": "Retacrit",
+          "HCPCS Code": "Q5106 (non-ESRD)",
+          "Description": "Injection, epoetin alfa-epbx, biosimilar, (retacrit) (for non-esrd use), 1000 units"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": [
+    {
+      "match": "section",
+      "reason": "reviewed section is a truncated title"
+    }
+  ]
+}

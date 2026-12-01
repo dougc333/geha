@@ -1,0 +1,139 @@
+{
+  "document_id": "geha-coverage-policy-bevacizumab",
+  "source": "geha-coverage-policy-bevacizumab/batch-20261009-token-safe/input/source.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 1,
+      "section": "Bevacizumab and Zaltrap:",
+      "headers": [
+        "Preference",
+        "Requires Prior Auth",
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Bevacizumab- awwb (Mvasi)",
+          "HCPCS Code": "Q5107",
+          "Description": "Injection, bevacizumab-awwb, biosimilar, (Mvasi), 10 mg"
+        },
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Bevacizumab-bvzr (Zirabev)",
+          "HCPCS Code": "Q5118",
+          "Description": "Injection, bevacizumab-bvzr, biosimilar, (Zirabev), 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Bevacizumab (Avastin)",
+          "HCPCS Code": "J9035",
+          "Description": "Injection, bevacizumab, 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Bevacizumab-tnjn (Avzivi)",
+          "HCPCS Code": "J9999",
+          "Description": "Not otherwise classified, antineoplastic drugs"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Bevacizumab- maly (Alymsys)",
+          "HCPCS Code": "Q5126",
+          "Description": "Injection, bevacizumab-maly, biosimilar, (Alymsys), 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Bevacizumab- adcd (Vegzelma)",
+          "HCPCS Code": "Q5129",
+          "Description": "Injection, bevacizumab-adcd (Vegzelma), biosimilar, 10 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Ziv-aflibercept (Zaltrap)",
+          "HCPCS Code": "J9400",
+          "Description": "Injection, ziv-aflibercept, 1 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Bevacizumab - nwgd (Jobevne)",
+          "HCPCS Code": "Q5160",
+          "Description": "Injection, bevacizumab-nwgd (Jobevne), biosimilar, 10 mg"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "Billing",
+      "headers": [
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Avastin",
+          "HCPCS Code": "J9035",
+          "Description": "Injection, bevacizumab, 10 mg"
+        },
+        {
+          "Drug Name": "Zaltrap",
+          "HCPCS Code": "J9400",
+          "Description": "Injection, ziv-aflibercept, 1 mg"
+        },
+        {
+          "Drug Name": "Mvasi",
+          "HCPCS Code": "Q5107",
+          "Description": "Injection, bevacizumab-awwb, biosimilar, (Mvasi), 10 mg"
+        },
+        {
+          "Drug Name": "Zirabev",
+          "HCPCS Code": "Q5118",
+          "Description": "Injection, bevacizumab-bvzr, biosimilar, (Zirabev), 10 mg"
+        },
+        {
+          "Drug Name": "Alymsys",
+          "HCPCS Code": "Q5126",
+          "Description": "Injection, bevacizumab-maly, biosimilar, (Alymsys), 10 mg"
+        },
+        {
+          "Drug Name": "Vegzelma",
+          "HCPCS Code": "Q5129",
+          "Description": "Injection, bevacizumab-adcd (Vegzelma), biosimilar, 10 mg"
+        },
+        {
+          "Drug Name": "Avzivi",
+          "HCPCS Code": "J9999",
+          "Description": "No otherwise classified, antineoplastic drugs"
+        },
+        {
+          "Drug Name": "Jobeyne",
+          "HCPCS Code": "Q5160",
+          "Description": "Injection, bevacizumab-nwgd (Jobevne), biosimilar, 10 mg"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": [
+    {
+      "match": "section",
+      "reason": "reviewed section is a truncated title; PDF title wraps onto a second line"
+    }
+  ]
+}

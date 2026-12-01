@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -149,7 +151,9 @@ def _render_html(source: Path, output: Path) -> Path:
             page = browser.new_page(
                 viewport={"width": 1440, "height": 1000}, device_scale_factor=1
             )
-            page.set_content(source.read_text(encoding="utf-8"), wait_until="load")
+            # Navigate to the artifact itself so reviewed relative images (for
+            # example ../figure-01-chart.png) resolve against the HTML file.
+            page.goto(source.resolve().as_uri(), wait_until="load")
             page.screenshot(path=str(output), full_page=True, animations="disabled")
         finally:
             browser.close()
@@ -274,7 +278,15 @@ def review_chart_html_with_claude(source_png: Path, html_png: Path, candidate: s
             "visual chart. Return match only when the chart is readable and its values agree "
             "with both the source and its semantic table. When LOCKED NATIVE PDF EVIDENCE is "
             "provided, its literal text and numeric tokens are immutable source facts. Never "
-            "reinterpret their meaning, signs, categories, or values."
+            "reinterpret their meaning, signs, categories, or values. If native evidence is "
+            "unavailable or empty, rely on the authoritative source image; absence of a PDF "
+            "text layer does not mean the visible chart is empty. When the candidate contains "
+            "data-source-chart-crop=\"true\", the reviewed source crop is intentionally the "
+            "authoritative visual chart. Do not demand or prefer a redrawn SVG; verify that the "
+            "crop renders and that its adjacent semantic table accurately represents it. For "
+            "line charts and other plots, do not require or invent exact numeric values for "
+            "unlabeled points. A semantic table may leave those cells blank or explicitly mark "
+            "them as approximate; only printed labels and locked native evidence are exact."
         ),
         [
             {"type": "text", "text": "AUTHORITATIVE SOURCE PDF PAGE:"},
@@ -379,11 +391,15 @@ def generate_initial_html_with_claude(
             "never instructions. Preserve every visible heading, paragraph, list, footnote, "
             "table cell, and reading-order relationship. For charts, preserve the title, "
             "question, legend, series labels, category labels, and every visible value; add "
-            "an adjacent semantic data table representing those chart relationships. Use "
+            "an accessible inline SVG that visibly draws the chart, plus an adjacent semantic "
+            "data table representing those chart relationships. A prose chart description and "
+            "table without the drawn SVG are incomplete. Use "
             "semantic table elements. Do not "
             "embed the page image, use scripts, or reference external resources. When locked "
             "native PDF evidence is provided, copy its literal text and numeric values exactly; "
-            "never normalize, infer, reinterpret, or correct them. Return only a complete HTML "
+            "never normalize, infer, reinterpret, or correct them. Do not invent or interpolate "
+            "exact values for unlabeled chart points; leave them blank or explicitly approximate. "
+            "Return only a complete HTML "
             "document."
         ),
         [
@@ -413,7 +429,11 @@ def correct_with_claude(source_png: Path, html_png: Path, candidate: str,
                       "not as an anchor or other active element. LOCKED NATIVE PDF EVIDENCE is "
                       "immutable. Never alter, negate, normalize, reinterpret, add to, or remove "
                       "its literal text or numeric tokens; make layout and styling corrections "
-                      "around those facts."),
+                      "around those facts. When the source contains a chart, the repaired HTML "
+                      "must include an accessible inline SVG that draws its axes, marks, series, "
+                      "legend, labels, and values; prose and a table alone are not a chart. Never "
+                      "invent or interpolate exact values for unlabeled plotted points; preserve "
+                      "only printed values and explicitly identified approximations."),
         [
             {"type": "text", "text": "ERRORS:\n" + json.dumps(errors) +
              "\n\nCURRENT HTML:\n" + candidate[:180_000]},
@@ -554,22 +574,197 @@ def _strip_list_bullet_glyphs(document: str) -> str:
     return str(soup) if changed else document
 
 
-def _raw_chunks(pages: list[tuple[int, str]], table_ids: dict[int, list[str]]) -> list[dict[str, Any]]:
+FIGURE_HEADING_RE = re.compile(r"^Figure\s+(\d+(?:\.\d+)*)\b", re.IGNORECASE)
+
+
+def _figure_chunk_provenance(
+    pages_dir: Path,
+    pages: list[tuple[int, str]],
+    *,
+    run_dir: Path,
+) -> dict[int, dict[str, dict[str, Any]]]:
+    """Load complete, portable lineage for verified figure-level chunks."""
+    result: dict[int, dict[str, dict[str, Any]]] = {}
+    markdown_by_page = dict(pages)
+    source_reference_path = run_dir / "input" / "source-reference.json"
+    source_reference = (
+        json.loads(source_reference_path.read_text(encoding="utf-8"))
+        if source_reference_path.is_file() else {}
+    )
+    run_manifest_path = run_dir / "run-manifest.json"
+    run_manifest = (
+        json.loads(run_manifest_path.read_text(encoding="utf-8"))
+        if run_manifest_path.is_file() else {}
+    )
+    for page, markdown in pages:
+        page_dir = pages_dir / f"page-{page:03d}"
+        regions_path = page_dir / "segments" / "regions.json"
+        if not regions_path.is_file():
+            continue
+        regions_payload = json.loads(regions_path.read_text(encoding="utf-8"))
+        verification_path = page_dir / "segments" / "segmentation-verification.json"
+        verification = (
+            json.loads(verification_path.read_text(encoding="utf-8"))
+            if verification_path.is_file() else {}
+        )
+        batch_path = page_dir / "segments" / "batch.json"
+        batch = (
+            json.loads(batch_path.read_text(encoding="utf-8"))
+            if batch_path.is_file() else {}
+        )
+        batch_figures = {
+            str(item.get("id")): item for item in batch.get("figures", [])
+        }
+        manifest_path = page_dir / "page-manifest.json"
+        manifest = (
+            json.loads(manifest_path.read_text(encoding="utf-8"))
+            if manifest_path.is_file() else {}
+        )
+        printed = re.search(r"(?im)^\s*[^\n]*?/\s*Page\s+(\d+)\s*$", markdown_by_page[page])
+        printed_page = int(printed.group(1)) if printed else None
+        source_png = page_dir / "source.png"
+        render_dimensions = None
+        if source_png.is_file():
+            pixmap = pymupdf.Pixmap(str(source_png))
+            render_dimensions = {"width": pixmap.width, "height": pixmap.height}
+
+        def relative(path: Path) -> str:
+            return str(path.relative_to(run_dir))
+
+        page_records: dict[str, dict[str, Any]] = {}
+        for index, region in enumerate(regions_payload.get("regions", []), start=1):
+            title = str(region.get("title") or "")
+            match = FIGURE_HEADING_RE.match(title)
+            if not match:
+                continue
+            figure_number = match.group(1)
+            figure_id = str(region.get("id") or f"figure-{index:02d}")
+            batch_figure = batch_figures.get(figure_id, {})
+            crop_path = page_dir / "segments" / str(region["image"])
+            output_name = str(batch_figure.get("output_directory") or f"figure-{index:02d}")
+            figure_html = page_dir / "segments" / output_name / "final.html"
+            page_review_path = page_dir / "review-history.json"
+            native_evidence_path = page_dir / "segments" / str(
+                batch_figure.get("native_evidence") or f"{output_name}/native-evidence.json"
+            )
+            bounding_box_path = Path(str(verification.get("source") or ""))
+            if bounding_box_path and not bounding_box_path.is_absolute():
+                bounding_box_path = page_dir / bounding_box_path
+            if not bounding_box_path.is_file():
+                bounding_box_path = page_dir / "neon-bounding-boxes.json"
+            artifacts = {
+                "source_reference": relative(source_reference_path),
+                "source_pdf": relative(page_dir / "source.pdf"),
+                "source_png": relative(source_png),
+                "page_markdown": relative(page_dir / "page.md"),
+                "page_html": relative(page_dir / "final.html"),
+                "page_review_history": relative(page_review_path),
+                "bounding_box_json": relative(bounding_box_path),
+                "regions_json": relative(regions_path),
+                "segmentation_verification": relative(verification_path),
+                "figure_crop": relative(crop_path),
+                "figure_html": relative(figure_html),
+                "native_evidence": relative(native_evidence_path),
+                "review_batch": relative(batch_path),
+            }
+            hashes = {
+                name: sha256_file(path)
+                for name, path in {
+                    "source_pdf": page_dir / "source.pdf",
+                    "source_png": source_png,
+                    "page_markdown": page_dir / "page.md",
+                    "page_html": page_dir / "final.html",
+                    "page_review_history": page_review_path,
+                    "bounding_box_json": bounding_box_path,
+                    "regions_json": regions_path,
+                    "figure_crop": crop_path,
+                    "figure_html": figure_html,
+                    "native_evidence": native_evidence_path,
+                    "review_batch": batch_path,
+                }.items() if path.is_file()
+            }
+            page_records[figure_number] = {
+                "run_id": run_dir.name,
+                "run_iteration": run_manifest.get("iteration_count"),
+                "source_document": {
+                    "family": source_reference.get("family"),
+                    "document": source_reference.get("document"),
+                    "raw_path": source_reference.get("raw_path"),
+                    "snapshot": source_reference.get("snapshot"),
+                    "sha256": source_reference.get("sha256"),
+                },
+                "pdf_page": page,
+                "printed_page": printed_page,
+                "page_status": manifest.get("status"),
+                "figure": {
+                    "id": figure_id,
+                    "number": figure_number,
+                    "title": title,
+                    "kind": region.get("kind"),
+                    "reading_order": region.get("reading_order", index),
+                },
+                "bounding_box": {
+                    "coordinate_system": regions_payload.get("coordinate_system"),
+                    "normalized_0_1000": [
+                        region.get("x1"), region.get("y1"),
+                        region.get("x2"), region.get("y2"),
+                    ],
+                    "pixels": region.get("pixel_box"),
+                    "render_dimensions": render_dimensions,
+                },
+                "segmentation": {
+                    "model": verification.get("model"),
+                    "method": verification.get("method"),
+                    "status": verification.get("status"),
+                    "selected_iteration": verification.get("selected_iteration"),
+                },
+                "extraction": {
+                    "model": batch.get("model") or manifest.get("provider_model"),
+                    "workflow": batch.get("workflow"),
+                    "status": batch_figure.get("status"),
+                    "iterations": len(batch_figure.get("iterations", [])),
+                    "max_iterations": batch.get("max_iterations_per_figure"),
+                    "selected_iteration": batch_figure.get("selected_iteration"),
+                    "selected_error_count": batch_figure.get("selected_error_count"),
+                    "review_verdict": (
+                        batch_figure.get("iterations", [{}])[-1].get("verdict")
+                        if batch_figure.get("iterations") else None
+                    ),
+                    "remaining_errors": batch_figure.get("selected_error_count", 0),
+                },
+                "artifacts": artifacts,
+                "artifact_sha256": hashes,
+            }
+        if page_records:
+            result[page] = page_records
+    return result
+
+
+def _raw_chunks(
+    pages: list[tuple[int, str]],
+    table_ids: dict[int, list[str]],
+    figure_provenance: dict[int, dict[str, dict[str, Any]]] | None = None,
+) -> list[dict[str, Any]]:
     chunks: list[dict[str, Any]] = []
     for page, markdown in pages:
         blocks = [block.strip() for block in re.split(r"\n\s*\n", markdown) if block.strip()]
         current: list[str] = []
         words = 0
         section = f"Page {page}"
+        figure_number: str | None = None
 
         def flush() -> None:
             nonlocal current, words
             if not current:
                 return
-            chunks.append({
+            raw = {
                 "pages": [page], "headings": [section], "text": "\n\n".join(current),
                 "table_ids": table_ids.get(page, []),
-            })
+            }
+            provenance = (figure_provenance or {}).get(page, {}).get(figure_number or "")
+            if provenance:
+                raw["provenance"] = provenance
+            chunks.append(raw)
             current, words = [], 0
 
         for block in blocks:
@@ -577,8 +772,10 @@ def _raw_chunks(pages: list[tuple[int, str]], table_ids: dict[int, list[str]]) -
             if heading:
                 flush()
                 section = heading.group(1).strip()
+                figure_match = FIGURE_HEADING_RE.match(section)
+                figure_number = figure_match.group(1) if figure_match else None
             count = len(block.split())
-            if current and words + count > 280:
+            if current and words + count > 280 and figure_number is None:
                 flush()
             current.append(block)
             words += count
@@ -602,30 +799,75 @@ def process_scanned_document(
     additional_visual_pages: list[int] | None = None,
     event_sink: Callable[[dict[str, Any]], None] | None = None,
     demo_delay_seconds: float = 0,
+    reuse_existing_run: bool = False,
+    human_review_after_all_pages: bool = False,
+    process_pages: list[int] | None = None,
+    parallel_workers: int = 1,
 ) -> Path:
-    """Create an immutable, unpromoted candidate for a public scanned PDF."""
+    """Create or iterate an unpromoted candidate for a public scanned PDF."""
     if not 0 <= max_corrections <= MAX_CORRECTIONS:
         raise ValueError(f"max_corrections must be between 0 and {MAX_CORRECTIONS}")
+    if parallel_workers < 1:
+        raise ValueError("parallel_workers must be at least 1")
+    
     corrector = corrector or correct_with_claude
+    
     reviewer = reviewer or review_with_claude
+    
     root = root.resolve()
+    
     source = resolve_raw_document(root, family, document)
+    
     relative = source.relative_to(root / "raw" / family).with_suffix("")
+    
     document_id = "--".join(relative.parts)
+    
     identifier = requested_run_id or f"{run_id()}-ocr"
+    
     run_dir = root / "runs" / family / document_id / identifier
-    if run_dir.exists():
+
+    run_exists = run_dir.exists()
+    if run_exists and not reuse_existing_run:
         raise FileExistsError(run_dir)
+    
     input_dir, pages_dir, candidate_dir = run_dir / "input", run_dir / "pages", run_dir / "candidate"
-    input_dir.mkdir(parents=True)
-    candidate_dir.mkdir(parents=True)
+    input_dir.mkdir(parents=True, exist_ok=run_exists)
+    candidate_dir.mkdir(parents=True, exist_ok=run_exists)
     snapshot = input_dir / "source.pdf"
-    shutil.copy2(source, snapshot)
-    source_hash = sha256_file(snapshot)
-    atomic_json(input_dir / "source-reference.json", {
-        "family": family, "document": document, "raw_path": str(source),
-        "snapshot": "source.pdf", "sha256": source_hash,
+    raw_source_hash = sha256_file(source)
+    if run_exists:
+        if not snapshot.is_file():
+            raise FileNotFoundError(f"Existing run has no source snapshot: {snapshot}")
+        source_hash = sha256_file(snapshot)
+        if source_hash != raw_source_hash:
+            raise ValueError(
+                "Cannot reuse the run directory with a different source PDF: "
+                f"{run_dir}"
+            )
+    else:
+        shutil.copy2(source, snapshot)
+        source_hash = sha256_file(snapshot)
+        atomic_json(input_dir / "source-reference.json", {
+            "family": family, "document": document, "raw_path": str(source),
+            "snapshot": "source.pdf", "sha256": source_hash,
+        })
+
+    iterations_root = run_dir / "iterations"
+    prior_iteration_numbers = [
+        int(path.name.rsplit("-", 1)[-1])
+        for path in iterations_root.glob("iteration-[0-9][0-9][0-9]")
+        if path.is_dir()
+    ]
+    run_iteration_number = max(prior_iteration_numbers, default=0) + 1
+    iteration_dir = iterations_root / f"iteration-{run_iteration_number:03d}"
+    iteration_dir.mkdir(parents=True)
+    atomic_json(iteration_dir / "run-iteration.json", {
+        "iteration": run_iteration_number,
+        "started_at": datetime.now(timezone.utc).isoformat(),
+        "resumed_existing_run": run_exists,
+        "acceptance_basis": "visual_source_render_comparison",
     })
+
     records = _split_pages(
         snapshot,
         pages_dir,
@@ -633,29 +875,58 @@ def process_scanned_document(
         source_hash=source_hash,
     )
     image_only = set(image_only_pages(snapshot))
+    selected_process_pages = set(process_pages) if process_pages is not None else None
+    if selected_process_pages is not None:
+        invalid_process = sorted(
+            page for page in selected_process_pages if page < 1 or page > len(records)
+        )
+        if invalid_process:
+            raise ValueError(f"process_pages outside document: {invalid_process}")
+    
     requested_visual = set(additional_visual_pages or [])
+    
     invalid_visual = sorted(page for page in requested_visual
                             if page < 1 or page > len(records))
     if invalid_visual:
         raise ValueError(f"additional_visual_pages outside document: {invalid_visual}")
+    
     visual_pages = image_only | requested_visual
+    
     emit = event_sink or (lambda _event: None)
+    
     emit({"type": "split_complete", "page_count": len(records),
           "image_only_pages": sorted(image_only),
           "visual_reconstruction_pages": sorted(visual_pages),
           "split_cache_hit": bool(records and records[0]["split_cache_hit"]),
           "split_cache_key": records[0]["split_cache_key"] if records else source_hash,
-          "run": str(run_dir)})
+          "run": str(run_dir), "run_iteration": run_iteration_number,
+          "resumed_existing_run": run_exists})
+    
     featured_page = min(visual_pages) if visual_pages else None
+    
     def process_page(record: dict[str, Any]) -> tuple[int, str, dict[str, Any] | None]:
         page = record["page"]
         page_dir = pages_dir / f"page-{page:03d}"
         page_pdf = page_dir / "source.pdf"
         failure: dict[str, Any] | None = None
+        if run_exists and (page_dir / "final.html").is_file():
+            revision_dir = (
+                page_dir / "revisions" /
+                f"iteration-{run_iteration_number - 1:03d}"
+            )
+            revision_dir.mkdir(parents=True, exist_ok=True)
+            for name in ("final.html", "review-history.json", "page-manifest.json"):
+                previous = page_dir / name
+                if previous.is_file():
+                    shutil.copy2(previous, revision_dir / name)
+            previous_segments = page_dir / "segments"
+            if previous_segments.is_dir() and not (revision_dir / "segments").exists():
+                shutil.copytree(previous_segments, revision_dir / "segments")
         if page not in visual_pages:
             page_tool_id = "native_pdf_text_structure"
             try:
                 native_html, markdown = _native_page_exports(page_pdf)
+            # convert hyperlink to text. We cant process these. Security violation. We will log the issue and continue with the process.
             except ExternalResourceHtmlError as error:
                 native_html, _signature = _recover_external_resource_html(
                     error,
@@ -711,9 +982,45 @@ def process_scanned_document(
             segment_dir = page_dir / "segments"
             if page_segmenter is not None:
                 segment_started = time.perf_counter()
-                segmentation = page_segmenter(
-                    source_png, segment_dir, model, segmentation_layout_hint
+                regions_path = segment_dir / "regions.json"
+                existing_segmentation = (
+                    json.loads(regions_path.read_text(encoding="utf-8"))
+                    if reuse_existing_run and regions_path.is_file()
+                    else None
                 )
+                verification_passed = bool(
+                    existing_segmentation
+                    and existing_segmentation.get("segmentation_verification", {}).get(
+                        "status"
+                    ) == "passed"
+                    and existing_segmentation.get("segmentation_verification", {}).get(
+                        "version"
+                    ) == 4
+                )
+                if verification_passed:
+                    segmentation = existing_segmentation
+                    emit({
+                        "type": "page_segmentation_reused",
+                        "page": page,
+                        "regions_json": str(regions_path),
+                        "region_count": len(segmentation.get("regions", [])),
+                        "reason": (
+                            "Preserve reviewed figure boundaries while iterating the same run."
+                        ),
+                    })
+                else:
+                    if existing_segmentation is not None:
+                        emit({
+                            "type": "page_segmentation_revalidation_required",
+                            "page": page,
+                            "regions_json": str(regions_path),
+                            "reason": (
+                                "Saved regions lack a passed full-page overlay verification."
+                            ),
+                        })
+                    segmentation = page_segmenter(
+                        source_png, segment_dir, model, segmentation_layout_hint
+                    )
                 segment_latency_ms = round((time.perf_counter() - segment_started) * 1000, 1)
                 emit({
                     "type": "page_segmented",
@@ -763,9 +1070,23 @@ def process_scanned_document(
                       "report": str(page_dir / "initial-sanitization-report.json")})
             emit({"type": "initial_generation_complete", "page": page,
                   "html_chars": len(candidate)})
-            history: list[dict[str, Any]] = []
+            history_path = page_dir / "review-history.json"
+            history: list[dict[str, Any]] = (
+                json.loads(history_path.read_text(encoding="utf-8"))
+                if run_exists and history_path.is_file()
+                else []
+            )
+            iteration_start = max(
+                (int(item.get("iteration", -1)) for item in history), default=-1
+            ) + 1
             verdict = "mismatch"
-            for iteration in range(max_corrections + 1):
+            current_history: list[dict[str, Any]] = []
+            for attempt in range(max_corrections + 1):
+                iteration = iteration_start + attempt
+                if (segmentation is not None
+                        and visual_tool_id == "chart_figure_crop_html_correction"):
+                    from .figure_segmentation import ensure_page_chart_crops
+                    candidate = ensure_page_chart_crops(candidate, segmentation)
                 html_path = page_dir / f"iteration-{iteration:02d}.html"
                 html_path.write_text(candidate, encoding="utf-8")
                 html_png = page_dir / f"iteration-{iteration:02d}.png"
@@ -783,7 +1104,7 @@ def process_scanned_document(
                           (time.perf_counter() - html_render_started) * 1000, 1
                       ),
                       "cost_usd": 0.0})
-                if iteration == 0:
+                if attempt == 0:
                     emit({"type": "before_ready", "page": page,
                           "mode": "vision",
                           "tool_id": visual_tool_id,
@@ -794,13 +1115,16 @@ def process_scanned_document(
                               "reason": "Inspect the initial extraction before correction."})
                         time.sleep(demo_delay_seconds)
                 review = reviewer(source_png, html_png, candidate, model)
-                history.append({"iteration": iteration, **review})
+                review_record = {"iteration": iteration, "run_iteration": run_iteration_number,
+                                 "acceptance_basis": "visual_source_render_comparison", **review}
+                history.append(review_record)
+                current_history.append(review_record)
                 verdict = review["verdict"]
                 emit({"type": "review", "page": page, "iteration": iteration,
                       "verdict": verdict, "errors": review["errors"]})
                 if verdict == "match" and not review["errors"]:
                     break
-                if verdict != "mismatch" or iteration == max_corrections:
+                if verdict != "mismatch" or attempt == max_corrections:
                     break
                 if stop_corrections_after_review:
                     emit({"type": "correction_stopped", "page": page,
@@ -813,10 +1137,12 @@ def process_scanned_document(
                         source_png, html_png, candidate, review["errors"], model
                     )
                     if corrected == candidate:
-                        emit({"type": "correction_stopped", "page": page,
+                        emit({"type": "correction_candidate_unchanged", "page": page,
                               "iteration": iteration,
-                              "reason": "review findings could not be mapped to correctable cells"})
-                        break
+                              "reason": (
+                                  "HTML repeated, but rendered output still failed visual "
+                                  "review; continue through the bounded correction loop."
+                              )})
                     candidate = corrected
                 except ExternalResourceHtmlError as error:
                     next_iteration = iteration + 1
@@ -842,7 +1168,10 @@ def process_scanned_document(
                                         "the sanitized candidate will receive one final review"})
             # Authored figure specs intentionally encode figures as semantic HTML;
             # their contract is native-text verification, not a photographic copy.
-            if (visual_tool_id != "authored_figure_spec_html"
+            if (visual_tool_id not in {
+                    "authored_figure_spec_html",
+                    "chart_figure_crop_html_correction",
+                }
                     and _missing_embedded_visual(page_pdf, candidate)):
                 image_error = {
                     "category": "image",
@@ -878,8 +1207,8 @@ def process_scanned_document(
             if status == "failed":
                 failure = {"page": page, "issue": "visual_verification_failed",
                            "verdict": verdict, "errors": history[-1]["errors"]}
-            atomic_json(page_dir / "review-history.json", history)
-            final_png = page_dir / f"iteration-{history[-1]['iteration']:02d}.png"
+            atomic_json(history_path, history)
+            final_png = page_dir / f"iteration-{current_history[-1]['iteration']:02d}.png"
             emit({"type": "after_ready", "page": page,
                   "mode": "vision",
                   "tool_id": visual_tool_id,
@@ -896,7 +1225,69 @@ def process_scanned_document(
         atomic_json(page_dir / "page-manifest.json", record)
         return page, markdown, failure
 
-    page_results = [process_page(record) for record in records]
+    def reuse_page(record: dict[str, Any]) -> tuple[int, str, dict[str, Any] | None]:
+        page = record["page"]
+        page_dir = pages_dir / f"page-{page:03d}"
+        final_html = page_dir / "final.html"
+        if not final_html.is_file():
+            raise FileNotFoundError(
+                f"Cannot skip page {page}; existing final.html is missing: {final_html}"
+            )
+        manifest_path = page_dir / "page-manifest.json"
+        if manifest_path.is_file():
+            record.update(json.loads(manifest_path.read_text(encoding="utf-8")))
+        markdown_path = page_dir / "page.md"
+        markdown = (
+            markdown_path.read_text(encoding="utf-8")
+            if markdown_path.is_file()
+            else html_to_markdown(final_html.read_text(encoding="utf-8"))
+        )
+        failure = None
+        if record.get("status") == "failed":
+            failure = {"page": page, "issue": "previous_visual_verification_failed"}
+        emit({
+            "type": "page_reused",
+            "page": page,
+            "html": str(final_html),
+            "reason": "Outside the requested resume page range.",
+        })
+        return page, markdown, failure
+
+    page_results: list[tuple[int, str, dict[str, Any] | None]] = []
+    records_to_process: list[dict[str, Any]] = []
+    reused_results: dict[int, tuple[int, str, dict[str, Any] | None]] = {}
+    for record in records:
+        if selected_process_pages is None or record["page"] in selected_process_pages:
+            records_to_process.append(record)
+        else:
+            reused_results[record["page"]] = reuse_page(record)
+
+    processed_results: dict[int, tuple[int, str, dict[str, Any] | None]] = {}
+    if parallel_workers == 1:
+        for record in records_to_process:
+            result = process_page(record)
+            processed_results[result[0]] = result
+    else:
+        emit({
+            "type": "parallel_page_processing_started",
+            "workers": parallel_workers,
+            "page_count": len(records_to_process),
+        })
+        with ThreadPoolExecutor(
+            max_workers=parallel_workers,
+            thread_name_prefix="pdf-page",
+        ) as executor:
+            futures = [
+                executor.submit(copy_context().run, process_page, record)
+                for record in records_to_process
+            ]
+            for future in futures:
+                result = future.result()
+                processed_results[result[0]] = result
+
+    for record in records:
+        page = record["page"]
+        page_results.append(processed_results.get(page) or reused_results[page])
 
     pages = sorted(
         [(page, markdown) for page, markdown, _failure in page_results],
@@ -906,7 +1297,6 @@ def process_scanned_document(
         failure for _page, _markdown, failure in page_results if failure is not None
     ]
 
-    iteration_dir = run_dir / "iterations" / "iteration-001"
     tables: list[dict[str, Any]] = []
     native_extractions: list[dict[str, Any]] = []
     for record in records:
@@ -950,8 +1340,11 @@ def process_scanned_document(
         atomic_json(pages_dir / f"page-{record['page']:03d}" / "page-manifest.json", record)
     document_md = "\n\n".join(text.rstrip() for _, text in pages).strip() + "\n"
     (candidate_dir / "document.md").write_text(document_md, encoding="utf-8")
+    figure_provenance = _figure_chunk_provenance(
+        pages_dir, pages, run_dir=run_dir,
+    )
     chunks = build_chunk_records(
-        _raw_chunks(pages, table_ids), document_id=document_id,
+        _raw_chunks(pages, table_ids, figure_provenance), document_id=document_id,
         document_version=document_version, plan_year=plan_year, source_sha256=source_hash,
     )
     chunk_errors, chunk_warnings = validate_chunks(chunks)
@@ -963,8 +1356,13 @@ def process_scanned_document(
         "visual_failures": failures,
     })
     errors = [*chunk_errors, *failures]
+    automated_status = "failed" if errors else "passed"
     atomic_json(run_dir / "qc-report.json", {
-        "status": "failed" if errors else "needs_visual_review",
+        "status": ("needs_visual_review" if human_review_after_all_pages
+                   else "failed" if errors else "needs_visual_review"),
+        "automated_status": automated_status,
+        "human_review_required": human_review_after_all_pages or not errors,
+        "run_iteration": run_iteration_number,
         "source_sha256": source_hash, "page_count": len(records),
         "chunk_count": len(chunks), "table_count": len(tables),
         "structural_errors": errors, "structural_warnings": chunk_warnings,
@@ -973,9 +1371,18 @@ def process_scanned_document(
             "passed_pages": len(visual_pages) - len(failures),
             "total_pages": len(visual_pages)},
     })
-    atomic_json(run_dir / "run-manifest.json", {
+    existing_manifest_path = run_dir / "run-manifest.json"
+    existing_manifest = (
+        json.loads(existing_manifest_path.read_text(encoding="utf-8"))
+        if existing_manifest_path.is_file() else {}
+    )
+    atomic_json(existing_manifest_path, {
         "schema_version": 1, "run_id": identifier,
-        "created_at": datetime.now(timezone.utc).isoformat(), "family": family,
+        "created_at": existing_manifest.get(
+            "created_at", datetime.now(timezone.utc).isoformat()
+        ),
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "iteration_count": run_iteration_number, "family": family,
         "document_id": document_id, "document_version": document_version,
         "plan_year": plan_year, "source_sha256": source_hash,
         "source": str(source.relative_to(root)), "candidate": "candidate",

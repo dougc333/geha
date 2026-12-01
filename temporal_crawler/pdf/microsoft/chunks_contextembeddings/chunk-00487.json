@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00487",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    74
+  ],
+  "page_start": 74,
+  "page_end": 74,
+  "section": "NOTE 17 - EMPLOYEE STOCK AND SAVINGS PLANS",
+  "section_path": [
+    "NOTE 17 - EMPLOYEE STOCK AND SAVINGS PLANS"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 74,
+      "bbox": [
+        39.0,
+        560.011,
+        555.168,
+        593.224
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        335
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "74": [
+      39.0,
+      560.011,
+      555.168,
+      593.224
+    ]
+  },
+  "text_sha256": "969fef6ccc00d482c5420912ec4c831c16a1846bd540fcfa42f548cd69b42ba1",
+  "text": "We grant stock-based compensation to employees and directors. Awards that expire or are canceled without delivery of shares generally become available for issuance under the plans. We issue new shares of Microsoft common stock to satisfy vesting of awards granted under our stock plans. We also have an ESPP for all eligible employees.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00487.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk is from Note 17, \"Employee Stock and Savings Plans,\" in the Notes to Financial Statements of Microsoft's Annual Report for fiscal year 2026. It introduces the company's stock-based compensation practices and employee stock purchase plan.",
+  "contextual_retrieval_text": "This chunk is from Note 17, \"Employee Stock and Savings Plans,\" in the Notes to Financial Statements of Microsoft's Annual Report for fiscal year 2026. It introduces the company's stock-based compensation practices and employee stock purchase plan.\n\nWe grant stock-based compensation to employees and directors. Awards that expire or are canceled without delivery of shares generally become available for issuance under the plans. We issue new shares of Microsoft common stock to satisfy vesting of awards granted under our stock plans. We also have an ESPP for all eligible employees.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:48:00.657364+00:00",
+  "usage": {
+    "prompt_tokens": 55703,
+    "completion_tokens": 49,
+    "total_tokens": 55752,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55703,
+      "completion_tokens": 49,
+      "total_tokens": 55752,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:47:59.738727+00:00",
+  "seconds": 0.9181,
+  "cost": {
+    "available": true,
+    "usd": 0.00045623,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nWe grant stock-based compensation to employees and directors. Awards that expire or are canceled without delivery of shares generally become available for issuance under the plans. We issue new shares of Microsoft common stock to satisfy vesting of awards granted under our stock plans. We also have an ESPP for all eligible employees.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

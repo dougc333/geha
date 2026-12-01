@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00124",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    17
+  ],
+  "page_start": 17,
+  "page_end": 17,
+  "section": "Windows and Devices",
+  "section_path": [
+    "Windows and Devices"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 17,
+      "bbox": [
+        39.0,
+        612.66,
+        555.109,
+        657.873
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        437
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "17": [
+      39.0,
+      612.66,
+      555.109,
+      657.873
+    ]
+  },
+  "text_sha256": "fc098ac9d9be7f8291823a4f7e1f0a3626efa9109bb46c4c803ec79f5a963652",
+  "text": "The Windows operating system is designed to deliver a more personal computing experience for users by enabling consistency of experience, applications, and information across their devices. Windows OEM revenue is impacted significantly by the number of Windows operating system licenses purchased by OEMs, which they pre-install on the devices they sell. In addition to computing device market volume, Windows OEM revenue is impacted by:",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00124.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the \"Business\" section of Microsoft's Annual Report 2026, within the \"More Personal Computing\" segment description under the \"Windows and Devices\" subsection. It describes the Windows operating system and the factors affecting Windows OEM revenue.",
+  "contextual_retrieval_text": "This chunk appears in the \"Business\" section of Microsoft's Annual Report 2026, within the \"More Personal Computing\" segment description under the \"Windows and Devices\" subsection. It describes the Windows operating system and the factors affecting Windows OEM revenue.\n\nThe Windows operating system is designed to deliver a more personal computing experience for users by enabling consistency of experience, applications, and information across their devices. Windows OEM revenue is impacted significantly by the number of Windows operating system licenses purchased by OEMs, which they pre-install on the devices they sell. In addition to computing device market volume, Windows OEM revenue is impacted by:",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:40:03.503905+00:00",
+  "usage": {
+    "prompt_tokens": 55717,
+    "completion_tokens": 51,
+    "total_tokens": 55768,
+    "cached_tokens": 55510,
+    "provider": {
+      "prompt_tokens": 55717,
+      "completion_tokens": 51,
+      "total_tokens": 55768,
+      "prompt_tokens_details": {
+        "cached_tokens": 55510
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55510,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:40:02.097629+00:00",
+  "seconds": 1.406,
+  "cost": {
+    "available": true,
+    "usd": 0.00045636,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nThe Windows operating system is designed to deliver a more personal computing experience for users by enabling consistency of experience, applications, and information across their devices. Windows OEM revenue is impacted significantly by the number of Windows operating system licenses purchased by OEMs, which they pre-install on the devices they sell. In addition to computing device market volume, Windows OEM revenue is impacted by:\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

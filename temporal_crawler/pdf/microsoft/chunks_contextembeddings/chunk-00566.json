@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00566",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    85
+  ],
+  "page_start": 85,
+  "page_end": 85,
+  "section": "Bradford L. Smith",
+  "section_path": [
+    "Bradford L. Smith"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 85,
+      "bbox": [
+        309.0,
+        581.011,
+        416.257,
+        590.224
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        24
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "85": [
+      309.0,
+      581.011,
+      416.257,
+      590.224
+    ]
+  },
+  "text_sha256": "33dc313bbc35d1b2ed0595e4929efaa194473eb6f86ba2c45fc834763b394611",
+  "text": "Vice Chair and President",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00566.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the \"Directors and Executive Officers of Microsoft Corporation\" section near the end of the 2026 Annual Report, within the list of executive officers. It identifies the title held by Bradford L. Smith.",
+  "contextual_retrieval_text": "This chunk appears in the \"Directors and Executive Officers of Microsoft Corporation\" section near the end of the 2026 Annual Report, within the list of executive officers. It identifies the title held by Bradford L. Smith.\n\nVice Chair and President",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:49:46.311301+00:00",
+  "usage": {
+    "prompt_tokens": 55649,
+    "completion_tokens": 46,
+    "total_tokens": 55695,
+    "cached_tokens": 55520,
+    "provider": {
+      "prompt_tokens": 55649,
+      "completion_tokens": 46,
+      "total_tokens": 55695,
+      "prompt_tokens_details": {
+        "cached_tokens": 55520
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55520,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:49:45.162291+00:00",
+  "seconds": 1.1484,
+  "cost": {
+    "available": true,
+    "usd": 0.00042702,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nVice Chair and President\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

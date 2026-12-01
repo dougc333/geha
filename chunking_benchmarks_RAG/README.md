@@ -1,5 +1,23 @@
 # Table-Aware Coverage Policy RAG
 
+This compares table aware RAG vs different hierarchial configurations
+
+# PDF policy table
+#   → embed each row as a searchable child
+#   → retrieve the matching row
+#   → return the complete parent table
+#   → optionally ask an LLM to answer from that table
+
+# Why this matters: returning only the matching row can omit table headings, qualifiers, preferred/non-preferred status, or surrounding criteria. Returning the complete table preserves that context.
+
+
+1. table_rag.py: stores table rows as child vectors in PostgreSQL/pgvector and retrieves their complete parent tables.
+2. medical_claims_advisor.py: routes medical-policy questions through deterministic billing-code, drug, condition and policy-name lookups before using semantic search.
+3. medical_claims_advisor_ui.py: Streamlit Medical Claims Advisor.
+4. extract_pdf_tables_html.py: extracts reviewed table evidence.
+5. evaluate_*.py: evaluates 11 retrieval/routing case families.
+6. benchmark_chunkers.py: the narrower chunking comparison inside the larger project.
+
 ## This example iilustrates several points with structured vs unstructured data, context in structured data, how a MCP server/tool call can't accept tables but humans can. 
 1. There are different types of text documents. A fiction book is unstructured text. A axriv paper or policy coverage pdf has tables in it. Any tables define a structure. The naive implementation is to return an individual row with some included context information like the table title or row headers. This results in lower performance RAG systems. One solution is to return a table to the user and return a limited number of rows to the agent.  For a simple table: A 200-row, 8-column table is roughly 5,000–10,000 tokens, while 3 rows are about 200. You can test this using autotokenizer. 
 2. This is where text gets garbled because of legacy OCR pipelines. LLMs can correct these errors.

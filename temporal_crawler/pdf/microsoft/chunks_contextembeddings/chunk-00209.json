@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00209",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    29
+  ],
+  "page_start": 29,
+  "page_end": 29,
+  "section": "More Personal Computing",
+  "section_path": [
+    "More Personal Computing"
+  ],
+  "content_types": [
+    "list_item"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 29,
+      "bbox": [
+        64.0,
+        354.71,
+        415.468,
+        363.923
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        78
+      ],
+      "content_type": "list_item",
+      "item_index": 0
+    },
+    {
+      "page": 29,
+      "bbox": [
+        64.0,
+        372.36,
+        555.05,
+        393.573
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        188
+      ],
+      "content_type": "list_item",
+      "item_index": 1
+    },
+    {
+      "page": 29,
+      "bbox": [
+        64.0,
+        402.01,
+        555.053,
+        435.223
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        277
+      ],
+      "content_type": "list_item",
+      "item_index": 2
+    }
+  ],
+  "page_bounds": {
+    "29": [
+      64.0,
+      354.71,
+      555.053,
+      435.223
+    ]
+  },
+  "text_sha256": "af496bd4284ffdd3da60452dbee26ef47ae09bf08d1fee2f2e6eb4d5967f1465",
+  "text": "- Cost of revenue decreased $1.8 billion or 7% driven by lower hardware sales.\n- Gross margin increased $1.2 billion or 4% driven by growth in Search advertising and Windows OEM. Gross margin percentage increased driven by sales mix shift to higher margin businesses.\n- Operating expenses increased $940 million or 6% driven by impairment and other related expenses in our XBOX business and continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00209.json",
+  "context_status": "completed",
+  "retrieval_context": "In the Management's Discussion and Analysis section of Microsoft's Annual Report 2026, under \"Segment Results of Operations,\" this chunk falls within the \"More Personal Computing\" subsection for the fiscal year 2026 compared with fiscal year 2025. It discusses cost of revenue, gross margin, and operating expenses for that segment.",
+  "contextual_retrieval_text": "In the Management's Discussion and Analysis section of Microsoft's Annual Report 2026, under \"Segment Results of Operations,\" this chunk falls within the \"More Personal Computing\" subsection for the fiscal year 2026 compared with fiscal year 2025. It discusses cost of revenue, gross margin, and operating expenses for that segment.\n\n- Cost of revenue decreased $1.8 billion or 7% driven by lower hardware sales.\n- Gross margin increased $1.2 billion or 4% driven by growth in Search advertising and Windows OEM. Gross margin percentage increased driven by sales mix shift to higher margin businesses.\n- Operating expenses increased $940 million or 6% driven by impairment and other related expenses in our XBOX business and continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:41:50.323803+00:00",
+  "usage": {
+    "prompt_tokens": 55748,
+    "completion_tokens": 67,
+    "total_tokens": 55815,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55748,
+      "completion_tokens": 67,
+      "total_tokens": 55815,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:41:49.325442+00:00",
+  "seconds": 0.998,
+  "cost": {
+    "available": true,
+    "usd": 0.00049133,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\n- Cost of revenue decreased $1.8 billion or 7% driven by lower hardware sales.\n- Gross margin increased $1.2 billion or 4% driven by growth in Search advertising and Windows OEM. Gross margin percentage increased driven by sales mix shift to higher margin businesses.\n- Operating expenses increased $940 million or 6% driven by impairment and other related expenses in our XBOX business and continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00191",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    27
+  ],
+  "page_start": 27,
+  "page_end": 27,
+  "section": "Fiscal Year 2026 Compared with Fiscal Year 2025",
+  "section_path": [
+    "Fiscal Year 2026 Compared with Fiscal Year 2025"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 27,
+      "bbox": [
+        39.0,
+        258.61,
+        554.995,
+        279.823
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        126
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "27": [
+      39.0,
+      258.61,
+      554.995,
+      279.823
+    ]
+  },
+  "text_sha256": "cc4a251e31e1d8f89f8e4c0521aa60dba751b84e6ee53e8da2418c61d0de2eb5",
+  "text": "Operating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00191.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the Management's Discussion and Analysis (MD&A) section of Microsoft's Annual Report 2026, within the \"Fiscal Year 2026 Compared with Fiscal Year 2025\" discussion of summary results of operations. It addresses the drivers of the year-over-year increase in operating income for fiscal year 2026.",
+  "contextual_retrieval_text": "This chunk appears in the Management's Discussion and Analysis (MD&A) section of Microsoft's Annual Report 2026, within the \"Fiscal Year 2026 Compared with Fiscal Year 2025\" discussion of summary results of operations. It addresses the drivers of the year-over-year increase in operating income for fiscal year 2026.\n\nOperating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:41:31.286425+00:00",
+  "usage": {
+    "prompt_tokens": 55667,
+    "completion_tokens": 69,
+    "total_tokens": 55736,
+    "cached_tokens": 55508,
+    "provider": {
+      "prompt_tokens": 55667,
+      "completion_tokens": 69,
+      "total_tokens": 55736,
+      "prompt_tokens_details": {
+        "cached_tokens": 55508
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55508,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:41:30.330452+00:00",
+  "seconds": 0.9555,
+  "cost": {
+    "available": true,
+    "usd": 0.00046355,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nOperating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

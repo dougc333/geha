@@ -1,1 +1,0 @@
-"""Shared processing benchmark implementations."""

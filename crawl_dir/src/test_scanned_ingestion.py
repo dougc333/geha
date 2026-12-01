@@ -151,7 +151,9 @@ class ScannedIngestionTests(unittest.TestCase):
 
         with patch(
             "crawl_dir.src.pipeline.scanned_ingestion.generate_initial_html_with_claude",
-            return_value="<html><body>chart</body></html>",
+            return_value=(
+                "<html><body><svg><rect width='10' height='10'/></svg>chart</body></html>"
+            ),
         ), patch(
             "crawl_dir.src.pipeline.scanned_ingestion._render_html", side_effect=render,
         ), patch(
@@ -159,7 +161,10 @@ class ScannedIngestionTests(unittest.TestCase):
             side_effect=lambda *_args: next(reviews),
         ), patch(
             "crawl_dir.src.pipeline.scanned_ingestion.correct_with_claude",
-            return_value="<html><body>corrected chart</body></html>",
+            return_value=(
+                "<html><body><svg><rect width='10' height='10'/></svg>"
+                "corrected chart</body></html>"
+            ),
         ), patch(
             "crawl_dir.src.pipeline.figure_segmentation._assemble_page_html",
             return_value="<html><body>assembled page</body></html>",
@@ -190,8 +195,8 @@ class ScannedIngestionTests(unittest.TestCase):
                 "pixel_box": [0, 0, 200, 120], "image": crop.name,
             }],
         }
-        first = "<html><body>first</body></html>"
-        second = "<html><body>second</body></html>"
+        first = "<html><body><svg><rect width='10' height='10'/></svg>first</body></html>"
+        second = "<html><body><svg><rect width='10' height='10'/></svg>second</body></html>"
         reviews = iter([
             {"verdict": "mismatch", "errors": [
                 {"category": "layout", "source_evidence": "a",
@@ -307,6 +312,21 @@ class ScannedIngestionTests(unittest.TestCase):
         self.assertEqual([chunk["headings"] for chunk in chunks], [
             ["Bill of Lading"], ["SHIPPER"],
         ])
+
+    def test_figure_chunk_keeps_table_notes_and_source_atomic(self):
+        body = " ".join(f"value-{index}" for index in range(300))
+        provenance = {147: {"8.12": {"figure": {"id": "fig_8_12"}}}}
+        chunks = _raw_chunks([(
+            147,
+            "## Figure 8.12 Annual Deductibles\n\n"
+            f"{body}\n\n| Firm | Value |\n| --- | --- |\n| All | 41% |\n\n"
+            "NOTE: Complete note.\n\nSOURCE: KFF, 2025",
+        )], {147: []}, provenance)
+
+        self.assertEqual(len(chunks), 1)
+        self.assertIn("NOTE: Complete note.", chunks[0]["text"])
+        self.assertTrue(chunks[0]["text"].endswith("SOURCE: KFF, 2025"))
+        self.assertEqual(chunks[0]["provenance"]["figure"]["id"], "fig_8_12")
 
     def test_public_pdf_download_requires_confirmation(self):
         with patch("crawl_dir.src.ingestion_mcp.download_one") as download:

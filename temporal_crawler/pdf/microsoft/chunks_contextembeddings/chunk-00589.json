@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00589",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    86
+  ],
+  "page_start": 86,
+  "page_end": 86,
+  "section": "Environmental, Social, and Governance (ESG)/Corporate Responsibility",
+  "section_path": [
+    "Environmental, Social, and Governance (ESG)/Corporate Responsibility"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 86,
+      "bbox": [
+        309.001,
+        511.011,
+        555.192,
+        640.224
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        545
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "86": [
+      309.001,
+      511.011,
+      555.192,
+      640.224
+    ]
+  },
+  "text_sha256": "e5f1779b451d338b49b4927cf3a190d736b20f8aa01a05df98786df7fef144a9",
+  "text": "Strong governance, ethical standards, and transparency guide how we engage with customers, partners, and communities and advance an inclusive, sustainable future. This commitment is central to our mission to empower every person and organization to achieve more. We consider how our decisions affect people and communities and engage diverse stakeholders to inform our approach, respond to impacts, and support broader progress. Our reporting addresses the environmental, social, and governance issues most important to Microsoft's stakeholders.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00589.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk is the closing \"Environmental, Social, and Governance (ESG)/Corporate Responsibility\" section of Microsoft's Annual Report 2026, appearing at the very end of the document after the Investor Relations information. It describes the company's governance and sustainability commitments and directs readers to Microsoft's Corporate Responsibility reporting.",
+  "contextual_retrieval_text": "This chunk is the closing \"Environmental, Social, and Governance (ESG)/Corporate Responsibility\" section of Microsoft's Annual Report 2026, appearing at the very end of the document after the Investor Relations information. It describes the company's governance and sustainability commitments and directs readers to Microsoft's Corporate Responsibility reporting.\n\nStrong governance, ethical standards, and transparency guide how we engage with customers, partners, and communities and advance an inclusive, sustainable future. This commitment is central to our mission to empower every person and organization to achieve more. We consider how our decisions affect people and communities and engage diverse stakeholders to inform our approach, respond to impacts, and support broader progress. Our reporting addresses the environmental, social, and governance issues most important to Microsoft's stakeholders.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:50:16.426223+00:00",
+  "usage": {
+    "prompt_tokens": 55732,
+    "completion_tokens": 63,
+    "total_tokens": 55795,
+    "cached_tokens": 55602,
+    "provider": {
+      "prompt_tokens": 55732,
+      "completion_tokens": 63,
+      "total_tokens": 55795,
+      "prompt_tokens_details": {
+        "cached_tokens": 55602
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55602,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:50:15.346825+00:00",
+  "seconds": 1.0781,
+  "cost": {
+    "available": true,
+    "usd": 0.00044821,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nStrong governance, ethical standards, and transparency guide how we engage with customers, partners, and communities and advance an inclusive, sustainable future. This commitment is central to our mission to empower every person and organization to achieve more. We consider how our decisions affect people and communities and engage diverse stakeholders to inform our approach, respond to impacts, and support broader progress. Our reporting addresses the environmental, social, and governance issues most important to Microsoft's stakeholders.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}

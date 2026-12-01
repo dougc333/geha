@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "microsoft-pageaware-00266",
+  "document": "microsoft",
+  "source_pdf": "microsoft.pdf",
+  "source_sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18",
+  "pages": [
+    36
+  ],
+  "page_start": 36,
+  "page_end": 36,
+  "section": "Research and Development Costs",
+  "section_path": [
+    "Research and Development Costs"
+  ],
+  "content_types": [
+    "text"
+  ],
+  "coordinate_space": "PDF points, top-left origin",
+  "provenance": [
+    {
+      "page": 36,
+      "bbox": [
+        39.0,
+        646.61,
+        555.347,
+        727.823
+      ],
+      "coord_origin": "TOPLEFT",
+      "charspan": [
+        0,
+        803
+      ],
+      "content_type": "text",
+      "item_index": 0
+    }
+  ],
+  "page_bounds": {
+    "36": [
+      39.0,
+      646.61,
+      555.347,
+      727.823
+    ]
+  },
+  "text_sha256": "2258327a5b450bd83fd08b7be5c8650c0cadba5ce10ffda7152dcfc29a75551d",
+  "text": "Costs incurred internally in researching and developing a software product to be marketed or sold to external users are charged to expense until technological feasibility has been established for the product. Once technological feasibility is established, software costs are capitalized until the product is available for general release to customers. Judgment is required in determining when technological feasibility of a product is established. We have determined that technological feasibility for our software products is reached after all high-risk development issues have been resolved through coding and testing. Generally, this occurs shortly before the products are released to production. The amortization of these costs is included in cost of revenue over the estimated life of the products.",
+  "context_schema_version": 1,
+  "source_chunk_file": "../docling_hierarchial/chunk-00266.json",
+  "context_status": "completed",
+  "retrieval_context": "This chunk appears in the \"Critical Accounting Estimates\" section of Microsoft's Management's Discussion and Analysis (MD&A) in the fiscal year 2026 annual report, under the \"Research and Development Costs\" heading. It follows the discussion of goodwill impairment and precedes the \"Legal and Other Contingencies\" subsection.",
+  "contextual_retrieval_text": "This chunk appears in the \"Critical Accounting Estimates\" section of Microsoft's Management's Discussion and Analysis (MD&A) in the fiscal year 2026 annual report, under the \"Research and Development Costs\" heading. It follows the discussion of goodwill impairment and precedes the \"Legal and Other Contingencies\" subsection.\n\nCosts incurred internally in researching and developing a software product to be marketed or sold to external users are charged to expense until technological feasibility has been established for the product. Once technological feasibility is established, software costs are capitalized until the product is available for general release to customers. Judgment is required in determining when technological feasibility of a product is established. We have determined that technological feasibility for our software products is reached after all high-risk development issues have been resolved through coding and testing. Generally, this occurs shortly before the products are released to production. The amortization of these costs is included in cost of revenue over the estimated life of the products.",
+  "context_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "prompt_version": "microsoft-contextual-retrieval-v1",
+  "processed_at": "2026-11-28T06:43:09.650974+00:00",
+  "usage": {
+    "prompt_tokens": 55770,
+    "completion_tokens": 64,
+    "total_tokens": 55834,
+    "cached_tokens": 55488,
+    "provider": {
+      "prompt_tokens": 55770,
+      "completion_tokens": 64,
+      "total_tokens": 55834,
+      "prompt_tokens_details": {
+        "cached_tokens": 55488
+      },
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      }
+    }
+  },
+  "cache": {
+    "cached_tokens": 55488,
+    "reported_by_provider": true
+  },
+  "error": null,
+  "started_at": "2026-11-28T06:43:08.171114+00:00",
+  "seconds": 1.4795,
+  "cost": {
+    "available": true,
+    "usd": 0.00049433,
+    "rates": {
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "configured": true,
+      "source": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash",
+      "as_of": "2026-11-27",
+      "overridden_by_environment": false
+    }
+  },
+  "prompt": {
+    "system": "You create short retrieval context for a chunk from a document. Return only the context, not analysis or the chunk itself. Use 1-3 concise sentences that locate the chunk within the document and state the subject, period, and section needed to retrieve it. Do not invent facts.",
+    "document_source": "microsoft.md",
+    "document_sha256": "a9f1a256a6c41501b83cb7f8b6a7a0d8ff700f5710df53c6d8a31bcc159caeeb",
+    "chunk_instruction": "The complete document appears above. Write retrieval context for the chunk below. The changing chunk is deliberately last so the document prefix can be cached.\n\n<chunk>\nCosts incurred internally in researching and developing a software product to be marketed or sold to external users are charged to expense until technological feasibility has been established for the product. Once technological feasibility is established, software costs are capitalized until the product is available for general release to customers. Judgment is required in determining when technological feasibility of a product is established. We have determined that technological feasibility for our software products is reached after all high-risk development issues have been resolved through coding and testing. Generally, this occurs shortly before the products are released to production. The amortization of these costs is included in cost of revenue over the estimated life of the products.\n</chunk>",
+    "ordering": "system, complete document, changing chunk"
+  }
+}
