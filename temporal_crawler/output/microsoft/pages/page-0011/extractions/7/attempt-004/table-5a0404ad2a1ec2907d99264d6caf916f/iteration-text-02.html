@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Performance — Comparison of 5 Year Cumulative Total Return</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #4a4a4a;
+    --rule: #8a8a8a;
+    --grid: #d8d8d8;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1.25rem 3rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .figure {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .figure__eyebrow {
+    text-align: center;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.35rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+    display: inline-block;
+    width: 100%;
+  }
+  .figure__title {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin: 0.6rem 0 0.15rem;
+    text-transform: uppercase;
+  }
+  .figure__subtitle {
+    text-align: center;
+    font-size: 0.98rem;
+    color: var(--muted);
+    margin: 0 0 1.4rem;
+  }
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+  }
+  svg.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .axis-label {
+    font-size: 12px;
+    fill: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .tick-label {
+    font-size: 12px;
+    fill: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .legend-text {
+    font-size: 13px;
+    fill: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .series-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .marker {
+    fill: #ffffff;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+  }
+  .grid-line {
+    stroke: var(--grid);
+    stroke-width: 0.8;
+  }
+  .axis-line {
+    stroke: var(--ink);
+    stroke-width: 1.1;
+  }
+  .table-caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding-bottom: 0.4rem;
+  }
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.6rem;
+    font-size: 0.92rem;
+  }
+  table.data th,
+  table.data td {
+    padding: 0.42rem 0.5rem;
+    text-align: right;
+    border-bottom: 1px solid #e2e2e2;
+    white-space: nowrap;
+  }
+  table.data th:first-child,
+  table.data td:first-child {
+    text-align: left;
+    white-space: normal;
+  }
+  table.data thead th {
+    font-weight: 700;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  table.data tbody tr:last-child td {
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .footnote {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 640px) {
+    body { padding: 1.25rem 0.75rem 2rem; }
+    .figure__title { font-size: 1rem; }
+    table.data { font-size: 0.82rem; }
+    table.data th, table.data td { padding: 0.35rem 0.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<figure class="figure" role="group" aria-labelledby="fig-title" aria-describedby="fig-desc">
+  <p class="figure__eyebrow">Stock Performance</p>
+  <h1 class="figure__title" id="fig-title">Comparison of 5 Year Cumulative Total Return*</h1>
+  <p class="figure__subtitle" id="fig-desc">Among Microsoft Corporation, the S&amp;P 500 Index and the NASDAQ Computer Index</p>
+
+  <div class="chart-wrap">
+    <svg class="chart" viewBox="0 0 900 520" role="img" aria-labelledby="chart-title chart-desc" preserveAspectRatio="xMidYMid meet">
+      <title id="chart-title">Line chart of 5 year cumulative total return for Microsoft Corporation, the S&amp;P 500 Index, and the NASDAQ Computer Index</title>
+      <desc id="chart-desc">A line chart with a vertical axis from $0 to $300 in $50 increments and a horizontal axis from 6/21 to 6/26. Microsoft Corporation starts at $100, dips to $95.59, rises to $189.82, then falls to $143.49. The S&amp;P 500 starts at $100, dips to $89.38, then rises to $187.57. The NASDAQ Computer Index starts at $100, dips to $78.16, then rises to $240.79.</desc>
+
+      <!-- Chart area: x from 120 to 840, y from 40 to 420 -->
+      <!-- Y grid lines and labels -->
+      <g aria-hidden="true">
+        <!-- $300 -->
+        <line class="grid-line" x1="120" y1="40" x2="840" y2="40"/>
+        <text class="tick-label" x="108" y="44" text-anchor="end">$300</text>
+        <!-- $250 -->
+        <line class="grid-line" x1="120" y1="103.33" x2="840" y2="103.33"/>
+        <text class="tick-label" x="108" y="107.33" text-anchor="end">$250</text>
+        <!-- $200 -->
+        <line class="grid-line" x1="120" y1="166.67" x2="840" y2="166.67"/>
+        <text class="tick-label" x="108" y="170.67" text-anchor="end">$200</text>
+        <!-- $150 -->
+        <line class="grid-line" x1="120" y1="230" x2="840" y2="230"/>
+        <text class="tick-label" x="108" y="234" text-anchor="end">$150</text>
+        <!-- $100 -->
+        <line class="grid-line" x1="120" y1="293.33" x2="840" y2="293.33"/>
+        <text class="tick-label" x="108" y="297.33" text-anchor="end">$100</text>
+        <!-- $50 -->
+        <line class="grid-line" x1="120" y1="356.67" x2="840" y2="356.67"/>
+        <text class="tick-label" x="108" y="360.67" text-anchor="end">$50</text>
+        <!-- $0 -->
+        <line class="grid-line" x1="120" y1="420" x2="840" y2="420"/>
+        <text class="tick-label" x="108" y="424" text-anchor="end">$0</text>
+      </g>
+
+      <!-- Axes -->
+      <line class="axis-line" x1="120" y1="40" x2="120" y2="420" aria-hidden="true"/>
+      <line class="axis-line" x1="120" y1="420" x2="840" y2="420" aria-hidden="true"/>
+
+      <!-- X tick labels -->
+      <g aria-hidden="true">
+        <text class="tick-label" x="120" y="442" text-anchor="middle">6/21</text>
+        <text class="tick-label" x="264" y="442" text-anchor="middle">6/22</text>
+        <text class="tick-label" x="408" y="442" text-anchor="middle">6/23</text>
+        <text class="tick-label" x="552" y="442" text-anchor="middle">6/24</text>
+        <text class="tick-label" x="696" y="442" text-anchor="middle">6/25</text>
+        <text class="tick-label" x="840" y="442" text-anchor="middle">6/26</text>
+      </g>
+
+      <!-- Legend -->
+      <g aria-hidden="true">
+        <!-- Microsoft -->
+        <line x1="200" y1="80" x2="240" y2="80" stroke="#1f1f1f" stroke-width="1.6"/>
+        <rect class="marker" x="214" y="74" width="12" height="12"/>
+        <text class="legend-text" x="250" y="85">Microsoft Corporation</text>
+        <!-- S&P 500 -->
+        <line x1="200" y1="108" x2="240" y2="108" stroke="#1f1f1f" stroke-width="1.6"/>
+        <polygon class="marker" points="220,102 226,114 214,114"/>
+        <text class="legend-text" x="250" y="113">S&amp;P 500</text>
+        <!-- NASDAQ -->
+        <line x1="200" y1="136" x2="240" y2="136" stroke="#1f1f1f" stroke-width="1.6"/>
+        <circle class="marker" cx="220" cy="136" r="6"/>
+        <text class="legend-text" x="250" y="141">NASDAQ Computer</text>
+      </g>
+
+      <!-- Data series -->
+      <!-- Microsoft: 100.00, 95.59, 127.97, 169.27, 189.82, 143.49 -->
+      <polyline class="series-line"
+        points="120,293.33 264,296.12 408,275.35 552,247.82 696,234.12 840,264.34"
+        aria-hidden="true"/>
+      <!-- S&P 500: 100.00, 89.38, 106.90, 133.15, 153.34, 187.57 -->
+      <polyline class="series-line"
+        points="120,293.33 264,300.39 408,288.63 552,271.01 696,258.22 840,236.21"
+        aria-hidden="true"/>
+      <!-- NASDAQ: 100.00, 78.16, 102.86, 148.88, 169.48, 240.79 -->
+      <polyline class="series-line"
+        points="120,293.33 264,307.49 408,291.19 552,261.04 696,248.66 840,202.50"
+        aria-hidden="true"/>
+
+      <!-- Markers -->
+      <!-- Microsoft squares -->
+      <g aria-hidden="true">
+        <rect class="marker" x="114" y="287.33" width="12" height="12"/>
+        <rect class="marker" x="258" y="290.12" width="12" height="12"/>
+        <rect class="marker" x="402" y="269.35" width="12" height="12"/>
+        <rect class="marker" x="546" y="241.82" width="12" height="12"/>
+        <rect class="marker" x="690" y="228.12" width="12" height="12"/>
+        <rect class="marker" x="834" y="258.34" width="12" height="12"/>
+      </g>
+      <!-- S&P triangles -->
+      <g aria-hidden="true">
+        <polygon class="marker" points="120,287.33 126,299.33 114,299.33"/>
+        <polygon class="marker" points="264,294.39 270,306.39 258,306.39"/>
+        <polygon class="marker" points="408,282.63 414,294.63 402,294.63"/>
+        <polygon class="marker" points="552,265.01 558,277.01 546,277.01"/>
+        <polygon class="marker" points="696,252.22 702,264.22 690,264.22"/>
+        <polygon class="marker" points="840,230.21 846,242.21 834,242.21"/>
+      </g>
+      <!-- NASDAQ circles -->
+      <g aria-hidden="true">
+        <circle class="marker" cx="120" cy="293.33" r="6"/>
+        <circle class="marker" cx="264" cy="307.49" r="6"/>
+        <circle class="marker" cx="408" cy="291.19" r="6"/>
+        <circle class="marker" cx="552" cy="261.04" r="6"/>
+        <circle class="marker" cx="696" cy="248.66" r="6"/>
+        <circle class="marker" cx="840" cy="202.50" r="6"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Accessible data table -->
+  <table class="data">
+    <caption class="table-caption">Cumulative total return values by fiscal year end (6/21 through 6/26)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Company / Index</th>
+        <th scope="col">6/21</th>
+        <th scope="col">6/22</th>
+        <th scope="col">6/23</th>
+        <th scope="col">6/24</th>
+        <th scope="col">6/25</th>
+        <th scope="col">6/26</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Microsoft Corporation</th>
+        <td>100.00</td>
+        <td>95.59</td>
+        <td>127.97</td>
+        <td>169.27</td>
+        <td>189.82</td>
+        <td>143.49</td>
+      </tr>
+      <tr>
+        <th scope="row">S&amp;P 500</th>
+        <td>100.00</td>
+        <td>89.38</td>
+        <td>106.90</td>
+        <td>133.15</td>
+        <td>153.34</td>
+        <td>187.57</td>
+      </tr>
+      <tr>
+        <th scope="row">NASDAQ Computer</th>
+        <td>100.00</td>
+        <td>78.16</td>
+        <td>102.86</td>
+        <td>148.88</td>
+        <td>169.48</td>
+        <td>240.79</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="footnote">* $100 invested on 6/30/21 in stock or index, including reinvestment of dividends. Fiscal year ending June 30.</p>
+</figure>
+
+</body>
+</html>

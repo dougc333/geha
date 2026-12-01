@@ -1,0 +1,224 @@
+{
+  "status": "needs-review",
+  "content_type": "figure",
+  "verification_mode": "both",
+  "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "provider": "fireworks",
+  "max_iterations": 4,
+  "error_count": 2,
+  "iterations": [
+    {
+      "iteration": 1,
+      "error_count": 3,
+      "errors": [
+        "Legend layout differs: source stacks the three legend entries vertically on the left side of the chart, while the candidate places them horizontally in a single row above the chart.",
+        "Chart line colors differ: source uses black lines with open markers for all three series, while the candidate uses distinct colors (blue, green, orange).",
+        "The candidate adds a visible table caption/heading 'CUMULATIVE TOTAL RETURN VALUES' and an 'Index / Company' column header that are not present in the source figure."
+      ],
+      "summary": "The candidate reproduces the data, axes, and values correctly, but differs in legend placement (horizontal vs. vertical), line coloring (colored vs. black), and adds an extra table caption/header not in the source.",
+      "passed": false,
+      "visual_similarity": 0.9516,
+      "html": "iteration-visual-01.html",
+      "png": "iteration-visual-01.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 2,
+      "error_count": 3,
+      "errors": [
+        "Legend is positioned above the chart in the candidate, whereas in the source figure the legend is placed inside the chart area to the left of the plotted lines.",
+        "The candidate adds a visible 'Index / Company' column header in the data table that is not present in the source table.",
+        "The candidate's chart includes horizontal gridlines across the plot area, while the source figure has no horizontal gridlines."
+      ],
+      "summary": "The candidate reproduces the title, subtitle, data values, axes, and line geometry accurately, but differs in layout and styling: the legend is moved above the chart instead of inside it, an extra table column header is added, and horizontal gridlines are introduced that are absent in the source.",
+      "passed": false,
+      "visual_similarity": 0.9519,
+      "html": "iteration-visual-02.html",
+      "png": "iteration-visual-02.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 3,
+      "error_count": 2,
+      "errors": [
+        "The source figure's title is in all-caps ('COMPARISON OF 5 YEAR CUMULATIVE TOTAL RETURN*'), while the rendered candidate uses title case ('Comparison of 5 Year Cumulative Total Return*').",
+        "The source figure's data table has no visible header row above the date columns, whereas the rendered candidate adds a visible header row with the date labels (6/21–6/26) above the table body."
+      ],
+      "summary": "The chart geometry, data values, legend, axes, and footnote match the source. Two presentation mismatches remain: the main title capitalization differs from the source's all-caps styling, and the candidate adds a visible date header row to the data table that is not present in the source figure.",
+      "passed": false,
+      "visual_similarity": 0.9491,
+      "html": "iteration-visual-03.html",
+      "png": "iteration-visual-03.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 4,
+      "error_count": 2,
+      "errors": [
+        "The data table in the source figure includes a header row with the year labels (6/21, 6/22, 6/23, 6/24, 6/25, 6/26) above the columns; the rendered candidate table omits this header row entirely, so the year columns are unlabeled.",
+        "The source figure's table has a visible header row (bold year labels) and the candidate uses a screen-reader-only caption instead, changing the visible table structure and removing the column headers."
+      ],
+      "summary": "The chart geometry, line values, colors, legend, axes, and footnote match the source. However, the rendered table is missing the visible header row of year labels (6/21–6/26) present in the source figure, which is a structural and labeling mismatch.",
+      "passed": false,
+      "visual_similarity": 0.9493,
+      "html": "iteration-visual-04.html",
+      "png": "iteration-visual-04.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "errors": [
+        "Chart title capitalization differs: source uses all-caps 'COMPARISON OF 5 YEAR CUMULATIVE TOTAL RETURN*' while candidate renders 'Comparison of 5 Year Cumulative Total Return*'."
+      ],
+      "summary": "All data values, labels, legend entries, axis ticks, and the footnote match the source. The only literal text difference is the title's capitalization (all-caps in source vs. title case in candidate).",
+      "passed": false,
+      "visual_similarity": 0.9525,
+      "html": "iteration-text-01.html",
+      "png": "iteration-text-01.png",
+      "mode": "text"
+    },
+    {
+      "iteration": 2,
+      "error_count": 0,
+      "errors": [],
+      "summary": "All titles, labels, legend entries, axis values, data table values, and the footnote match the source figure exactly. The chart series and markers are consistent with the tabulated data.",
+      "passed": true,
+      "visual_similarity": 0.9513,
+      "html": "iteration-text-02.html",
+      "png": "iteration-text-02.png",
+      "mode": "text"
+    }
+  ],
+  "mode_results": {
+    "visual": {
+      "status": "needs-review",
+      "content_type": "figure",
+      "verification_mode": "visual",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "provider": "fireworks",
+      "max_iterations": 4,
+      "selected_iteration": 4,
+      "error_count": 2,
+      "iterations": [
+        {
+          "iteration": 1,
+          "error_count": 3,
+          "errors": [
+            "Legend layout differs: source stacks the three legend entries vertically on the left side of the chart, while the candidate places them horizontally in a single row above the chart.",
+            "Chart line colors differ: source uses black lines with open markers for all three series, while the candidate uses distinct colors (blue, green, orange).",
+            "The candidate adds a visible table caption/heading 'CUMULATIVE TOTAL RETURN VALUES' and an 'Index / Company' column header that are not present in the source figure."
+          ],
+          "summary": "The candidate reproduces the data, axes, and values correctly, but differs in legend placement (horizontal vs. vertical), line coloring (colored vs. black), and adds an extra table caption/header not in the source.",
+          "passed": false,
+          "visual_similarity": 0.9516,
+          "html": "iteration-visual-01.html",
+          "png": "iteration-visual-01.png"
+        },
+        {
+          "iteration": 2,
+          "error_count": 3,
+          "errors": [
+            "Legend is positioned above the chart in the candidate, whereas in the source figure the legend is placed inside the chart area to the left of the plotted lines.",
+            "The candidate adds a visible 'Index / Company' column header in the data table that is not present in the source table.",
+            "The candidate's chart includes horizontal gridlines across the plot area, while the source figure has no horizontal gridlines."
+          ],
+          "summary": "The candidate reproduces the title, subtitle, data values, axes, and line geometry accurately, but differs in layout and styling: the legend is moved above the chart instead of inside it, an extra table column header is added, and horizontal gridlines are introduced that are absent in the source.",
+          "passed": false,
+          "visual_similarity": 0.9519,
+          "html": "iteration-visual-02.html",
+          "png": "iteration-visual-02.png"
+        },
+        {
+          "iteration": 3,
+          "error_count": 2,
+          "errors": [
+            "The source figure's title is in all-caps ('COMPARISON OF 5 YEAR CUMULATIVE TOTAL RETURN*'), while the rendered candidate uses title case ('Comparison of 5 Year Cumulative Total Return*').",
+            "The source figure's data table has no visible header row above the date columns, whereas the rendered candidate adds a visible header row with the date labels (6/21–6/26) above the table body."
+          ],
+          "summary": "The chart geometry, data values, legend, axes, and footnote match the source. Two presentation mismatches remain: the main title capitalization differs from the source's all-caps styling, and the candidate adds a visible date header row to the data table that is not present in the source figure.",
+          "passed": false,
+          "visual_similarity": 0.9491,
+          "html": "iteration-visual-03.html",
+          "png": "iteration-visual-03.png"
+        },
+        {
+          "iteration": 4,
+          "error_count": 2,
+          "errors": [
+            "The data table in the source figure includes a header row with the year labels (6/21, 6/22, 6/23, 6/24, 6/25, 6/26) above the columns; the rendered candidate table omits this header row entirely, so the year columns are unlabeled.",
+            "The source figure's table has a visible header row (bold year labels) and the candidate uses a screen-reader-only caption instead, changing the visible table structure and removing the column headers."
+          ],
+          "summary": "The chart geometry, line values, colors, legend, axes, and footnote match the source. However, the rendered table is missing the visible header row of year labels (6/21–6/26) present in the source figure, which is a structural and labeling mismatch.",
+          "passed": false,
+          "visual_similarity": 0.9493,
+          "html": "iteration-visual-04.html",
+          "png": "iteration-visual-04.png"
+        }
+      ],
+      "rows": 0,
+      "source_scale": 3,
+      "browser_scale": 2,
+      "reconstruction_approval": {
+        "approved": false
+      },
+      "spec_approval": {
+        "approved": false
+      }
+    },
+    "text": {
+      "status": "passed",
+      "content_type": "figure",
+      "verification_mode": "text",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "provider": "fireworks",
+      "max_iterations": 4,
+      "selected_iteration": 2,
+      "error_count": 0,
+      "iterations": [
+        {
+          "iteration": 1,
+          "error_count": 1,
+          "errors": [
+            "Chart title capitalization differs: source uses all-caps 'COMPARISON OF 5 YEAR CUMULATIVE TOTAL RETURN*' while candidate renders 'Comparison of 5 Year Cumulative Total Return*'."
+          ],
+          "summary": "All data values, labels, legend entries, axis ticks, and the footnote match the source. The only literal text difference is the title's capitalization (all-caps in source vs. title case in candidate).",
+          "passed": false,
+          "visual_similarity": 0.9525,
+          "html": "iteration-text-01.html",
+          "png": "iteration-text-01.png"
+        },
+        {
+          "iteration": 2,
+          "error_count": 0,
+          "errors": [],
+          "summary": "All titles, labels, legend entries, axis values, data table values, and the footnote match the source figure exactly. The chart series and markers are consistent with the tabulated data.",
+          "passed": true,
+          "visual_similarity": 0.9513,
+          "html": "iteration-text-02.html",
+          "png": "iteration-text-02.png"
+        }
+      ],
+      "rows": 0,
+      "source_scale": 3,
+      "browser_scale": 2,
+      "reconstruction_approval": {
+        "approved": false
+      },
+      "spec_approval": {
+        "approved": false
+      }
+    }
+  },
+  "rows": 0,
+  "source_scale": 3,
+  "browser_scale": 2,
+  "reconstruction_approval": {
+    "approved": false
+  },
+  "spec_approval": {
+    "approved": false
+  },
+  "seconds": 87.27491,
+  "path": "microsoft/pages/page-0011/extractions/10/attempt-001/table-5a0404ad2a1ec2907d99264d6caf916f"
+}

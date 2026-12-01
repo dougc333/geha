@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stock Performance: Comparison of 5 Year Cumulative Total Return</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #4a4a4a;
+    --rule: #8a8a8a;
+    --line: #1a1a1a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .figure {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .figure__title {
+    text-align: center;
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .figure__title::after {
+    content: "";
+    display: block;
+    width: 190px;
+    height: 1px;
+    background: var(--rule);
+    margin: 6px auto 0;
+  }
+  .figure__heading {
+    text-align: center;
+    margin: 14px 0 2px;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .figure__subheading {
+    text-align: center;
+    margin: 0 0 18px;
+    font-size: 1.02rem;
+    color: var(--muted);
+  }
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+  }
+  svg.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .axis-line { stroke: var(--rule); stroke-width: 1.2; }
+  .tick-label {
+    font-size: 13px;
+    fill: var(--ink);
+    font-family: inherit;
+  }
+  .series-line { fill: none; stroke: var(--line); stroke-width: 2.2; }
+  .marker { stroke: var(--line); stroke-width: 1.8; fill: #ffffff; }
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+    position: absolute;
+    top: 60px;
+    left: 120px;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .legend .swatch {
+    display: inline-block;
+    width: 26px;
+    height: 14px;
+    position: relative;
+  }
+  .legend .swatch::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 2.2px;
+    transform: translateY(-50%);
+    background: var(--line);
+  }
+  .legend .swatch::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 9px; height: 9px;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border: 1.8px solid var(--line);
+  }
+  .legend .swatch--sp::after { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #fff; }
+  .legend .swatch--nas::after { border-radius: 50%; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 26px;
+    font-size: 0.95rem;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 7px 10px;
+    text-align: right;
+    border-bottom: 1px solid #e2e2e2;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table thead th {
+    border-bottom: 1.6px solid var(--ink);
+    font-weight: 700;
+  }
+  .data-table th:first-child,
+  .data-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+  }
+  .data-table tbody tr:last-child td { border-bottom: 1.6px solid var(--ink); }
+  .footnote {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+<figure class="figure" aria-labelledby="fig-title fig-desc">
+  <p class="figure__title">Stock Performance</p>
+  <h1 class="figure__heading" id="fig-title">Comparison of 5 Year Cumulative Total Return*</h1>
+  <p class="figure__subheading" id="fig-desc">Among Microsoft Corporation, the S&amp;P 500 Index and the NASDAQ Computer Index</p>
+
+  <div class="chart-wrap">
+    <svg class="chart" viewBox="0 0 900 520" role="img" aria-labelledby="fig-title fig-desc">
+      <title>Line chart of cumulative total return from June 2021 to June 2026</title>
+      <desc>Three lines show cumulative total return for Microsoft Corporation, the S&amp;P 500 Index, and the NASDAQ Computer Index, each starting at $100 on 6/21. Microsoft peaks at 189.82 in 6/25 then falls to 143.49 in 6/26. The S&amp;P 500 rises steadily to 187.57. The NASDAQ Computer Index dips to 78.16 in 6/22 then rises to 240.79 in 6/26.</desc>
+
+      <!-- Chart area: x from 90 to 860, y from 40 to 440 -->
+      <g>
+        <!-- Axes -->
+        <line class="axis-line" x1="90" y1="40" x2="90" y2="440"/>
+        <line class="axis-line" x1="90" y1="440" x2="860" y2="440"/>
+
+        <!-- Y-axis labels -->
+        <text class="tick-label" x="80" y="444" text-anchor="end">$0</text>
+        <text class="tick-label" x="80" y="377.33" text-anchor="end">$50</text>
+        <text class="tick-label" x="80" y="310.67" text-anchor="end">$100</text>
+        <text class="tick-label" x="80" y="244" text-anchor="end">$150</text>
+        <text class="tick-label" x="80" y="177.33" text-anchor="end">$200</text>
+        <text class="tick-label" x="80" y="110.67" text-anchor="end">$250</text>
+        <text class="tick-label" x="80" y="44" text-anchor="end">$300</text>
+
+        <!-- X-axis tick labels -->
+        <g>
+          <text class="tick-label" x="90" y="462" text-anchor="middle">6/21</text>
+          <text class="tick-label" x="244" y="462" text-anchor="middle">6/22</text>
+          <text class="tick-label" x="398" y="462" text-anchor="middle">6/23</text>
+          <text class="tick-label" x="552" y="462" text-anchor="middle">6/24</text>
+          <text class="tick-label" x="706" y="462" text-anchor="middle">6/25</text>
+          <text class="tick-label" x="860" y="462" text-anchor="middle">6/26</text>
+        </g>
+
+        <!-- Series: Microsoft Corporation (squares) -->
+        <polyline class="series-line"
+          points="90,306.67 244,312.55 398,269.37 552,214.31 706,186.91 860,248.68"/>
+        <g>
+          <rect class="marker" x="85" y="301.67" width="10" height="10"/>
+          <rect class="marker" x="239" y="307.55" width="10" height="10"/>
+          <rect class="marker" x="393" y="264.37" width="10" height="10"/>
+          <rect class="marker" x="547" y="209.31" width="10" height="10"/>
+          <rect class="marker" x="701" y="181.91" width="10" height="10"/>
+          <rect class="marker" x="855" y="243.68" width="10" height="10"/>
+        </g>
+
+        <!-- Series: S&P 500 (triangles) -->
+        <polyline class="series-line"
+          points="90,306.67 244,320.83 398,297.47 552,262.47 706,235.55 860,189.91"/>
+        <g>
+          <polygon class="marker" points="90,301.67 95,311.67 85,311.67"/>
+          <polygon class="marker" points="244,315.83 249,325.83 239,325.83"/>
+          <polygon class="marker" points="398,292.47 403,302.47 393,302.47"/>
+          <polygon class="marker" points="552,257.47 557,267.47 547,267.47"/>
+          <polygon class="marker" points="706,230.55 711,240.55 701,240.55"/>
+          <polygon class="marker" points="860,184.91 865,194.91 855,194.91"/>
+        </g>
+
+        <!-- Series: NASDAQ Computer (circles) -->
+        <polyline class="series-line"
+          points="90,306.67 244,335.79 398,302.85 552,241.49 706,214.03 860,119.47"/>
+        <g>
+          <circle class="marker" cx="90" cy="306.67" r="5"/>
+          <circle class="marker" cx="244" cy="335.79" r="5"/>
+          <circle class="marker" cx="398" cy="302.85" r="5"/>
+          <circle class="marker" cx="552" cy="241.49" r="5"/>
+          <circle class="marker" cx="706" cy="214.03" r="5"/>
+          <circle class="marker" cx="860" cy="119.47" r="5"/>
+        </g>
+      </g>
+    </svg>
+
+    <ul class="legend" aria-label="Chart legend">
+      <li><span class="swatch" aria-hidden="true"></span>Microsoft Corporation</li>
+      <li><span class="swatch swatch--sp" aria-hidden="true"></span>S&amp;P 500</li>
+      <li><span class="swatch swatch--nas" aria-hidden="true"></span>NASDAQ Computer</li>
+    </ul>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">6/21</th>
+        <th scope="col">6/22</th>
+        <th scope="col">6/23</th>
+        <th scope="col">6/24</th>
+        <th scope="col">6/25</th>
+        <th scope="col">6/26</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Microsoft Corporation</th>
+        <td>100.00</td>
+        <td>95.59</td>
+        <td>127.97</td>
+        <td>169.27</td>
+        <td>189.82</td>
+        <td>143.49</td>
+      </tr>
+      <tr>
+        <th scope="row">S&amp;P 500</th>
+        <td>100.00</td>
+        <td>89.38</td>
+        <td>106.90</td>
+        <td>133.15</td>
+        <td>153.34</td>
+        <td>187.57</td>
+      </tr>
+      <tr>
+        <th scope="row">NASDAQ Computer</th>
+        <td>100.00</td>
+        <td>78.16</td>
+        <td>102.86</td>
+        <td>148.88</td>
+        <td>169.48</td>
+        <td>240.79</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="footnote">* $100 invested on 6/30/21 in stock or index, including reinvestment of dividends. Fiscal year ending June 30.</p>
+</figure>
+</body>
+</html>

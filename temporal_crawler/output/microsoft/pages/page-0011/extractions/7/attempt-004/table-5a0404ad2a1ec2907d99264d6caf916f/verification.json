@@ -1,0 +1,276 @@
+{
+  "status": "needs-review",
+  "content_type": "figure",
+  "verification_mode": "both",
+  "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "provider": "fireworks",
+  "max_iterations": 4,
+  "error_count": 1,
+  "iterations": [
+    {
+      "iteration": 1,
+      "error_count": 4,
+      "errors": [
+        "Legend placement differs: source figure places the legend inside the chart area at the upper-left, while the candidate places it below the chart as a horizontal row.",
+        "Line colors differ: the source uses monochrome black lines for all three series, while the candidate uses distinct colors (blue, green, orange).",
+        "The candidate adds a table caption 'Data values by fiscal year ending June 30' and a header row 'Index / Company' that are not present in the source figure's table.",
+        "The candidate adds horizontal grid lines across the chart, which are absent in the source figure."
+      ],
+      "summary": "The candidate reproduces the data values, axes, and series geometry correctly, but differs in legend placement, line coloring, added grid lines, and an added table caption/header not present in the source.",
+      "passed": false,
+      "visual_similarity": 0.9502,
+      "html": "iteration-visual-01.html",
+      "png": "iteration-visual-01.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 2,
+      "error_count": 3,
+      "errors": [
+        "Legend marker for S&P 500 is rendered as a triangle in the source figure, but the candidate legend swatch uses a clip-path triangle that may not render as a proper triangle outline; the source legend shows an open triangle marker, while the candidate's swatch--sp uses a filled/odd shape.",
+        "The source figure's legend is positioned inside the chart area at upper-left, while the candidate places the legend as an absolutely positioned HTML list at top:60px left:120px, which may overlap differently and is not part of the SVG chart geometry.",
+        "The source figure's title 'STOCK PERFORMANCE' is underlined with a rule beneath it, and the candidate uses a ::after rule; however the source title is centered with the rule directly under the text, while the candidate's rule width (190px) and placement may differ from the source's underline length."
+      ],
+      "summary": "The candidate reproduces the chart data, axes, series values, and table content accurately, but has minor rendering differences in the legend marker styling and legend positioning relative to the source figure.",
+      "passed": false,
+      "visual_similarity": 0.9495,
+      "html": "iteration-visual-02.html",
+      "png": "iteration-visual-02.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 3,
+      "error_count": 2,
+      "errors": [
+        "Legend marker for S&P 500 is rendered as a triangle in the source figure, but the candidate legend swatch uses a clip-path triangle that may not render as a proper triangle outline (appears as a small square/triangle hybrid); the source legend shows a clear open triangle marker.",
+        "The source figure's legend markers are drawn as line-with-marker symbols (square, triangle, circle) matching the chart series; the candidate's legend swatch for S&P 500 uses clip-path which produces a filled/odd shape rather than the open triangle outline shown in the source."
+      ],
+      "summary": "The chart geometry, data values, axes, labels, and table content match the source. The main discrepancy is in the legend marker rendering: the S&P 500 legend swatch in the candidate uses a clip-path triangle that does not faithfully reproduce the open triangle marker shown in the source figure.",
+      "passed": false,
+      "visual_similarity": 0.9495,
+      "html": "iteration-visual-03.html",
+      "png": "iteration-visual-03.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 4,
+      "error_count": 0,
+      "errors": [],
+      "summary": "The rendered HTML faithfully reproduces the source figure: title and subtitle text, three-series line chart with correct markers (squares, triangles, circles), matching data values and axis labels, legend, and the data table with identical numbers and footnote. Layout, colors, and geometry are consistent with the original.",
+      "passed": true,
+      "visual_similarity": 0.9495,
+      "html": "iteration-visual-04.html",
+      "png": "iteration-visual-04.png",
+      "mode": "visual"
+    },
+    {
+      "iteration": 1,
+      "error_count": 1,
+      "errors": [
+        "The chart's plotted data lines do not match the source table values: the rendered polylines/markers are drawn at incorrect vertical positions (e.g., Microsoft's 6/26 value 143.49 is plotted near ~$125, and the S&P 500 6/26 value 187.57 is plotted near ~$145), so the visual series do not correspond to the stated numbers."
+      ],
+      "summary": "Titles, labels, legend text, axis ticks, table values, and footnote all match the source. However, the plotted line/marker positions in the chart are inconsistent with the tabulated values, so the figure is not a faithful reconstruction.",
+      "passed": false,
+      "visual_similarity": 0.9519,
+      "html": "iteration-text-01.html",
+      "png": "iteration-text-01.png",
+      "mode": "text"
+    },
+    {
+      "iteration": 2,
+      "error_count": 1,
+      "errors": [
+        "The chart's plotted data lines do not match the source figure's values: the rendered lines are compressed (e.g., Microsoft's 6/26 point plots near ~$143 but the line shape/positions are flattened, and the NASDAQ 6/26 point plots near ~$240 while the source shows the same values but with different visual scaling). More concretely, the rendered chart's y-axis scaling places the data points at incorrect vertical positions relative to the labeled $0–$300 axis, so the plotted series do not visually correspond to the tabulated values."
+      ],
+      "summary": "Titles, legend labels, table values, and footnote text match the source. However, the rendered chart's plotted data points are vertically mis-scaled relative to the $0–$300 axis, so the line chart does not faithfully reproduce the source figure's plotted values.",
+      "passed": false,
+      "visual_similarity": 0.9519,
+      "html": "iteration-text-02.html",
+      "png": "iteration-text-02.png",
+      "mode": "text"
+    },
+    {
+      "iteration": 3,
+      "error_count": 1,
+      "errors": [
+        "The rendered chart's plotted data points do not match the source table values: e.g., Microsoft's 6/25 value is plotted near ~$150 instead of $189.82, and the S&P 500 and NASDAQ series are similarly compressed, so the line chart does not reflect the stated cumulative return values."
+      ],
+      "summary": "Titles, labels, legend text, axis ticks, table values, and footnote all match the source. However, the plotted line chart data points are inconsistent with the source table values (series are compressed and do not reach the correct heights), so the figure is a mismatch.",
+      "passed": false,
+      "visual_similarity": 0.9519,
+      "html": "iteration-text-03.html",
+      "png": "iteration-text-03.png",
+      "mode": "text"
+    },
+    {
+      "iteration": 4,
+      "error_count": 1,
+      "errors": [
+        "The rendered chart's plotted data points do not match the source figure's values: the source shows Microsoft rising to 189.82 at 6/25 and NASDAQ rising to 240.79 at 6/26, but the candidate's plotted lines/markers are compressed (e.g., Microsoft's 6/25 marker at ~$189.82 is drawn near $150 and NASDAQ's 6/26 marker at ~$240.79 is drawn near $170), so the visual series values are incorrect even though the table values are correct."
+      ],
+      "summary": "Titles, labels, legend text, table values, and footnote match the source. However, the plotted line chart data points are visually incorrect: the y-values of the series (especially Microsoft at 6/25 and NASDAQ at 6/26) are drawn far lower than the source's actual values, so the chart does not faithfully represent the data.",
+      "passed": false,
+      "visual_similarity": 0.9519,
+      "html": "iteration-text-04.html",
+      "png": "iteration-text-04.png",
+      "mode": "text"
+    }
+  ],
+  "mode_results": {
+    "visual": {
+      "status": "passed",
+      "content_type": "figure",
+      "verification_mode": "visual",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "provider": "fireworks",
+      "max_iterations": 4,
+      "selected_iteration": 4,
+      "error_count": 0,
+      "iterations": [
+        {
+          "iteration": 1,
+          "error_count": 4,
+          "errors": [
+            "Legend placement differs: source figure places the legend inside the chart area at the upper-left, while the candidate places it below the chart as a horizontal row.",
+            "Line colors differ: the source uses monochrome black lines for all three series, while the candidate uses distinct colors (blue, green, orange).",
+            "The candidate adds a table caption 'Data values by fiscal year ending June 30' and a header row 'Index / Company' that are not present in the source figure's table.",
+            "The candidate adds horizontal grid lines across the chart, which are absent in the source figure."
+          ],
+          "summary": "The candidate reproduces the data values, axes, and series geometry correctly, but differs in legend placement, line coloring, added grid lines, and an added table caption/header not present in the source.",
+          "passed": false,
+          "visual_similarity": 0.9502,
+          "html": "iteration-visual-01.html",
+          "png": "iteration-visual-01.png"
+        },
+        {
+          "iteration": 2,
+          "error_count": 3,
+          "errors": [
+            "Legend marker for S&P 500 is rendered as a triangle in the source figure, but the candidate legend swatch uses a clip-path triangle that may not render as a proper triangle outline; the source legend shows an open triangle marker, while the candidate's swatch--sp uses a filled/odd shape.",
+            "The source figure's legend is positioned inside the chart area at upper-left, while the candidate places the legend as an absolutely positioned HTML list at top:60px left:120px, which may overlap differently and is not part of the SVG chart geometry.",
+            "The source figure's title 'STOCK PERFORMANCE' is underlined with a rule beneath it, and the candidate uses a ::after rule; however the source title is centered with the rule directly under the text, while the candidate's rule width (190px) and placement may differ from the source's underline length."
+          ],
+          "summary": "The candidate reproduces the chart data, axes, series values, and table content accurately, but has minor rendering differences in the legend marker styling and legend positioning relative to the source figure.",
+          "passed": false,
+          "visual_similarity": 0.9495,
+          "html": "iteration-visual-02.html",
+          "png": "iteration-visual-02.png"
+        },
+        {
+          "iteration": 3,
+          "error_count": 2,
+          "errors": [
+            "Legend marker for S&P 500 is rendered as a triangle in the source figure, but the candidate legend swatch uses a clip-path triangle that may not render as a proper triangle outline (appears as a small square/triangle hybrid); the source legend shows a clear open triangle marker.",
+            "The source figure's legend markers are drawn as line-with-marker symbols (square, triangle, circle) matching the chart series; the candidate's legend swatch for S&P 500 uses clip-path which produces a filled/odd shape rather than the open triangle outline shown in the source."
+          ],
+          "summary": "The chart geometry, data values, axes, labels, and table content match the source. The main discrepancy is in the legend marker rendering: the S&P 500 legend swatch in the candidate uses a clip-path triangle that does not faithfully reproduce the open triangle marker shown in the source figure.",
+          "passed": false,
+          "visual_similarity": 0.9495,
+          "html": "iteration-visual-03.html",
+          "png": "iteration-visual-03.png"
+        },
+        {
+          "iteration": 4,
+          "error_count": 0,
+          "errors": [],
+          "summary": "The rendered HTML faithfully reproduces the source figure: title and subtitle text, three-series line chart with correct markers (squares, triangles, circles), matching data values and axis labels, legend, and the data table with identical numbers and footnote. Layout, colors, and geometry are consistent with the original.",
+          "passed": true,
+          "visual_similarity": 0.9495,
+          "html": "iteration-visual-04.html",
+          "png": "iteration-visual-04.png"
+        }
+      ],
+      "rows": 0,
+      "source_scale": 3,
+      "browser_scale": 2,
+      "reconstruction_approval": {
+        "approved": false
+      },
+      "spec_approval": {
+        "approved": false
+      }
+    },
+    "text": {
+      "status": "needs-review",
+      "content_type": "figure",
+      "verification_mode": "text",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "provider": "fireworks",
+      "max_iterations": 4,
+      "selected_iteration": 1,
+      "error_count": 1,
+      "iterations": [
+        {
+          "iteration": 1,
+          "error_count": 1,
+          "errors": [
+            "The chart's plotted data lines do not match the source table values: the rendered polylines/markers are drawn at incorrect vertical positions (e.g., Microsoft's 6/26 value 143.49 is plotted near ~$125, and the S&P 500 6/26 value 187.57 is plotted near ~$145), so the visual series do not correspond to the stated numbers."
+          ],
+          "summary": "Titles, labels, legend text, axis ticks, table values, and footnote all match the source. However, the plotted line/marker positions in the chart are inconsistent with the tabulated values, so the figure is not a faithful reconstruction.",
+          "passed": false,
+          "visual_similarity": 0.9519,
+          "html": "iteration-text-01.html",
+          "png": "iteration-text-01.png"
+        },
+        {
+          "iteration": 2,
+          "error_count": 1,
+          "errors": [
+            "The chart's plotted data lines do not match the source figure's values: the rendered lines are compressed (e.g., Microsoft's 6/26 point plots near ~$143 but the line shape/positions are flattened, and the NASDAQ 6/26 point plots near ~$240 while the source shows the same values but with different visual scaling). More concretely, the rendered chart's y-axis scaling places the data points at incorrect vertical positions relative to the labeled $0–$300 axis, so the plotted series do not visually correspond to the tabulated values."
+          ],
+          "summary": "Titles, legend labels, table values, and footnote text match the source. However, the rendered chart's plotted data points are vertically mis-scaled relative to the $0–$300 axis, so the line chart does not faithfully reproduce the source figure's plotted values.",
+          "passed": false,
+          "visual_similarity": 0.9519,
+          "html": "iteration-text-02.html",
+          "png": "iteration-text-02.png"
+        },
+        {
+          "iteration": 3,
+          "error_count": 1,
+          "errors": [
+            "The rendered chart's plotted data points do not match the source table values: e.g., Microsoft's 6/25 value is plotted near ~$150 instead of $189.82, and the S&P 500 and NASDAQ series are similarly compressed, so the line chart does not reflect the stated cumulative return values."
+          ],
+          "summary": "Titles, labels, legend text, axis ticks, table values, and footnote all match the source. However, the plotted line chart data points are inconsistent with the source table values (series are compressed and do not reach the correct heights), so the figure is a mismatch.",
+          "passed": false,
+          "visual_similarity": 0.9519,
+          "html": "iteration-text-03.html",
+          "png": "iteration-text-03.png"
+        },
+        {
+          "iteration": 4,
+          "error_count": 1,
+          "errors": [
+            "The rendered chart's plotted data points do not match the source figure's values: the source shows Microsoft rising to 189.82 at 6/25 and NASDAQ rising to 240.79 at 6/26, but the candidate's plotted lines/markers are compressed (e.g., Microsoft's 6/25 marker at ~$189.82 is drawn near $150 and NASDAQ's 6/26 marker at ~$240.79 is drawn near $170), so the visual series values are incorrect even though the table values are correct."
+          ],
+          "summary": "Titles, labels, legend text, table values, and footnote match the source. However, the plotted line chart data points are visually incorrect: the y-values of the series (especially Microsoft at 6/25 and NASDAQ at 6/26) are drawn far lower than the source's actual values, so the chart does not faithfully represent the data.",
+          "passed": false,
+          "visual_similarity": 0.9519,
+          "html": "iteration-text-04.html",
+          "png": "iteration-text-04.png"
+        }
+      ],
+      "rows": 0,
+      "source_scale": 3,
+      "browser_scale": 2,
+      "reconstruction_approval": {
+        "approved": false
+      },
+      "spec_approval": {
+        "approved": false
+      }
+    }
+  },
+  "rows": 0,
+  "source_scale": 3,
+  "browser_scale": 2,
+  "reconstruction_approval": {
+    "approved": false
+  },
+  "spec_approval": {
+    "approved": false
+  },
+  "seconds": 108.77323,
+  "path": "microsoft/pages/page-0011/extractions/7/attempt-004/table-5a0404ad2a1ec2907d99264d6caf916f",
+  "source_kind": "table",
+  "method": "llm-figure-fallback"
+}

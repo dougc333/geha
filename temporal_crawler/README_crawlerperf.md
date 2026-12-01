@@ -41,7 +41,7 @@ Extraction records HTML and PNG candidates, a source crop, and a JSON report. A 
 | --- | ---: | ---: | ---: | ---: | --- |
 | Alphabet | 784 | 110 | 185.029 s | 0.016 s | No Docling provenance for text on PDF page 110 |
 | Microsoft | 590 | 88 | 63.537 s | 0.014 s | None reported |
- 
+
 Docling times include table structure and, for Alphabet, first-run model loading. Native chunking times start from already extracted PyMuPDF text. Empty text pages are retained in the exports and omitted from the index, yielding 194 indexed native chunks. Three or more conversion or provenance errors switch the published `chunks_docling.md` to native page chunks. The diagnostic Docling JSON remains available for comparison if it has usable outputs. Full conversion failure leaves only the single-page strategy available to score. Alphabet did not reach the three-error threshold. The error checks detect missing provenance and invalid chunks. They do not catch every wrong glyph. Some Alphabet text layers contain visibly misencoded characters.
 
 | Chunk strategy | Retrieval | Ragas precision | Ragas recall | MRR | Queries missing a required page |
@@ -75,20 +75,27 @@ The audit checked 25 retained Temporal extraction workflows. Their 29 scheduled 
 
 ## Run locally
 
-The project contains its Temporal CLI, Python environment, browser cache and built React app under `src/`. In separate terminals, start the services from the project root.
+Create the local runtime after cloning. Install the Python dependencies into a virtual environment, install the React dependencies, and make the [Temporal CLI](https://docs.temporal.io/cli) available on `PATH`.
 
 ```sh
-cd /Users/dc/geha/temporal_crawler
-src/bin/temporal server start-dev --ip 127.0.0.1 --port 7243 --ui-port 8243 --db-filename output/temporal.db
+cd temporal_crawler
+python3 -m venv src/.venv
+src/.venv/bin/pip install -r src/requirements.txt
+npm --prefix src/ui ci
+npm --prefix src/ui run build
+```
+
+In separate terminals, start the services from the project root. Temporal, Python and browser caches are local build/runtime dependencies and are not stored in Git.
+
+```sh
+temporal server start-dev --ip 127.0.0.1 --port 7243 --ui-port 8243 --db-filename output/temporal.db
 ```
 
 ```sh
-cd /Users/dc/geha/temporal_crawler
 src/.venv/bin/python -B src/worker.py worker
 ```
 
 ```sh
-cd /Users/dc/geha/temporal_crawler
 src/.venv/bin/python -B -m uvicorn review:app --app-dir src --host 127.0.0.1 --port 4190
 ```
 
@@ -127,10 +134,10 @@ src/.venv/bin/python -B src/worker.py cohere-index
 
 The completed index is written atomically under `output/indexes/cohere-docling-hierarchical/` as `vectors.npy`, `bm25.sqlite`, `records.json`, and `manifest.json`. The MCP server additionally exposes `index_cohere_embeddings`, `search_cohere_bm25`, `search_cohere_vector`, and `search_cohere_hybrid`. BM25 search does not require a Cohere API call after the index exists; vector and hybrid searches embed each query through Cohere.
 
-For a dedicated MCP 2 server that exposes only those four Cohere operations, configure the client to run:
+For a dedicated MCP 2 server that exposes only those four Cohere operations, configure the client to run the following command, replacing `/path/to/geha` with the repository checkout:
 
 ```sh
-/Users/dc/geha/temporal_crawler/src/.venv/bin/python -B /Users/dc/geha/temporal_crawler/src/cohere_tools.py
+/path/to/geha/temporal_crawler/src/.venv/bin/python -B /path/to/geha/temporal_crawler/src/cohere_tools.py
 ```
 
 The server name is `cohere-retrieval` and it uses the standard MCP stdio transport. Temporal and the `sec-document-tools` worker must be running. The worker process must have `COHERE_API_KEY` in its environment for index creation, vector search, and hybrid search.
