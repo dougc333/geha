@@ -1,0 +1,98 @@
+{
+  "raw_root": "/Users/dc/geha/crawl_dir/raw",
+  "pages": [
+    {
+      "tag": "ahr-dc-summary",
+      "pdf": "population_health/assets.americashealthrankings.org/app/uploads/allstatesummaries-ahr24.pdf",
+      "page": 10,
+      "why": "table + callout cards + line chart, dense vector layout",
+      "text_layer_words": 694,
+      "reference": "native",
+      "table_reference": "agreement",
+      "table_reference_note": "PyMuPDF fuses neighbouring cells of this 59-row table; models agree with each other (pairwise cell F1 0.90), not with it"
+    },
+    {
+      "tag": "kff-raster-table",
+      "pdf": "benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf",
+      "page": 40,
+      "why": "exhibit is a raster image of a table (no text layer)",
+      "text_layer_words": 10,
+      "reference": "none",
+      "table_reference": "agreement",
+      "table_reference_note": "raster image, no text layer"
+    },
+    {
+      "tag": "kff-raster-pair",
+      "pdf": "benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf",
+      "page": 10,
+      "why": "two raster exhibits on one page",
+      "text_layer_words": 7,
+      "reference": "none",
+      "table_reference": "none"
+    },
+    {
+      "tag": "adp-mixed",
+      "pdf": "benefits_research/filecache.mediaroom.com/mr5mr_adp/179080/ADP_Benefits_Survey_2026.pdf",
+      "page": 7,
+      "why": "raster exhibit plus two vector charts",
+      "text_layer_words": 198,
+      "reference": "partial",
+      "table_reference": "none"
+    },
+    {
+      "tag": "hac-2024-tables",
+      "pdf": "benefits_research/healthactioncouncil.org/media/1hcai1ig/2024_white_paper.pdf",
+      "page": 4,
+      "why": "two charts and a table",
+      "text_layer_words": 295,
+      "reference": "native",
+      "table_reference": "pymupdf"
+    },
+    {
+      "tag": "hac-2026-table",
+      "pdf": "benefits_research/healthactioncouncil.org/media/vjrdbigx/2026-hac-white-paper.pdf",
+      "page": 5,
+      "why": "chart plus table",
+      "text_layer_words": 315,
+      "reference": "native",
+      "table_reference": "pymupdf"
+    },
+    {
+      "tag": "vivvi-figures",
+      "pdf": "benefits_research/go.vivvi.com/hubfs/The-R.O.I.-of-Caregiving-Benefits_WhitePaper_Vivvi_The-Fifth-Trimester_2024.pdf",
+      "page": 3,
+      "why": "charts plus infographic figure",
+      "text_layer_words": 497,
+      "reference": "native",
+      "table_reference": "none"
+    },
+    {
+      "tag": "acl-charts",
+      "pdf": "population_health/acl.gov/sites/default/files/Profile%20of%20OA/2021%20Profile%20of%20OA/2021ProfileOlderAmericans_508.pdf",
+      "page": 7,
+      "why": "three charts",
+      "text_layer_words": 251,
+      "reference": "native",
+      "table_reference": "none"
+    },
+    {
+      "tag": "aap-schedule",
+      "pdf": "clinical_guidance/downloads.aap.org/HC/EN/childvaccineschedule-b9e6819157.pdf",
+      "page": 1,
+      "why": "dense schedule grid with merged cells",
+      "text_layer_words": 85,
+      "reference": "native",
+      "table_reference": "agreement",
+      "table_reference_note": "checkmarks are graphics, so only 12% of reference cells have text"
+    },
+    {
+      "tag": "ey-bar-chart",
+      "pdf": "research/ey-limra-workforce-benefits-study-final-2025.pdf",
+      "page": 17,
+      "why": "bar chart with printed values; authored figure spec exists",
+      "text_layer_words": 521,
+      "reference": "native",
+      "table_reference": "none"
+    }
+  ]
+}

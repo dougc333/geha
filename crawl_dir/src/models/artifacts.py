@@ -46,6 +46,7 @@ class ChunkRecord(TypedDict):
     table_ids: list[str]
     source_sha256: str
     review_status: Literal["pending", "approved", "rejected"]
+    provenance: NotRequired[dict[str, object]]
 
 
 class ContextualChunkRecord(ChunkRecord):
