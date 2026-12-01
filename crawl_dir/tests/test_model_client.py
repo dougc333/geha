@@ -8,6 +8,8 @@ from unittest.mock import patch
 from crawl_dir.src.pipeline.model_client import (
     NOUS_BASE_URL,
     ask_model_json,
+    collect_model_usage,
+    summarize_model_usage,
     use_model_provider,
     validate_provider_config,
 )
@@ -31,7 +33,11 @@ class ModelClientTests(unittest.TestCase):
                 captured.update(kwargs)
                 return SimpleNamespace(choices=[SimpleNamespace(
                     message=SimpleNamespace(content='<think>done</think>{"ok": true}')
-                )])
+                )], usage=SimpleNamespace(
+                    prompt_tokens=1000,
+                    completion_tokens=100,
+                    total_tokens=1100,
+                ))
 
         class FakeOpenAI:
             def __init__(self, **kwargs):
@@ -56,8 +62,10 @@ class ModelClientTests(unittest.TestCase):
             "openai-compatible",
             base_url="https://example.test/v1/",
             api_key_env="NOUS_API_KEY",
-        ):
-            result = ask_model_json("hermes", "system", content, schema)
+        ), collect_model_usage() as calls:
+            result = ask_model_json(
+                "google/gemini-4-neon", "system", content, schema
+            )
 
         self.assertEqual(result, {"ok": True})
         self.assertEqual(captured["client"]["base_url"], "https://example.test/v1")
@@ -67,6 +75,11 @@ class ModelClientTests(unittest.TestCase):
         self.assertEqual(
             captured["response_format"]["json_schema"]["schema"], schema
         )
+        totals = summarize_model_usage(calls)
+        self.assertEqual(totals["request_count"], 1)
+        self.assertEqual(totals["input_tokens"], 1000)
+        self.assertEqual(totals["output_tokens"], 100)
+        self.assertEqual(totals["estimated_cost_usd"], 0.0045)
 
     def test_local_openai_compatible_endpoint_does_not_require_key(self) -> None:
         config = validate_provider_config(

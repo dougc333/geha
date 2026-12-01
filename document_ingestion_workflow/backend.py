@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import functools
 import json
 import os
 import threading
@@ -53,14 +54,20 @@ from document_ingestion_workflow.bill_of_lading_workflow import (
     use_bill_of_lading_layout,
 )
 from PDF_processing.bill_lading.alt_2 import react_workflow as alt2_workflow
+from document_ingestion_workflow.bill_of_lading_geometry import check_segmentation, record_in_qc
 from document_ingestion_workflow.job_queue import ElasticJobQueue
 from document_ingestion_workflow.run_store import RunStore
 
 DEFAULT_DOCUMENT = "coverage-policies/geha-coverage-policy-datroway.pdf"
 # Bill-of-lading segment text review still calls OpenAI.
 OPENAI_MODEL = "gpt-4.1-mini"
+OPENAI_VISION_MODEL = "gpt-4.1"
 NOUS_VISION_MODEL = "qwen/qwen3-vl-235b-a22b-instruct"
-VISION_MODELS = {"anthropic": CLAUDE_MODEL, "nous": NOUS_VISION_MODEL}
+VISION_MODELS = {
+    "anthropic": CLAUDE_MODEL,
+    "openai": OPENAI_VISION_MODEL,
+    "nous": NOUS_VISION_MODEL,
+}
 DEMO_DOCUMENTS = {
     DEFAULT_DOCUMENT: {
         "title": "Datroway",
@@ -115,6 +122,21 @@ DEMO_DOCUMENTS = {
         "local_fixture": True,
         "source_status": "Local public research report",
         "figure_specs": "../bounding_box/annotations/research/ey-limra-workforce-benefits-study-final-2025/figure-specs",
+    },
+    "benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf": {
+        "title": "2025 Employer Health Benefits Survey",
+        "family": "benefits_research",
+        "filename": "files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf",
+        "document_version": "2025",
+        "layout_kind": "hybrid_figure_report",
+        "local_fixture": True,
+        "source_status": "Local public KFF research report",
+        "reuse_run_dir": True,
+        "human_review_after_all_pages": True,
+        "layout_hint": (
+            "KFF Employer Health Benefits Survey with chapter pages, statistical tables, "
+            "exhibits, charts, legends, notes, and source lines."
+        ),
     },
 }
 UI_DIST = Path(__file__).parent / "ui" / "dist"
@@ -289,8 +311,8 @@ class LayoutToolRouter:
         elif self.layout_kind == "hybrid_figure_report":
             selected = "chart_figure_crop_html_correction"
             reason = (
-                "The EY report uses designed layouts, findings grids, infographics, photography, "
-                "and charts throughout. Detect each chart/figure, save its labeled crop and overlay, "
+                "The report uses designed layouts, tables, infographics, photography, and charts "
+                "throughout. Detect each chart/figure, save its labeled crop and overlay, "
                 "correct its semantic HTML for at most six passes, record every error, then assemble "
                 "and verify the complete page HTML."
             )
@@ -314,7 +336,7 @@ class LayoutToolRouter:
             def generate_alt2_with_trace(source_png, segmentation, segment_dir, model):
                 return alt2_workflow.generate(source_png, segmentation, segment_dir, model,
                                               event_sink=self.run.emit)
-            callbacks = alt2_workflow.segment, generate_alt2_with_trace
+            callbacks = with_geometry_check(alt2_workflow.segment), generate_alt2_with_trace
         elif self.workflow == "bill_of_lading_schema_graph":
             selected = "bill_of_lading_named_cell_ocr"
             reason = (
@@ -328,7 +350,7 @@ class LayoutToolRouter:
                     event_sink=self.run.emit,
                 )
 
-            callbacks = segment_bill_of_lading_with_schema, generate_with_trace
+            callbacks = with_geometry_check(segment_bill_of_lading_with_schema), generate_with_trace
         else:
             selected = "whole_page_semantic_html"
             reason = "The page is primarily policy content; whole-page context is more useful."
@@ -336,6 +358,16 @@ class LayoutToolRouter:
         self.selected = selected
         self.run.emit({"type": "layout_tool_selected", "tool": selected, "reason": reason})
         return callbacks
+
+
+def with_geometry_check(segmenter):
+    """Validate the schema boxes against the printed rules right after a bill-of-lading segmentation."""
+    @functools.wraps(segmenter)
+    def segment(source_png, output_dir, model, layout_hint=""):
+        segmentation = segmenter(source_png, output_dir, model, layout_hint)
+        check_segmentation(Path(source_png), segmentation, Path(output_dir))
+        return segmentation
+    return segment
 
 
 class IngestionDemoAgent:
@@ -419,7 +451,7 @@ class IngestionDemoAgent:
                 visual_pages = list(range(1, pdf_page_count(source) + 1))
                 self.run.emit({"type": "visual_pages_selected", "pages": visual_pages,
                                "count": len(visual_pages),
-                               "method": "all pages in designed EY report"})
+                               "method": "all pages in designed research report"})
             with use_model_provider(self.provider), use_bill_of_lading_layout(self.layout):
                 output = process_scanned_document(
                     root=ROOT,
@@ -445,11 +477,16 @@ class IngestionDemoAgent:
                     requested_run_id=self.run.run_id,
                     event_sink=self.run.emit,
                     demo_delay_seconds=self.delay_seconds,
+                    reuse_existing_run=bool(self.config.get("reuse_run_dir")),
+                    human_review_after_all_pages=bool(
+                        self.config.get("human_review_after_all_pages")
+                    ),
                 )
             if is_bill_of_lading:
                 verification = (alt2_workflow.verify(output) if self.config.get("workflow") == "bill_of_lading_alt_2"
                                 else verify_bill_of_lading_fields(output))
                 self.run.emit({"type": "field_verification", **verification})
+                record_in_qc(output)
             qc = json.loads((output / "qc-report.json").read_text(encoding="utf-8"))
             self.run.emit({"type": "agent_finished", "run": str(output), "qc": qc})
         except Exception as exc:  # Keep the UI trace useful when an external call fails.
@@ -588,7 +625,7 @@ async def start_run(request: web.Request) -> web.Response:
     provider = str(body.get("provider", "anthropic"))
     if provider not in VISION_MODELS:
         raise web.HTTPBadRequest(
-            text=json.dumps({"error": "provider must be anthropic or nous"}),
+            text=json.dumps({"error": "provider must be anthropic, openai, or nous"}),
             content_type="application/json",
         )
     if provider == "anthropic" and not claude_credentials_available():
@@ -600,6 +637,11 @@ async def start_run(request: web.Request) -> web.Response:
     if provider == "nous" and not os.getenv("NOUS_API_KEY"):
         raise web.HTTPConflict(
             text=json.dumps({"error": "NOUS_API_KEY is not set in the backend environment."}),
+            content_type="application/json",
+        )
+    if provider == "openai" and not os.getenv("OPENAI_API_KEY"):
+        raise web.HTTPConflict(
+            text=json.dumps({"error": "OPENAI_API_KEY is not set in the backend environment."}),
             content_type="application/json",
         )
     layout = str(body.get("layout", BILL_OF_LADING_LAYOUTS[0]))

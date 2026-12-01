@@ -34,12 +34,17 @@ UI_DIST = APP_DIR / "ui" / "dist"
 COORDINATE_MAX = 1000
 TITLE = "EY + LIMRA 2025 Workforce Benefits Study"
 EXPECTED_PAGES: int | None = 29
+PAGES_DIR: Path | None = None
+PAGE_PATHS: list[Path] = []
 
 
 def configure(pdf: Path, annotation_dir: Path | None = None) -> None:
     """Point the app at any PDF instead of the default EY study."""
     global DOCUMENT_ID, SOURCE_RELATIVE, SOURCE_PDF, ANNOTATION_DIR, ANNOTATION_PATH
     global PROMPTS_PATH, SPECS_DIR, SPEC_STATUS_PATH, CRAWL_RUNS, CACHE_DIR, TITLE, EXPECTED_PAGES
+    global PAGES_DIR, PAGE_PATHS
+    PAGES_DIR = None
+    PAGE_PATHS = []
     SOURCE_PDF = pdf.resolve()
     if not SOURCE_PDF.is_file():
         raise RuntimeError(f"Source PDF not found: {SOURCE_PDF}")
@@ -59,11 +64,38 @@ def configure(pdf: Path, annotation_dir: Path | None = None) -> None:
     EXPECTED_PAGES = None
 
 
+def configure_pages(pages_dir: Path, annotation_dir: Path | None = None) -> None:
+    """Point the app at an existing run's page-NNN/source.png artifacts."""
+    global DOCUMENT_ID, SOURCE_RELATIVE, SOURCE_PDF, ANNOTATION_DIR, ANNOTATION_PATH
+    global PROMPTS_PATH, SPECS_DIR, SPEC_STATUS_PATH, CRAWL_RUNS, CACHE_DIR, TITLE, EXPECTED_PAGES
+    global PAGES_DIR, PAGE_PATHS
+    PAGES_DIR = pages_dir.resolve()
+    if not PAGES_DIR.is_dir():
+        raise RuntimeError(f"Pages directory not found: {PAGES_DIR}")
+    PAGE_PATHS = [path for path in sorted(PAGES_DIR.glob("page-*")) if (path / "source.png").is_file()]
+    if not PAGE_PATHS:
+        raise RuntimeError(f"No page-NNN/source.png files found under: {PAGES_DIR}")
+    DOCUMENT_ID = PAGES_DIR.parent.name
+    SOURCE_PDF = Path()
+    SOURCE_RELATIVE = PAGES_DIR
+    ANNOTATION_DIR = (annotation_dir or PAGES_DIR.parent).resolve()
+    ANNOTATION_PATH = ANNOTATION_DIR / "human-bounding-boxes.json"
+    PROMPTS_PATH = ANNOTATION_DIR / "figure-reconstruction-prompts.json"
+    SPECS_DIR = ANNOTATION_DIR / "figure-specs"
+    SPEC_STATUS_PATH = ANNOTATION_DIR / "spec-generation-status.json"
+    CRAWL_RUNS = PAGES_DIR.parent
+    CACHE_DIR = APP_DIR / ".page-cache" / DOCUMENT_ID
+    TITLE = f"{PAGES_DIR.parent.name} · human bounding-box review"
+    EXPECTED_PAGES = None
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def pdf_page_count() -> int:
+    if PAGES_DIR is not None:
+        return len(PAGE_PATHS)
     if not SOURCE_PDF.is_file():
         raise RuntimeError(f"Source PDF not found: {SOURCE_PDF}")
     with fitz.open(SOURCE_PDF) as document:
@@ -80,6 +112,43 @@ def empty_annotations() -> dict[str, Any]:
         "updated_at": utc_now(),
         "pages": {},
     }
+
+
+def annotations_from_run_pages() -> dict[str, Any]:
+    """Import current pipeline regions without modifying their source JSON files."""
+    payload = empty_annotations()
+    pages: dict[str, list[dict[str, Any]]] = {}
+    for page_number, page_dir in enumerate(PAGE_PATHS, start=1):
+        regions_path = page_dir / "segments" / "regions.json"
+        if not regions_path.is_file():
+            continue
+        try:
+            source = json.loads(regions_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        imported: list[dict[str, Any]] = []
+        for index, region in enumerate(source.get("regions", []), start=1):
+            if not isinstance(region, dict):
+                continue
+            try:
+                coordinates = {name: float(region[name]) for name in ("x1", "y1", "x2", "y2")}
+            except (KeyError, TypeError, ValueError):
+                continue
+            kind = str(region.get("kind", "figure")).lower()
+            if kind not in {"figure", "chart", "table", "image", "other"}:
+                kind = "figure"
+            source_id = str(region.get("id", index)).strip() or str(index)
+            imported.append({
+                "id": f"page-{page_number:03d}-region-{source_id}",
+                "kind": kind,
+                "label": str(region.get("title") or region.get("label") or f"Region {index}")[:160],
+                **coordinates,
+            })
+        if imported:
+            pages[str(page_number)] = imported
+    payload["pages"] = pages
+    payload["updated_at"] = utc_now()
+    return validate_annotations(payload)
 
 
 def load_annotations() -> dict[str, Any]:
@@ -179,6 +248,8 @@ def render_page(page_number: int) -> Path:
     count = pdf_page_count()
     if not 1 <= page_number <= count:
         raise web.HTTPNotFound(text=f"Page must be between 1 and {count}")
+    if PAGES_DIR is not None:
+        return PAGE_PATHS[page_number - 1] / "source.png"
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     output = CACHE_DIR / f"page-{page_number:03d}.png"
     if output.exists() and output.stat().st_mtime_ns >= SOURCE_PDF.stat().st_mtime_ns:
@@ -191,23 +262,77 @@ def render_page(page_number: int) -> Path:
 
 
 async def get_document(_request: web.Request) -> web.Response:
-    with fitz.open(SOURCE_PDF) as document:
-        first = document.load_page(0)
-        metadata = {
-            "document_id": DOCUMENT_ID,
-            "title": TITLE,
-            "source_pdf": str(SOURCE_PDF),
-            "page_count": document.page_count,
-            "page_aspect_ratio": first.rect.width / first.rect.height,
-            "annotation_path": str(ANNOTATION_PATH),
-            "prompt_path": str(PROMPTS_PATH),
-            "specs_path": str(SPECS_DIR),
-        }
+    if PAGES_DIR is not None:
+        first = fitz.Pixmap(str(PAGE_PATHS[0] / "source.png"))
+        page_count = len(PAGE_PATHS)
+        aspect_ratio = first.width / first.height
+        source = str(PAGES_DIR)
+    else:
+        with fitz.open(SOURCE_PDF) as document:
+            first_page = document.load_page(0)
+            page_count = document.page_count
+            aspect_ratio = first_page.rect.width / first_page.rect.height
+        source = str(SOURCE_PDF)
+    metadata = {
+        "document_id": DOCUMENT_ID,
+        "title": TITLE,
+        "source_pdf": source,
+        "page_count": page_count,
+        "page_aspect_ratio": aspect_ratio,
+        "annotation_path": str(ANNOTATION_PATH),
+        "prompt_path": str(PROMPTS_PATH),
+        "specs_path": str(SPECS_DIR),
+        "run_pages_mode": PAGES_DIR is not None,
+    }
     return web.json_response(metadata)
 
 
 async def get_annotations(_request: web.Request) -> web.Response:
     return web.json_response(load_annotations())
+
+
+async def get_neon_overlay(request: web.Request) -> web.Response:
+    """Return isolated Gemini Neon pilot boxes without changing human annotations."""
+    if PAGES_DIR is None:
+        return web.json_response({"page": 0, "status": "unavailable", "regions": []})
+    try:
+        page = int(request.match_info["page"])
+    except ValueError as exc:
+        raise web.HTTPNotFound(text="Invalid page number") from exc
+    if not 1 <= page <= len(PAGE_PATHS):
+        raise web.HTTPNotFound(text=f"Page must be between 1 and {len(PAGE_PATHS)}")
+    segment_dir = (
+        PAGES_DIR.parent / "model-pilots" / "gemini-4-neon-model-geometry" /
+        "pages" / f"page-{page:03d}" / "segments"
+    )
+    regions_path = segment_dir / "regions.json"
+    audit_path = segment_dir / "segmentation-verification.json"
+    status = "not_tested"
+    source = None
+    regions: list[dict[str, Any]] = []
+    if regions_path.is_file():
+        payload = json.loads(regions_path.read_text(encoding="utf-8"))
+        regions = payload.get("regions", [])
+        status = payload.get("segmentation_verification", {}).get("status", "passed")
+        source = str(regions_path)
+    elif audit_path.is_file():
+        payload = json.loads(audit_path.read_text(encoding="utf-8"))
+        regions = payload.get("verified_regions") or payload.get("last_corrected_regions") or []
+        status = payload.get("status", "unknown")
+        source = str(audit_path)
+    cleaned = [{
+        "id": f"neon-page-{page:03d}-{index}",
+        "kind": str(region.get("kind", "figure")),
+        "label": str(region.get("title") or f"Neon region {index}"),
+        **{name: float(region[name]) for name in ("x1", "y1", "x2", "y2")},
+    } for index, region in enumerate(regions, start=1)]
+    return web.json_response({
+        "page": page,
+        "model": "google/gemini-4-neon",
+        "status": status,
+        "source": source,
+        "regions": cleaned,
+    })
 
 
 async def get_prompts(_request: web.Request) -> web.Response:
@@ -282,6 +407,8 @@ def save_json_atomic(path: Path, payload: Any) -> None:
 
 
 async def generate_specs(request: web.Request) -> web.Response:
+    if PAGES_DIR is not None:
+        raise web.HTTPBadRequest(text="Spec generation is unavailable in run-pages review mode")
     current = spec_status()
     if current.get("running"):
         raise web.HTTPConflict(text="Spec generation is already running")
@@ -335,6 +462,7 @@ def create_app() -> web.Application:
     app = web.Application(client_max_size=2 * 1024 * 1024)
     app.router.add_get("/api/document", get_document)
     app.router.add_get("/api/annotations", get_annotations)
+    app.router.add_get("/api/model-overlays/gemini-neon/{page}", get_neon_overlay)
     app.router.add_get("/api/prompts", get_prompts)
     app.router.add_get("/api/specs", get_specs)
     app.router.add_get("/api/specs/pages/{page}", get_page_spec)
@@ -354,15 +482,20 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8511)
     parser.add_argument("--pdf", type=Path, help="annotate this PDF instead of the EY study")
+    parser.add_argument("--pages-dir", type=Path, help="review page-NNN/source.png and segments/regions.json artifacts")
     parser.add_argument("--out-dir", type=Path, help="where figure-bounding-boxes.json is written (with --pdf)")
     args = parser.parse_args()
-    if args.pdf:
+    if args.pdf and args.pages_dir:
+        parser.error("--pdf and --pages-dir are mutually exclusive")
+    if args.pages_dir:
+        configure_pages(args.pages_dir, args.out_dir)
+    elif args.pdf:
         configure(args.pdf, args.out_dir)
     count = pdf_page_count()
     if EXPECTED_PAGES is not None and count != EXPECTED_PAGES:
         raise RuntimeError(f"Expected {EXPECTED_PAGES} pages for {DOCUMENT_ID}; found {count}")
     if not ANNOTATION_PATH.exists():
-        save_annotations(empty_annotations())
+        save_annotations(annotations_from_run_pages() if PAGES_DIR is not None else empty_annotations())
     web.run_app(create_app(), host=args.host, port=args.port)
 
 

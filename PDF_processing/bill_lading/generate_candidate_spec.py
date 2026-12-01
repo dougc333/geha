@@ -16,6 +16,8 @@ import pymupdf
 from openai import OpenAI
 from PIL import Image, ImageDraw
 
+import cargo_row_schema as crs
+
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_PDF = HERE.parent / "blocking_demo/bill_of_lading_alt_1.pdf"
@@ -96,7 +98,7 @@ def validate_spec(spec: dict, width: int, height: int) -> list[str]:
     if errors:
         raise ValueError("Candidate spec validation failed:\n- " + "\n- ".join(errors))
     return ["Field optionality and cross-field rules need review across additional forms.",
-            "Cargo row association is order-based; inspect both rows on the page."]
+            "Rows are found by pattern, so the row count is not fixed; check the rows the schema extracts on a few forms."]
 
 
 def response_schema() -> dict:
@@ -120,10 +122,26 @@ def response_schema() -> dict:
                  "fields": {"type": "array", "items": group_field}})
     rule = obj({"name": string, "check": string, "group": string,
                 "field": string, "equals": string, "message": string})
+    strings = {"type": "array", "items": string}
+    draft_field = obj({"name": string, "json_type": {"type": "string", "enum": ["string", "integer", "number"]},
+                       "pattern": string, "positive": boolean, "required": boolean, "enum_values": strings,
+                       "description": string, "column_cell": string, "column_header": string, "also_in": string,
+                       "find": string, "check": string,
+                       "parse": {"type": "string", "enum": ["", "int", "float", "strip_commas_int"]},
+                       "aliases": strings, "legacy": boolean})
+    boundary = obj({"cell": string, "mode": {"type": "string", "enum": ["split_before", "lines", "findall"]},
+                    "regex": string, "flags": string})
+    table_rule = obj({"name": string, "check": {"type": "string", "enum": ["min_rows", "unique", "sum_equals"]},
+                      "field": string, "equals": string, "value": integer, "message": string})
+    row_schema = obj({"title": string, "description": string,
+                      "fields": {"type": "array", "items": draft_field},
+                      "row_boundaries": {"type": "array", "items": boundary},
+                      "table_rules": {"type": "array", "items": table_rule}})
     return obj({"schema_version": integer, "template": string, "description": string,
                 "page_size_px": box, "blocks": {"type": "array", "items": block},
                 "groups": {"type": "array", "items": group},
-                "rules": {"type": "array", "items": rule}})
+                "rules": {"type": "array", "items": rule},
+                "row_schema": row_schema})
 
 
 def normalize_spec(spec: dict) -> dict:
@@ -161,6 +179,8 @@ def main() -> None:
     parser.add_argument("--model", default="gpt-4o")
     parser.add_argument("--reference-spec", type=Path,
                         help="Approved spec to send as an explicit format and geometry reference")
+    parser.add_argument("--check-rows", type=int, default=12,
+                        help="Synthetic 1-3 row forms used to test the row schema locally (0 to skip)")
     parser.add_argument("--response-json", type=Path,
                         help="Recheck a saved model response locally, without an API call")
     args = parser.parse_args()
@@ -207,7 +227,19 @@ def main() -> None:
             "valid_date. Do not place shipment-specific values inside rules or patterns. Do not place shipment "
             "values such as container numbers or weights in the spec. The prompt's seven/eight "
             "inconsistency resolves to eight blocks. Match coordinates to this image's pixel "
-            f"size of {width} by {height}. This is a draft for review, not an approved spec."
+            f"size of {width} by {height}. Also fill row_schema, the schema of ONE cargo row, which must work for "
+            "any number of rows from 1 upward: never assume two rows or a maximum, and put no row count in it. "
+            "Rows are not drawn on the page; every cargo column holds all rows as text, so list in row_boundaries "
+            "how each column is split into one piece per row: split_before with a regex that matches only the first "
+            "line of a row (for example the container number line, anchored with ^ and flags m), lines when each row "
+            "is one line, findall with a regex for a repeated value. Give every column that holds a field a boundary "
+            "entry; the i-th piece of every column belongs to row i. For each fields entry give the JSON type "
+            "(integer or number for counts, weights and volumes, with parse int, float or strip_commas_int when the "
+            "page prints separators), an optional anchored pattern, required, the column_cell id and column_header text "
+            "it comes from, and a find regex with exactly one capture group. Keep the nine cargo field names; set "
+            "legacy true for those nine and false for any extra field. table_rules: min_rows with value 1, unique on "
+            "the container field, and sum_equals of the packages field against total_packages. Leave unused string "
+            "fields empty, unused arrays empty and unused value 0. This is a draft for review, not an approved spec."
             ),
             input=[{"role": "user", "content": [
                 {"type": "input_text", "text": "Blocking prompt:\n" + prompt.read_text(encoding="utf-8")},
@@ -222,12 +254,37 @@ def main() -> None:
         response_id = response.id
     (output / "model_response_raw.json").write_text(raw_text.rstrip() + "\n", encoding="utf-8")
     spec = normalize_spec(json.loads(raw_text))
+    draft = spec.pop("row_schema", None)
+    row_report: dict = {"status": "missing"}
+    row_errors: list[str] = []
+    row_warnings: list[str] = []
+    if draft is not None:
+        row_schema = crs.from_draft(draft)
+        (output / "candidate_row_schema.json").write_text(json.dumps(row_schema, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        row_errors, row_warnings = crs.check_schema(row_schema)
+        derived = crs.to_legacy_group(row_schema)["fields"]
+        for group in spec["groups"]:
+            if group["name"] == "containers":
+                if group["fields"] != derived:
+                    row_warnings.append("model's containers group differed from the row schema; replaced with the schema-derived fields")
+                group["fields"] = derived
+        spec["row_schema"] = "candidate_row_schema.json"
+        row_report = {"status": "invalid" if row_errors else "ok", "file": "candidate_row_schema.json"}
+        if not row_errors and args.check_rows > 0:
+            row_report["generalization"] = crs.generalization_check(row_schema, args.check_rows)
+            if row_report["generalization"]["failures"]:
+                row_errors.append(f"extraction failed on {len(row_report['generalization']['failures'])} of "
+                                  f"{args.check_rows} synthetic forms (meridian template, 1-3 rows); rerun with --check-rows 0 "
+                                  "only if the page is a different template")
+                row_report["status"] = "invalid"
+    else:
+        row_warnings.append("response has no row_schema (saved response from before the row schema existed)")
     (output / "candidate_spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     try:
-        warnings = validate_spec(spec, width, height)
-        status, errors = "candidate_needs_review", []
+        warnings = validate_spec(spec, width, height) + row_warnings
+        status, errors = ("invalid_candidate", [f"row schema: {e}" for e in row_errors]) if row_errors else ("candidate_needs_review", [])
     except ValueError as exc:
-        status, errors, warnings = "invalid_candidate", str(exc).splitlines()[1:], []
+        status, errors, warnings = "invalid_candidate", str(exc).splitlines()[1:] + [f"row schema: {e}" for e in row_errors], row_warnings
     with Image.open(source_png) as image:
         overlay = image.convert("RGB")
     draw = ImageDraw.Draw(overlay)
@@ -242,7 +299,7 @@ def main() -> None:
         "reference_spec_sent": str(reference) if reference and not args.response_json else None,
         "model": args.model, "response_id": response_id,
         "candidate_spec": "candidate_spec.json", "overlay": "candidate_overlay.png",
-        "validation_errors": errors, "warnings": warnings,
+        "validation_errors": errors, "warnings": warnings, "row_schema": row_report,
     }, indent=2) + "\n", encoding="utf-8")
     print(output / "candidate_spec.json")
 

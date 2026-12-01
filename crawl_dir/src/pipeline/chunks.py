@@ -50,6 +50,16 @@ def build_chunk_records(
             "table_ids": list(raw.get("table_ids") or []),
             "source_sha256": source_sha256,
             "review_status": "pending",
+            **({
+                "provenance": {
+                    "schema_version": 1,
+                    **dict(raw["provenance"]),
+                    "document_id": document_id,
+                    "document_version": document_version,
+                    "plan_year": plan_year,
+                    "source_sha256": source_sha256,
+                },
+            } if raw.get("provenance") else {}),
         })
     return records
 

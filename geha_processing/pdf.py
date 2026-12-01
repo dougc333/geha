@@ -3,10 +3,24 @@
 from __future__ import annotations
 
 from pathlib import Path
+from threading import local
 from typing import Any
 
 
+_converter_cache = local()
+
+
 def _docling_converter(*, do_ocr: bool) -> Any:
+    # DocumentConverter retains its initialized layout/table models. Keep one
+    # instance per OCR mode and thread so sequential pages reuse those models
+    # without sharing mutable pipeline state across concurrent conversions.
+    converters: dict[bool, Any] | None = getattr(_converter_cache, "converters", None)
+    if converters is None:
+        converters = {}
+        _converter_cache.converters = converters
+    if do_ocr in converters:
+        return converters[do_ocr]
+
     from docling.datamodel.base_models import InputFormat
     from docling.datamodel.pipeline_options import PdfPipelineOptions
     from docling.document_converter import DocumentConverter, PdfFormatOption
@@ -14,9 +28,11 @@ def _docling_converter(*, do_ocr: bool) -> Any:
     options = PdfPipelineOptions()
     options.do_ocr = do_ocr
     options.do_table_structure = True
-    return DocumentConverter(
+    converter = DocumentConverter(
         format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=options)}
     )
+    converters[do_ocr] = converter
+    return converter
 
 
 def native_text_converter() -> Any:

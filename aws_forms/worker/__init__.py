@@ -1,1 +1,0 @@
-"""Fargate worker entry point."""

@@ -33,6 +33,7 @@ type DocumentInfo = {
   annotation_path: string
   prompt_path: string
   specs_path: string
+  run_pages_mode: boolean
 }
 
 type SpecPageState = {
@@ -90,29 +91,41 @@ type PromptFile = {
   pages: Record<string, ReconstructionPrompt[]>
 }
 
+type ModelOverlay = {
+  page: number
+  model?: string
+  status: string
+  source?: string | null
+  regions: BoundingBox[]
+}
+
 type Point = { x: number; y: number }
 
 type CanvasProps = {
   page: number
   boxes: BoundingBox[]
+  comparisonBoxes: BoundingBox[]
   selectedId: string | null
   onCreate: (box: Omit<BoundingBox, 'id' | 'label' | 'kind'>) => void
   onSelect: (id: string | null) => void
+  onImageSize: (width: number, height: number) => void
 }
 
 type CanvasState = {
   start: Point | null
   current: Point | null
   imageLoaded: boolean
+  awaitingSecondClick: boolean
+  dragged: boolean
 }
 
 class PageCanvas extends Component<CanvasProps, CanvasState> {
-  state: CanvasState = { start: null, current: null, imageLoaded: false }
+  state: CanvasState = { start: null, current: null, imageLoaded: false, awaitingSecondClick: false, dragged: false }
   private surface: HTMLDivElement | null = null
 
   componentDidUpdate(previous: CanvasProps): void {
     if (previous.page !== this.props.page) {
-      this.setState({ start: null, current: null, imageLoaded: false })
+      this.setState({ start: null, current: null, imageLoaded: false, awaitingSecondClick: false, dragged: false })
     }
   }
 
@@ -128,13 +141,20 @@ class PageCanvas extends Component<CanvasProps, CanvasState> {
     if (event.button !== 0) return
     event.currentTarget.setPointerCapture(event.pointerId)
     const point = this.pointFromEvent(event)
-    this.props.onSelect(null)
-    this.setState({ start: point, current: point })
+    if (!this.state.awaitingSecondClick) {
+      this.props.onSelect(null)
+      this.setState({ start: point, current: point, dragged: false })
+    } else {
+      this.setState({ current: point, dragged: false })
+    }
   }
 
   private handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>): void => {
-    if (!this.state.start || !event.currentTarget.hasPointerCapture(event.pointerId)) return
-    this.setState({ current: this.pointFromEvent(event) })
+    if (!this.state.start) return
+    if (!this.state.awaitingSecondClick && !event.currentTarget.hasPointerCapture(event.pointerId)) return
+    const point = this.pointFromEvent(event)
+    const dragged = this.state.dragged || Math.abs(point.x - this.state.start.x) >= 3 || Math.abs(point.y - this.state.start.y) >= 3
+    this.setState({ current: point, dragged })
   }
 
   private finishDrawing = (event: ReactPointerEvent<HTMLDivElement>): void => {
@@ -144,7 +164,11 @@ class PageCanvas extends Component<CanvasProps, CanvasState> {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
-    this.setState({ start: null, current: null })
+    if (!this.state.awaitingSecondClick && !this.state.dragged) {
+      this.setState({ current: end, awaitingSecondClick: true })
+      return
+    }
+    this.setState({ start: null, current: null, awaitingSecondClick: false, dragged: false })
     const box = {
       x1: Math.min(start.x, end.x),
       y1: Math.min(start.y, end.y),
@@ -155,8 +179,8 @@ class PageCanvas extends Component<CanvasProps, CanvasState> {
   }
 
   render(): React.ReactNode {
-    const { page, boxes, selectedId, onSelect } = this.props
-    const { start, current, imageLoaded } = this.state
+    const { page, boxes, comparisonBoxes, selectedId, onSelect, onImageSize } = this.props
+    const { start, current, imageLoaded, awaitingSecondClick } = this.state
     const draft = start && current
       ? {
           x1: Math.min(start.x, current.x), y1: Math.min(start.y, current.y),
@@ -175,15 +199,24 @@ class PageCanvas extends Component<CanvasProps, CanvasState> {
           onPointerUp={this.finishDrawing}
           onPointerCancel={this.finishDrawing}
           role="application"
-          aria-label={`PDF page ${page}. Drag to draw a bounding box.`}
+          aria-label={`Page ${page}. Drag to draw a bounding box, or click two opposite corners.`}
         >
           <img
             src={`/api/pages/${page}.png`}
             alt={`Rendered PDF page ${page}`}
             draggable={false}
-            onLoad={() => this.setState({ imageLoaded: true })}
+            onLoad={(event) => {
+              onImageSize(event.currentTarget.naturalWidth, event.currentTarget.naturalHeight)
+              this.setState({ imageLoaded: true })
+            }}
           />
           <svg className="box-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            {comparisonBoxes.map((box, index) => (
+              <g key={box.id} className="comparison-box">
+                <rect x={box.x1} y={box.y1} width={box.x2 - box.x1} height={box.y2 - box.y1} />
+                <text x={box.x1 + 9} y={Math.max(24, box.y1 + 25)}>N{index + 1}</text>
+              </g>
+            ))}
             {boxes.map((box, index) => (
               <g key={box.id} className={box.id === selectedId ? 'box selected' : 'box'} onPointerDown={(event) => {
                 event.stopPropagation()
@@ -194,6 +227,7 @@ class PageCanvas extends Component<CanvasProps, CanvasState> {
               </g>
             ))}
             {draft && <rect className="draft-box" x={draft.x1} y={draft.y1} width={draft.x2 - draft.x1} height={draft.y2 - draft.y1} />}
+            {awaitingSecondClick && start && <circle className="anchor-point" cx={start.x} cy={start.y} r="7" />}
           </svg>
         </div>
       </div>
@@ -211,12 +245,16 @@ type AppState = {
   copiedPromptId: string | null
   status: 'loading' | 'saved' | 'saving' | 'error'
   error: string | null
+  imageSize: { width: number; height: number } | null
+  modelOverlay: ModelOverlay | null
+  showModelOverlay: boolean
 }
 
 export class App extends Component<Record<string, never>, AppState> {
   private saveQueue: Promise<void> = Promise.resolve()
   private saveVersion = 0
   private specTimer: number | null = null
+  private overlayTimer: number | null = null
 
   state: AppState = {
     info: null,
@@ -228,16 +266,25 @@ export class App extends Component<Record<string, never>, AppState> {
     copiedPromptId: null,
     status: 'loading',
     error: null,
+    imageSize: null,
+    modelOverlay: null,
+    showModelOverlay: true,
   }
 
   componentDidMount(): void {
     void this.load()
     window.addEventListener('keydown', this.handleKeyDown)
+    this.overlayTimer = window.setInterval(() => {
+      if (this.state.info?.run_pages_mode && this.state.showModelOverlay) {
+        void this.loadModelOverlay(this.state.page)
+      }
+    }, 3000)
   }
 
   componentWillUnmount(): void {
     window.removeEventListener('keydown', this.handleKeyDown)
     if (this.specTimer !== null) window.clearTimeout(this.specTimer)
+    if (this.overlayTimer !== null) window.clearInterval(this.overlayTimer)
   }
 
   private load = async (): Promise<void> => {
@@ -253,9 +300,25 @@ export class App extends Component<Record<string, never>, AppState> {
       const annotations = await annotationResponse.json() as AnnotationFile
       const prompts = await promptResponse.json() as PromptFile
       const specs = await specResponse.json() as SpecStatus
-      this.setState({ info, annotations, prompts, specs, status: 'saved', error: null }, this.scheduleSpecRefresh)
+      this.setState({ info, annotations, prompts, specs, status: 'saved', error: null }, () => {
+        this.scheduleSpecRefresh()
+        if (info.run_pages_mode) void this.loadModelOverlay(this.state.page)
+      })
     } catch (error) {
       this.setState({ status: 'error', error: error instanceof Error ? error.message : String(error) })
+    }
+  }
+
+  private loadModelOverlay = async (page: number): Promise<void> => {
+    try {
+      const response = await fetch(`/api/model-overlays/gemini-neon/${page}`, { cache: 'no-store' })
+      if (!response.ok) throw new Error(await response.text())
+      const modelOverlay = await response.json() as ModelOverlay
+      if (this.state.page === page) this.setState({ modelOverlay })
+    } catch (error) {
+      if (this.state.page === page) {
+        this.setState({ modelOverlay: null, error: error instanceof Error ? error.message : String(error) })
+      }
     }
   }
 
@@ -362,7 +425,10 @@ export class App extends Component<Record<string, never>, AppState> {
 
   private goToPage = (page: number): void => {
     const count = this.state.info?.page_count ?? 29
-    this.setState({ page: Math.max(1, Math.min(count, page)), selectedId: null })
+    const nextPage = Math.max(1, Math.min(count, page))
+    this.setState({ page: nextPage, selectedId: null, imageSize: null, modelOverlay: null }, () => {
+      if (this.state.info?.run_pages_mode) void this.loadModelOverlay(nextPage)
+    })
   }
 
   private saveNow = (): void => {
@@ -398,7 +464,7 @@ export class App extends Component<Record<string, never>, AppState> {
   }
 
   render(): React.ReactNode {
-    const { info, annotations, prompts, specs, page, selectedId, copiedPromptId, status, error } = this.state
+    const { info, annotations, prompts, specs, page, selectedId, copiedPromptId, status, error, imageSize, modelOverlay, showModelOverlay } = this.state
     if (!info || !annotations || !prompts || !specs) {
       return <main className="loading-screen"><span className="spinner" /><h1>Loading figure annotator</h1>{error && <p>{error}</p>}</main>
     }
@@ -420,9 +486,9 @@ export class App extends Component<Record<string, never>, AppState> {
       <main className="app-shell">
         <header className="topbar">
           <div>
-            <p className="eyebrow">MANUAL FIGURE ANNOTATION</p>
+            <p className="eyebrow">HUMAN BOUNDING-BOX REVIEW</p>
             <h1>{info.title}</h1>
-            <p className="subtitle">Drag around every figure, chart, table, or image. Coordinates autosave to normalized JSON.</p>
+            <p className="subtitle">Existing run coordinates are red. Drag a new box, or click two opposite corners. Edits autosave to the human-review JSON.</p>
           </div>
           <div className="save-cluster">
             <button className="save-button" disabled={status === 'saving'} onClick={this.saveNow}>
@@ -450,8 +516,23 @@ export class App extends Component<Record<string, never>, AppState> {
                 <span>of {info.page_count}</span>
               </label>
               <button className="arrow-button" disabled={page === info.page_count} onClick={() => this.goToPage(page + 1)} aria-label="Next page">→</button>
+              {info.run_pages_mode && <button
+                className={`neon-toggle ${showModelOverlay ? 'active' : ''}`}
+                onClick={() => this.setState({ showModelOverlay: !showModelOverlay })}
+                title="Toggle Gemini Neon pilot boxes"
+              >
+                <i /> Neon {showModelOverlay ? 'on' : 'off'}
+              </button>}
             </nav>
-            <PageCanvas page={page} boxes={boxes} selectedId={selectedId} onCreate={this.createBox} onSelect={(id) => this.setState({ selectedId: id })} />
+            <PageCanvas
+              page={page}
+              boxes={boxes}
+              comparisonBoxes={showModelOverlay ? modelOverlay?.regions ?? [] : []}
+              selectedId={selectedId}
+              onCreate={this.createBox}
+              onSelect={(id) => this.setState({ selectedId: id })}
+              onImageSize={(width, height) => this.setState({ imageSize: { width, height } })}
+            />
           </div>
 
           <aside className="sidebar">
@@ -462,7 +543,16 @@ export class App extends Component<Record<string, never>, AppState> {
               </div>
               <span className="page-count">{boxes.length}</span>
             </div>
-            <p className="instruction">Click and drag on the PDF. Select a box to name or delete it.</p>
+            <p className="instruction">Drag from corner to corner, or click the first and opposite corners. Select a red box to inspect its coordinates.</p>
+            {info.run_pages_mode && modelOverlay && modelOverlay.status !== 'not_tested' ? <div className={`model-overlay-status ${modelOverlay.status}`}>
+              <span><i />Gemini Neon</span>
+              <strong>{modelOverlay.regions.length} green {modelOverlay.regions.length === 1 ? 'box' : 'boxes'}</strong>
+              <small>{modelOverlay.regions.length === 0
+                ? 'Tested · no qualifying figure detected'
+                : modelOverlay.status === 'passed'
+                  ? 'Calibrated convergence passed'
+                  : 'Pilot proposal · convergence not reached'}</small>
+            </div> : info.run_pages_mode && <div className="model-overlay-empty">No Gemini Neon pilot for page {page}.</div>}
 
             <div className="region-list">
               {boxes.length === 0 && <div className="empty-state"><div className="draw-icon">⌗</div><strong>No regions yet</strong><span>Draw a rectangle around the first figure.</span></div>}
@@ -481,11 +571,17 @@ export class App extends Component<Record<string, never>, AppState> {
                   <option value="figure">Figure</option><option value="chart">Chart</option><option value="table">Table</option><option value="image">Image</option><option value="other">Other</option>
                 </select></label>
                 <div className="coordinate-grid"><span>x {selected.x1.toFixed(1)}</span><span>y {selected.y1.toFixed(1)}</span><span>w {(selected.x2 - selected.x1).toFixed(1)}</span><span>h {(selected.y2 - selected.y1).toFixed(1)}</span></div>
+                <div className="coordinate-readout">
+                  <strong>Normalized</strong>
+                  <code>[{selected.x1.toFixed(1)}, {selected.y1.toFixed(1)}, {selected.x2.toFixed(1)}, {selected.y2.toFixed(1)}]</code>
+                  <strong>Pixels {imageSize ? `(${imageSize.width} × ${imageSize.height})` : ''}</strong>
+                  <code>{imageSize ? `[${Math.round(selected.x1 * imageSize.width / 1000)}, ${Math.round(selected.y1 * imageSize.height / 1000)}, ${Math.round(selected.x2 * imageSize.width / 1000)}, ${Math.round(selected.y2 * imageSize.height / 1000)}]` : 'Loading image dimensions…'}</code>
+                </div>
                 <button className="delete-button" onClick={this.deleteSelected}>Delete selected region</button>
               </div>
             )}
 
-            <section className="spec-panel" aria-labelledby="spec-panel-title">
+            {!info.run_pages_mode && <section className="spec-panel" aria-labelledby="spec-panel-title">
               <div className="spec-panel-header">
                 <div>
                   <p className="eyebrow">EVIDENCE-GROUNDED</p>
@@ -511,9 +607,9 @@ export class App extends Component<Record<string, never>, AppState> {
                   {pageSpec.spec_path && <code title={pageSpec.spec_path}>{pageSpec.spec_path.split('/').at(-1)}</code>}
                 </div>
               ) : <div className="prompt-empty">Draw and save a box on this page before generating a spec.</div>}
-            </section>
+            </section>}
 
-            <section className="prompt-panel" aria-labelledby="prompt-panel-title">
+            {!info.run_pages_mode && <section className="prompt-panel" aria-labelledby="prompt-panel-title">
               <div className="prompt-panel-header">
                 <div>
                   <p className="eyebrow">PAGE {page}</p>
@@ -557,13 +653,12 @@ export class App extends Component<Record<string, never>, AppState> {
                   )}
                 </div>
               )}
-            </section>
+            </section>}
 
             <div className="sidebar-footer">
               <button className="clear-button" disabled={!boxes.length} onClick={this.clearPage}>Clear page</button>
               <p>Boxes<br/><code>{info.annotation_path}</code></p>
-              <p>Prompts<br/><code>{info.prompt_path}</code></p>
-              <p>Specs<br/><code>{info.specs_path}</code></p>
+              {!info.run_pages_mode && <><p>Prompts<br/><code>{info.prompt_path}</code></p><p>Specs<br/><code>{info.specs_path}</code></p></>}
             </div>
           </aside>
         </section>

@@ -1,0 +1,92 @@
+{
+  "_comment": "Routing rule: OpenAI and Anthropic models go through Nous; every other model goes through Fireworks. check_routing() in bench.py enforces it. Keys come from the named env vars only. price_per_million is optional; Nous prices are read live from its /models endpoint, Fireworks prices are not exposed by its API, so add them here to get a cost column.",
+  "providers": {
+    "fireworks": {
+      "base_url": "https://api.fireworks.ai/inference/v1",
+      "key_env": "FIREWORKS_API_KEY"
+    },
+    "nous": {
+      "base_url": "https://inference-api.nousresearch.com/v1",
+      "key_env": "NOUS_API_KEY"
+    }
+  },
+  "models": [
+    {
+      "id": "deepseek-v4p1-flash",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "note": "baseline family; default thinking burned all 12k tokens, so thinking is disabled; cost uses Nous Research's list price for deepseek/deepseek-v4.1-flash (Fireworks price unknown)",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "price_proxy": "deepseek/deepseek-v4.1-flash"
+    },
+    {
+      "id": "glm-5p3-flash",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "extra_body": {
+        "reasoning_effort": "low"
+      },
+      "note": "rejects thinking=disabled with an image error; low reasoning effort works but output can hit the token limit"
+    },
+    {
+      "id": "minimax-m3p1-flash",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/minimax-m3p1-flash"
+    },
+    {
+      "id": "kimi-k3",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/kimi-k3",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "note": "default thinking burned all 12k tokens, so thinking is disabled"
+    },
+    {
+      "id": "qwen4-max",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/qwen4-max"
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "provider": "nous",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "provider": "nous",
+      "model": "anthropic/claude-sonnet-5.5",
+      "note": "quality reference"
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "nous",
+      "model": "openai/gpt-6-luna"
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "provider": "nous",
+      "model": "openai/gpt-5.4-mini"
+    },
+    {
+      "id": "gpt-4o",
+      "provider": "nous",
+      "model": "openai/gpt-4o"
+    }
+  ],
+  "price_only": [
+    {
+      "id": "gemini-4-neon",
+      "provider": "nous",
+      "model": "google/gemini-4-neon",
+      "tokens_like": "claude-sonnet-5.5",
+      "note": "not benchmarked; priced at Nous list price on the token counts measured for tokens_like"
+    }
+  ]
+}

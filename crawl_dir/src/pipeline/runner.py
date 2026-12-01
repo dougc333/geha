@@ -85,13 +85,19 @@ def _split_pages(
     records: list[dict[str, Any]] = []
     for page_number, cached in enumerate(manifest["pages"], start=1):
         page_dir = pages_dir / f"page-{page_number:03d}"
-        page_dir.mkdir(parents=True)
+        page_dir.mkdir(parents=True, exist_ok=True)
         output = page_dir / "source.pdf"
         cached_page = cache_dir / cached["filename"]
-        try:
-            os.link(cached_page, output)
-        except OSError:
-            shutil.copy2(cached_page, output)
+        if output.exists():
+            if sha256_file(output) != cached["sha256"]:
+                raise FileExistsError(
+                    f"Existing split page does not match the source cache: {output}"
+                )
+        else:
+            try:
+                os.link(cached_page, output)
+            except OSError:
+                shutil.copy2(cached_page, output)
         records.append({
             "page": page_number,
             "source_pdf": str(output.relative_to(pages_dir)),
