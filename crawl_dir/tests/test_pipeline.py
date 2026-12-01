@@ -109,6 +109,25 @@ class ChunkContractTests(unittest.TestCase):
         self.assertIn("Billing", records[0]["contextualized_text"])
         self.assertEqual(records[0]["pages"], [5])
 
+    def test_figure_provenance_is_preserved_and_bound_to_document(self):
+        records = build_chunk_records(
+            [{
+                "pages": [147],
+                "headings": ["Figure 8.12 Annual Deductibles"],
+                "text": "Figure title table note and source remain together.",
+                "provenance": {
+                    "run_id": "review-run",
+                    "figure": {"id": "fig_8_12"},
+                },
+            }],
+            document_id="kff-2025", document_version="2025",
+            plan_year=2025, source_sha256="source-hash",
+        )
+
+        self.assertEqual(records[0]["provenance"]["run_id"], "review-run")
+        self.assertEqual(records[0]["provenance"]["document_id"], "kff-2025")
+        self.assertEqual(records[0]["provenance"]["source_sha256"], "source-hash")
+
     def test_contextless_chunk_is_not_silently_accepted(self):
         records = build_chunk_records(
             [{"pages": [], "headings": [], "text": "OncoHealth"}],

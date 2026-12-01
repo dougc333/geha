@@ -62,7 +62,7 @@ class DemoBackendTests(unittest.TestCase):
             run, "dense_form", "bill_of_lading_schema_graph"
         ).choose()
 
-        self.assertIs(segmenter, segment_bill_of_lading_with_schema)
+        self.assertIs(segmenter.__wrapped__, segment_bill_of_lading_with_schema)
         self.assertIsNotNone(generator)
         self.assertEqual(run.events[-1]["tool"], "bill_of_lading_named_cell_ocr")
         considered = run.events[0]["tools"]

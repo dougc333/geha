@@ -1,0 +1,35 @@
+{
+  "document_id": "geha-coverage-policy-pluvicto",
+  "source": "geha-coverage-policy-pluvicto/batch-20261009-token-safe/input/source.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 2,
+      "section": "Billing codes",
+      "headers": [
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Pluvicto",
+          "HCPCS Code": "A9607",
+          "Description": "Inj., Lutetium Lu 177 Vipivotide Tetraxetan, 200 mCi"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": [
+    {
+      "match": "section",
+      "reason": "reviewed says 'Billing codes'; PDF heading is 'Billing'"
+    }
+  ]
+}

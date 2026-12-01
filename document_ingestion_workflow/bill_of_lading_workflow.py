@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from crawl_dir.src.pipeline.artifact_io import atomic_json
 from PDF_processing.bill_lading.bol_parser import DEFAULT_SPEC as BILL_OF_LADING_SPEC_PATH, parse as parse_bill_of_lading
+from PDF_processing.bill_lading.cargo_row_schema import SCHEMA_PATH as ROW_SCHEMA_PATH, load_schema as _load_row_schema, split_cells
 
 
 ROOT = Path(__file__).resolve().parents[1]  # repository root
@@ -285,6 +286,17 @@ def _extract_block_cells(
     return {key: str(result[key]) for key in required}
 
 
+@lru_cache(maxsize=4)
+def _row_schema_at(path: Path) -> dict[str, Any]:
+    return _load_row_schema(path)
+
+
+def _row_schema(spec: dict[str, Any]) -> dict[str, Any]:
+    """The cargo row schema named by the spec's `row_schema` pointer, else the repository default."""
+    pointer = spec.get("row_schema")
+    return _row_schema_at(BILL_OF_LADING_SPEC_PATH.parent / pointer if pointer else ROW_SCHEMA_PATH)
+
+
 def _cargo_table_html(extracted: dict[int, dict[str, str]]) -> str | None:
     """Align validated cargo records while retaining each source OCR fragment."""
     cargo = extracted.get(6, {})
@@ -299,22 +311,20 @@ def _cargo_table_html(extracted: dict[int, dict[str, str]]) -> str | None:
     rows = parsed["containers"]
     if not parsed["valid"] or not rows:
         return None
-    containers = [part.strip() for part in re.split(
-        r"(?=^[A-Z]{4}\d{7}\b)", cargo.get("container_column", ""), flags=re.M
-    ) if part.strip()]
-    descriptions = [part.strip() for part in re.split(
-        r"(?=^\d+\s+PALLETS?\s+STC\s*:)", cargo.get("description_column", ""),
-        flags=re.M | re.I,
-    ) if part.strip()]
+    try:  # how rows are told apart lives in the row schema (x-row-boundaries), not in this function
+        pieces = split_cells(cargo, _row_schema(spec))
+    except ValueError:
+        return None
+    containers = pieces.get("container_column", [])
+    descriptions = pieces.get("description_column", [])
+    packages = pieces.get("packages_column", [])
+    weights = pieces.get("gross_weight_column", [])
+    measurements = pieces.get("measurement_column", [])
     freight = str(parsed["fields"].get("freight_terms") or "")
     if freight and descriptions:
         descriptions[-1] = re.sub(
             rf"\s*{re.escape(freight)}\s*$", "", descriptions[-1], flags=re.I
         ).strip()
-    packages = [line.strip() for line in cargo.get("packages_column", "").splitlines()
-                if line.strip()]
-    weights = re.findall(r"[\d,]+\s*KGS\b", cargo.get("gross_weight_column", ""), re.I)
-    measurements = re.findall(r"[\d.]+\s*CBM\b", cargo.get("measurement_column", ""), re.I)
     columns = (containers, packages, descriptions, weights, measurements)
     if any(len(values) != len(rows) for values in columns):
         return None

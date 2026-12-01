@@ -1,0 +1,2 @@
+import {ViewerPanel} from '../components/ViewerPanel';import './ContextAssemblyPage.css';const legacy='http://127.0.0.1:4190';
+export default function ContextAssemblyPage(){return <main className="context-page"><ViewerPanel title="Original PDF"><iframe src={`${legacy}/chunk-pdf-viewer?side=source&annotated=1&chunk_set=docling`} title="Original PDF"/></ViewerPanel><ViewerPanel title="Original + contextual chunk"><iframe src={`${legacy}/context-chunk-viewer`} title="Contextual chunk"/></ViewerPanel></main>}

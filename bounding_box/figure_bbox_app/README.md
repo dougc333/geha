@@ -17,6 +17,19 @@ python -m bounding_box.figure_bbox_app.backend --port 8511
 
 Open <http://127.0.0.1:8511/>.
 
+To review an existing pipeline run directly from its `page-NNN/source.png` and
+`segments/regions.json` artifacts:
+
+```bash
+python -m bounding_box.figure_bbox_app.backend \
+  --pages-dir /absolute/path/to/run/pages \
+  --port 8511
+```
+
+Imported boxes are shown in red. Drag a new rectangle or click two opposite
+corners. Human edits are saved to `human-bounding-boxes.json` beside the
+`pages` directory; the pipeline's original `regions.json` files are unchanged.
+
 ## Evidence-grounded figure specs
 
 The UI's **Generate specs** button turns saved bounding boxes into structured,

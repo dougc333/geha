@@ -1,0 +1,2 @@
+import {ViewerPanel} from '../components/ViewerPanel';import './ChunkingReviewPage.css';const legacy='http://127.0.0.1:4190';
+export default function ChunkingReviewPage(){return <main className="chunking-page"><ViewerPanel title="Original PDF"><iframe src={`${legacy}/chunk-pdf-viewer?side=source&annotated=1&chunk_set=docling`} title="Original PDF"/></ViewerPanel><ViewerPanel title="Annotated chunks"><iframe src={`${legacy}/chunk-pdf-viewer?side=annotated&annotated=1&chunk_set=docling`} title="Annotated chunks"/></ViewerPanel></main>}
