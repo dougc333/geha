@@ -76,13 +76,6 @@ annotation, a vision-agent annotation path, evidence-backed reconstruction
 prompts and a React review application; newer spec-file workflows supersede
 some of the original bounding-box approach.
 
-### [`browser_gym`](browser_gym/README.md)
-
-An experiment in allowing an LLM to control a browser. Each run writes a
-durable JSONL trajectory containing observations, prompts, actions, rewards,
-termination state and environment details so partial and completed runs can be
-inspected locally.
-
 ### [`chunking_benchmarks_RAG`](chunking_benchmarks_RAG/README.md)
 
 A table-aware coverage-policy RAG system and benchmark suite. It retrieves
@@ -185,27 +178,12 @@ to a small Qwen instruction model using assistant-only loss, mixes direct and
 chain-of-thought-style examples, and trains on gold passages plus shuffled
 distractors so the generator learns to ignore irrelevant retrieval results.
 
-### [`fullstack`](fullstack/README.md)
-
-Architecture notes for secure-by-design agentic applications and policy
-management. The work explores how one high-level security requirement maps
-across organization policy, IAM boundaries, VPC controls, model access, MCP
-servers, drift detection and other interacting cloud control planes.
-
 ### [`geha_processing`](geha_processing/README.md)
 
 The repository-wide shared Python library. It centralizes deterministic I/O,
 PDF conversion and splitting, table repair, contextual-retrieval prompts,
 reusable RAG services, benchmark utilities and FHIR fraud analytics while
 leaving provider adapters, orchestration and UIs in their owning projects.
-
-### [`geha_tau2`](geha_tau2/README.md)
-
-A `tau2`-bench customer-service domain for synthetic GEHA dental member calls.
-An LLM agent uses read and write tools against a sandbox database, another LLM
-plays the member, and grading considers both the final database state and what
-the agent told the member. Public plan data supplies policy facts; all members,
-enrollments and claims are synthetic.
 
 ### [`hapi`](hapi/README.md)
 
@@ -221,13 +199,6 @@ An isolated experiment measuring full-document Docling `HybridChunker` output
 before any contextual-retrieval model is called. It records chunk counts and
 JSONL artifacts without invoking an LLM, embedding service or AWS resource, so
 chunking changes can be evaluated without mutating ingestion runs.
-
-### [`learn_then_compile`](learn_then_compile/README.md)
-
-A minimal offline example of learning an execution pattern from graded agent
-runs and compiling the successful behavior into deterministic code. Clear
-cases use the cheaper workflow, while a router sends uncertain cases back to
-the agent; it mirrors the larger fraud-investigation workflow mode.
 
 ### [`mcp_benefits_server`](mcp_benefits_server/README.md)
 
@@ -315,27 +286,23 @@ is supporting material rather than executable product code.
 8. AWS Context (placeholder)
 9. AWS Multimodal RAG
 10. PDF Figure Bounding-Box Workflow
-11. Browser Gym
-12. Table-Aware Coverage Policy RAG
-13. Collection Inventory
-14. Context Assembly Benchmarks
-15. Context Compiler
-16. Contextual Retrieval Workbench
-17. GEHA Document Processing Corpus
-18. Shared Documentation and Presentations
-19. Document Ingestion Workflow
-20. DSPy Dental Chatbot
-21. Duplicate Chunks
-22. End-to-End RAG
-23. BM25/Vector Retrieval Comparison
-24. GEHA Retriever Fine-Tuning
-25. GEHA Generator LoRA Fine-Tuning
-26. Agentic Full-Stack Architecture
-27. GEHA Processing Library
-28. GEHA Dental `tau2` Benchmark
-29. Synthetic FHIR and Healthcare-Agent Lab
-30. Hybrid Docling Chunking
-31. Learn Then Compile
-32. GEHA Benefits MCP Server
-33. GEHA Production Controls
-34. Demonstration Scripts
+11. Table-Aware Coverage Policy RAG
+12. Collection Inventory
+13. Context Assembly Benchmarks
+14. Context Compiler
+15. Contextual Retrieval Workbench
+16. GEHA Document Processing Corpus
+17. Shared Documentation and Presentations
+18. Document Ingestion Workflow
+19. DSPy Dental Chatbot
+20. Duplicate Chunks
+21. End-to-End RAG
+22. BM25/Vector Retrieval Comparison
+23. GEHA Retriever Fine-Tuning
+24. GEHA Generator LoRA Fine-Tuning
+25. GEHA Processing Library
+26. Synthetic FHIR and Healthcare-Agent Lab
+27. Hybrid Docling Chunking
+28. GEHA Benefits MCP Server
+29. GEHA Production Controls
+30. Demonstration Scripts
