@@ -38,6 +38,7 @@ COPY geha_processing /app/geha_processing
 COPY crawl_dir/raw/coverage-policies /app/crawl_dir/raw/coverage-policies
 COPY crawl_dir/raw/forms /app/crawl_dir/raw/forms
 COPY crawl_dir/raw/research/ey-limra-workforce-benefits-study-final-2025.pdf /app/crawl_dir/raw/research/ey-limra-workforce-benefits-study-final-2025.pdf
+COPY crawl_dir/raw/benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf /app/crawl_dir/raw/benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf
 COPY bounding_box/annotations/research/ey-limra-workforce-benefits-study-final-2025/figure-specs /app/bounding_box/annotations/research/ey-limra-workforce-benefits-study-final-2025/figure-specs
 COPY PDF_processing/bill_lading /app/PDF_processing/bill_lading
 
