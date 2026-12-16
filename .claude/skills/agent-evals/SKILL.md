@@ -38,8 +38,8 @@ id, so the split is stable when cases are added. Many of this repo's eval files 
 (under ~30 cases), say so: differences of one or two cases are noise.
 
 Also keep a **shift set** if you can: cases unlike the training data, such as a new
-scheme, a new document type or a new model. The `learn_then_compile` demo shows why:
-a compiled workflow can look perfect on familiar cases and fail quietly on new ones.
+scheme, a new document type or a new model. A compiled workflow can look perfect on
+familiar cases and fail quietly on new ones.
 
 ### 3. Baseline first
 Run the current system unchanged on dev and log it. Every later number is a delta
@@ -104,15 +104,14 @@ repo's PRs already do that ("Not run against a real model"); keep doing it.
 | Dental chatbot | `dspy_dental_chatbot/src/{compare_jev_dspy,compare_trajectories,compare_parsers,evaluate_policy_qa,agent_member,agent_member_browser}.py` | `dspy_dental_chatbot/runs/` |
 | Fraud agent | `hapi/fraud/ladder.py` (levels 1–5), `compare.py` (PR #69) | `ladder_results.md` |
 | Context compiler | `context_compiler/demo.py --episodes N` | recall + cost per call |
-| Learn-then-compile | `learn_then_compile/demo.py --seed N` | held-out + shift sets |
 
 Read a runner before reusing it. Check its metric definitions and whether its thresholds
 were set on the same data it reports on.
 
 ## Pitfalls seen in this repo
 - **Tuning on the test set** (#69's priors and profile limits). Use the split.
-- **One seed:** the `learn_then_compile` routed cost ranged from 5% to 33% of the agent's
-  across seeds 1–3. Report a range, not one number.
+- **One seed:** in one compiled-workflow demo, routed cost ranged from 5% to 33% of the
+  agent's across seeds 1–3. Report a range, not one number.
 - **Ignoring the KV cache in cost:** v1 of the context compiler sent 72% fewer tokens but
   saved only 3% at first, because changing the prompt prefix broke the cache. Cost
   includes cache reads and writes, not just token counts.
