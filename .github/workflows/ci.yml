@@ -155,7 +155,7 @@ jobs:
       - name: Run the seven-PDF dense parent-document benchmark
         env:
           HF_HUB_DISABLE_TELEMETRY: "1"
-          PYTHONPATH: agentic_search/src
+          PYTHONPATH: agentic_search/src:.
         run: |
           uv run --no-project --python 3.12 \
             --with-requirements agentic_search/evals/requirements.txt \
