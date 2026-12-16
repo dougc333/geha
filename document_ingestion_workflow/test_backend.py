@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from .backend import DEFAULT_DOCUMENT, DEMO_DOCUMENTS, ROOT, DemoRun, LayoutToolRouter, documents
+from .backend import DEFAULT_DOCUMENT, DEMO_DOCUMENTS, ROOT, DemoRun, LayoutToolRouter, documents, previous_run
 from crawl_dir.src.pipeline.figure_segmentation import segment_charts_and_figures
 from .bill_of_lading_workflow import (
     GRAPH_PROGRAM,
@@ -23,6 +23,28 @@ from .bill_of_lading_workflow import (
 
 
 class DemoBackendTests(unittest.TestCase):
+    def test_unfinished_run_is_listed_only_for_resumable_documents(self) -> None:
+        kff = next(key for key, config in DEMO_DOCUMENTS.items() if config.get("reuse_run_dir"))
+        other = DEFAULT_DOCUMENT
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for key in (kff, other):
+                config = DEMO_DOCUMENTS[key]
+                document_id = "--".join(Path(config["filename"]).with_suffix("").parts)
+                page = root / "runs" / config["family"] / document_id / "unfinished" / "pages" / "page-001"
+                page.mkdir(parents=True)
+                (page / "source.pdf").write_bytes(b"%PDF")
+                (page / "final.html").write_text("<p>page</p>", encoding="utf-8")
+
+            def listed(key: str) -> list[str]:
+                request = unittest.mock.Mock(query={"document": key})
+                with unittest.mock.patch("document_ingestion_workflow.backend.ROOT", root):
+                    response = asyncio.run(previous_run(request))
+                return [run["run_id"] for run in json.loads(response.text)["runs"]]
+
+            self.assertEqual(listed(kff), ["unfinished"])
+            self.assertEqual(listed(other), [])
+
     def test_css_findings_are_ignored_deterministically(self):
         text, ignored = _discard_css_findings([
             "The heading is not bold and has the wrong border.",
