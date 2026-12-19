@@ -599,9 +599,13 @@ async def previous_run(request: web.Request) -> web.Response:
     document_id = "--".join(Path(config["filename"]).with_suffix("").parts)
     runs_dir = ROOT / "runs" / config["family"] / document_id
     excluded = request.query.get("exclude")
+    # A run that is resumed in place for human review has no QC report until it
+    # is finished, but its completed pages are still worth opening.
+    unfinished_ok = bool(config.get("reuse_run_dir"))
     candidates = sorted(
         (path for path in runs_dir.iterdir()
-         if path.is_dir() and path.name != excluded and (path / "qc-report.json").is_file()),
+         if path.is_dir() and path.name != excluded
+         and (unfinished_ok or (path / "qc-report.json").is_file())),
         key=lambda path: path.name,
         reverse=True,
     ) if runs_dir.is_dir() else []

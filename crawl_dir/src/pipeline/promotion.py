@@ -9,6 +9,24 @@ from pathlib import Path
 from .artifact_io import atomic_json, sha256_file
 
 
+def promotion_blockers(run_dir: Path) -> list[str]:
+    """Cheap, read-only pre-check mirroring the main gate; promote_run stays authoritative."""
+    run_dir = run_dir.resolve()
+    qc_path = run_dir / "qc-report.json"
+    if not qc_path.is_file() or not (run_dir / "run-manifest.json").is_file():
+        return ["missing qc-report.json or run-manifest.json"]
+    qc = json.loads(qc_path.read_text())
+    blockers = []
+    if qc.get("status") != "passed":
+        blockers.append(f"qc status is {qc.get('status')!r}")
+    visual = qc.get("visual_verification") or {}
+    if visual.get("status") != "passed" or visual.get("passed_pages") != visual.get("total_pages"):
+        blockers.append(f"visual verification {visual.get('passed_pages')}/{visual.get('total_pages')} pages")
+    if qc.get("structural_errors"):
+        blockers.append(f"{len(qc['structural_errors'])} structural errors")
+    return blockers
+
+
 def promote_run(run_dir: Path, reviewed_root: Path) -> Path:
     run_dir = run_dir.resolve()
     manifest_path = run_dir / "run-manifest.json"
