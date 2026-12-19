@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coverage-policy-kit"
+version = "0.1.0"
+description = "Self-contained reproducible PDF-to-HTML/JSON pipeline for GEHA coverage-policy PDFs (native PyMuPDF + 1-time Vision LLM spec compiler, zero visual correction loops)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pymupdf>=1.24",
+]
+
+[project.scripts]
+coverage-policy = "coverage_policy_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+coverage_policy_kit = ["specs/*.json", "specs/tables/*.json", "specs/ocr_pages/*/*.json"]
