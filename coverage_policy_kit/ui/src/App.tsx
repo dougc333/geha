@@ -64,7 +64,9 @@ export const App: React.FC = () => {
     setError(null);
     try {
       const res = await applyPageReview(docId, page, action);
-      setPayload((prev) => (prev ? { ...prev, approved_pages: res.approved_pages } : prev));
+      setPayload((prev) =>
+        prev ? { ...prev, approved_pages: res.approved_pages, review_dir_exists: res.approved_pages.length > 0 } : prev
+      );
       setDocs((prev) =>
         prev.map((d) => (d.document_id === docId ? { ...d, approved_pages: res.approved_pages } : d))
       );
@@ -187,6 +189,15 @@ export const App: React.FC = () => {
           )}
         </div>
       </header>
+
+      {payload && (
+        <div className="review-path">
+          <span>Review dir{payload.review_dir_exists ? "" : " (created on first approval)"}:</span>
+          <code title="Click to copy" onClick={() => void navigator.clipboard?.writeText(payload.review_dir)}>
+            {payload.review_dir}
+          </code>
+        </div>
+      )}
 
       {error && <div className="error-banner">{error}</div>}
 

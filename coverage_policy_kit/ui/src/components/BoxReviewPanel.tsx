@@ -10,10 +10,11 @@ interface Props {
   onBoxesChange: (b: BoxesPayload) => void;
   drawing: boolean;
   onToggleDrawing: () => void;
+  onResult: (html: string) => void;
 }
 
 const LS = { prompt: "cpk.prompt", schema: "cpk.schema", model: "cpk.model" };
-const SOURCE_LABEL = { pymupdf: "PyMuPDF", docling: "Docling" } as const;
+const SOURCE_LABEL = { docling: "Docling" } as const;
 
 function schemaToText(s: DetectedSchema): string {
   return JSON.stringify(
@@ -30,7 +31,7 @@ function schemaToText(s: DetectedSchema): string {
   );
 }
 
-export const BoxReviewPanel: React.FC<Props> = ({ payload, boxes, onBoxesChange, drawing, onToggleDrawing }) => {
+export const BoxReviewPanel: React.FC<Props> = ({ payload, boxes, onBoxesChange, drawing, onToggleDrawing, onResult }) => {
   const docId = payload.document_id;
   const page = payload.page;
   const [error, setError] = useState<string | null>(null);
@@ -115,7 +116,9 @@ export const BoxReviewPanel: React.FC<Props> = ({ payload, boxes, onBoxesChange,
     setError(null);
     setResult(null);
     try {
-      setResult(await submitTableHtml(docId, page, { bbox: c.bbox, prompt, schema, model, include_image: includeImage }));
+      const res = await submitTableHtml(docId, page, { bbox: c.bbox, prompt, schema, model, include_image: includeImage });
+      setResult(res);
+      onResult(res.html);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

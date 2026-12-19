@@ -122,6 +122,8 @@ export interface VerifyInfo {
 
 export interface PagePayload {
   approved_pages: number[];
+  review_dir: string;
+  review_dir_exists: boolean;
   document_id: string;
   source_name: string;
   source_sha256: string;
@@ -150,7 +152,7 @@ export interface PagePayload {
   standalone_tables: StandaloneTableHtml[];
 }
 
-export type BoxSource = "pymupdf" | "docling";
+export type BoxSource = "docling";
 export type BoxStatus = "pending" | "approved" | "deleted";
 export type Bbox = [number, number, number, number];
 
@@ -183,4 +185,4 @@ export interface BoxesPayload {
   nous_key_configured: boolean;
 }
 
-export const BOX_COLORS = { pymupdf: "#f97316", docling: "#a855f7", custom: "#ec4899" } as const;
+export const BOX_COLORS = { docling: "#a855f7", custom: "#ec4899" } as const;

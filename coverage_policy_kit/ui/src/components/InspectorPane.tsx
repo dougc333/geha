@@ -24,7 +24,7 @@ interface Props {
   onRefreshPage: () => void;
 }
 
-type IframeMode = "table" | "fullpage" | "crop";
+type IframeMode = "table" | "fullpage" | "crop" | "deepseek";
 type InspectorTab = "pre_llm" | "llm_loop" | "box_review";
 
 export const InspectorPane: React.FC<Props> = ({
@@ -40,6 +40,7 @@ export const InspectorPane: React.FC<Props> = ({
 }) => {
   const [iframeMode, setIframeMode] = useState<IframeMode>("table");
   const [tab, setTab] = useState<InspectorTab>("pre_llm");
+  const [llmResult, setLlmResult] = useState<{ docId: string; page: number; html: string } | null>(null);
   const [compiling, setCompiling] = useState(false);
   const [compileMsg, setCompileMsg] = useState<string | null>(null);
 
@@ -59,15 +60,24 @@ export const InspectorPane: React.FC<Props> = ({
     payload.standalone_tables[0] ??
     null;
 
+  const deepseekHtml =
+    llmResult && llmResult.docId === payload.document_id && llmResult.page === payload.page ? llmResult.html : null;
+
   const effectiveIframeMode: IframeMode =
-    iframeMode === "table" && !activeStandalone
+    iframeMode === "deepseek" && !deepseekHtml
+      ? "fullpage"
+      : iframeMode === "table" && !activeStandalone
       ? "fullpage"
       : iframeMode === "crop" && !activeTable
       ? "fullpage"
       : iframeMode;
 
+  const DEEPSEEK_STYLE =
+    "<style>body{font:14px system-ui,sans-serif;margin:16px}table{border-collapse:collapse;width:100%}th{background:#0f2037;color:#fff;text-align:left}td,th{border:1px solid #9aa7b5;padding:5px 8px}</style>";
   const iframeSrcDoc =
-    effectiveIframeMode === "table" && activeStandalone
+    effectiveIframeMode === "deepseek" && deepseekHtml
+      ? DEEPSEEK_STYLE + deepseekHtml
+      : effectiveIframeMode === "table" && activeStandalone
       ? activeStandalone.html
       : payload.extracted_html;
 
@@ -114,6 +124,14 @@ export const InspectorPane: React.FC<Props> = ({
             >
               <ScanSearch size={14} /> 300-DPI Zoomed Crop
             </button>
+            <button
+              className={`btn ${effectiveIframeMode === "deepseek" ? "primary" : ""}`}
+              disabled={!deepseekHtml}
+              title={deepseekHtml ? "" : "Submit a box to DeepSeek from the Box Review tab first"}
+              onClick={() => setIframeMode("deepseek")}
+            >
+              <Sparkles size={14} /> DeepSeek Result
+            </button>
           </div>
 
           {tables.length > 1 && (
@@ -148,7 +166,7 @@ export const InspectorPane: React.FC<Props> = ({
             <iframe
               title={`Extracted HTML - ${payload.document_id} page ${payload.page}`}
               srcDoc={iframeSrcDoc}
-              sandbox="allow-same-origin"
+              sandbox={effectiveIframeMode === "deepseek" ? "" : "allow-same-origin"}
               className="html-iframe"
             />
           )}
@@ -189,6 +207,10 @@ export const InspectorPane: React.FC<Props> = ({
               onBoxesChange={onBoxesChange}
               drawing={drawing}
               onToggleDrawing={onToggleDrawing}
+              onResult={(html) => {
+                setLlmResult({ docId: payload.document_id, page: payload.page, html });
+                setIframeMode("deepseek");
+              }}
             />
           ) : tab === "pre_llm" ? (
             <div className="stack">

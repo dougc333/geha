@@ -84,7 +84,7 @@ class PolicyApiContext:
         return {
             "document_id": doc_id,
             "page": pno,
-            "boxes": mk("pymupdf", boxlib.pymupdf_boxes(pdf, pno)) + mk("docling", dl["boxes"]),
+            "boxes": mk("docling", dl["boxes"]),
             "docling_status": dl["status"],
             "docling_error": dl.get("error"),
             "custom": saved["custom"],
@@ -343,6 +343,8 @@ class PolicyApiContext:
         return {
             "document_id": doc_id,
             "approved_pages": self.approved_pages(doc_id, doc.source_sha256),
+            "review_dir": str(self._review_dir(doc_id, doc.source_sha256).resolve()),
+            "review_dir_exists": self._review_dir(doc_id, doc.source_sha256).is_dir(),
             "source_name": doc.source_name,
             "source_sha256": doc.source_sha256,
             "page": pno,

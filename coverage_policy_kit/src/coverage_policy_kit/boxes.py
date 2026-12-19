@@ -1,4 +1,4 @@
-"""Table bounding boxes from PyMuPDF and Docling, per-box review state, and the
+"""Table bounding boxes from Docling, per-box review state, and the
 DeepSeek-via-Nous "box -> HTML table" call used by the Box Review tab.
 
 All boxes are integer [x1, y1, x2, y2] on the 0..1000 top-left canvas.
@@ -18,7 +18,7 @@ from typing import Any
 
 import pymupdf
 
-from .preflight import norm_bbox_from_rect, render_page_png
+from .preflight import render_page_png
 
 NOUS_URL = "https://inference-api.nousresearch.com/v1/chat/completions"
 DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash"
@@ -66,23 +66,6 @@ def _schema(columns: list[str], header_rows: int, num_rows: int, num_cols: int) 
         "num_data_rows": max(0, num_rows - header_rows),
         "num_cols": num_cols,
     }
-
-
-def pymupdf_boxes(pdf: Path, pno: int) -> list[dict[str, Any]]:
-    """[{bbox, schema}] from page.find_tables(); header comes from PyMuPDF's detected header row."""
-    out = []
-    with pymupdf.open(pdf) as doc:
-        page = doc[pno - 1]
-        for t in page.find_tables().tables:
-            names = [str(n or "").strip() for n in (t.header.names if t.header else [])]
-            external = bool(t.header and t.header.external)
-            out.append(
-                {
-                    "bbox": norm_bbox_from_rect(pymupdf.Rect(t.bbox), page.rect),
-                    "schema": _schema(names, 0 if external else 1, t.row_count, t.col_count),
-                }
-            )
-    return out
 
 
 class DoclingBoxes:

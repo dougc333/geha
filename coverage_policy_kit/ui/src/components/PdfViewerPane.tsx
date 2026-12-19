@@ -271,7 +271,7 @@ export const PdfViewerPane: React.FC<Props> = ({
                       <rect x={x1} y={Math.max(0, y1 - 26)} width={230} height={24} fill={color} rx={4} />
                       <text x={x1 + 8} y={Math.max(17, y1 - 8)} fill="#fff" fontSize="15" fontFamily="monospace" fontWeight="700">
                         {ok ? "✓ " : ""}
-                        {b.source === "pymupdf" ? "PyMuPDF" : "Docling"} {b.id.split("-")[1]}
+                        Docling {b.id.split("-")[1]}
                       </text>
                     </g>
                   );
