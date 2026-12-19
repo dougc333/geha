@@ -4,6 +4,7 @@ import { DirectoryReviewTab } from './components/DirectoryReviewTab'
 import { DuplicateShingleTab } from './components/DuplicateShingleTab'
 import { JsonInspectorTab } from './components/JsonInspectorTab'
 import { ParetoSchedulerTab } from './components/ParetoSchedulerTab'
+import { PromotionTab } from './components/PromotionTab'
 import { RunSelector } from './components/RunSelector'
 import { StatusBar } from './components/StatusBar'
 import { SummaryCards } from './components/SummaryCards'
@@ -12,7 +13,7 @@ import type { ReviewUpdateInput } from './rawApi'
 import type { IngestionSchedule, RawAnalysisBundle } from './rawTypes'
 import { StatsProvider } from './store'
 
-type TabId = 'pareto' | 'directory' | 'duplicates' | 'json' | 'run_stats'
+type TabId = 'pareto' | 'directory' | 'duplicates' | 'json' | 'run_stats' | 'promotion'
 
 const TABS: { id: TabId; label: string }[] = [
   { id: 'pareto', label: 'Pareto & Workflow Scheduler' },
@@ -20,6 +21,7 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'duplicates', label: 'Duplicate Hashes & Shingling' },
   { id: 'json', label: 'JSON Inspector' },
   { id: 'run_stats', label: 'Run Chunk Stats' },
+  { id: 'promotion', label: 'Promotion (Silver → Gold)' },
 ]
 
 export default function App() {
@@ -90,7 +92,7 @@ export default function App() {
               JSON inspection, and LPT workflow scheduling for <code>crawl_dir/raw</code> + <code>crawl_dir/runs</code>.
             </p>
           </div>
-          {activeTab !== 'run_stats' && (
+          {activeTab !== 'run_stats' && activeTab !== 'promotion' && (
             <button
               type="button"
               disabled={rescanning}
@@ -131,6 +133,8 @@ export default function App() {
             <SummaryCards />
             <ChunkTable />
           </>
+        ) : activeTab === 'promotion' ? (
+          <PromotionTab />
         ) : activeTab === 'json' ? (
           <JsonInspectorTab />
         ) : loading ? (

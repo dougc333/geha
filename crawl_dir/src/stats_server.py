@@ -20,7 +20,8 @@ from typing import Any
 from aiohttp import web
 
 from .pipeline.artifact_io import atomic_json
-from .pipeline.chunk_noise import compute_run_stats, list_runs, load_run_stats
+from .pipeline.chunk_noise import compute_run_stats, list_runs, load_run_stats, resolve_run
+from .pipeline.promotion import promote_run, promotion_blockers
 from .pipeline.raw_analysis import (
     build_ingestion_schedule,
     load_cached_raw_analysis,
@@ -34,6 +35,7 @@ CRAWL_ROOT = web.AppKey("crawl_root", Path)
 RUNS_ROOT = web.AppKey("runs_root", Path)
 STATS_ROOT = web.AppKey("stats_root", Path)
 REPORTS_ROOT = web.AppKey("reports_root", Path)
+REVIEWED_ROOT = web.AppKey("reviewed_root", Path)
 UI_DIST = CRAWL_DIR / "stats_app" / "dist"
 
 
@@ -188,6 +190,48 @@ async def get_raw_json_artifact(request: web.Request) -> web.Response:
     return web.json_response(json.loads(target.read_text(encoding="utf-8")))
 
 
+def _promoted_destination(reviewed_root: Path, run_dir: Path) -> Path | None:
+    manifest_path = run_dir / "run-manifest.json"
+    if not manifest_path.is_file():
+        return None
+    m = json.loads(manifest_path.read_text(encoding="utf-8"))
+    try:
+        return reviewed_root / m["family"] / m["document_id"] / m["document_version"]
+    except KeyError:
+        return None
+
+
+async def get_promotion(request: web.Request) -> web.Response:
+    runs_root, reviewed_root = request.app[RUNS_ROOT], request.app[REVIEWED_ROOT]
+    rows = []
+    for run in list_runs(runs_root):
+        run_dir = runs_root / run["id"]
+        dest = _promoted_destination(reviewed_root, run_dir)
+        blockers = promotion_blockers(run_dir)
+        rows.append({
+            **run,
+            "blockers": blockers,
+            "promoted": bool(dest and dest.exists()),
+            "destination": dest.relative_to(reviewed_root).as_posix() if dest else None,
+        })
+    return web.json_response(rows)
+
+
+async def post_promotion(request: web.Request) -> web.Response:
+    body = await request.json()
+    try:
+        run_dir = resolve_run(request.app[RUNS_ROOT], str(body.get("run", "")))
+    except ValueError as error:
+        raise web.HTTPNotFound(text=str(error)) from error
+    try:
+        dest = await asyncio.to_thread(promote_run, run_dir, request.app[REVIEWED_ROOT])
+    except FileExistsError as error:
+        raise web.HTTPConflict(text=f"Already promoted: {error}") from error
+    except (ValueError, OSError, json.JSONDecodeError) as error:
+        raise web.HTTPUnprocessableEntity(text=str(error)) from error
+    return web.json_response({"destination": str(dest.relative_to(request.app[REVIEWED_ROOT]))})
+
+
 async def index(_request: web.Request) -> web.StreamResponse:
     return web.FileResponse(UI_DIST / "index.html")
 
@@ -206,10 +250,14 @@ def create_app(
     app[RUNS_ROOT] = runs_root.resolve()
     app[STATS_ROOT] = stats_root.resolve()
     app[REPORTS_ROOT] = resolved_reports
+    app[REVIEWED_ROOT] = (resolved_crawl / "reviewed").resolve()
 
     app.router.add_get("/api/runs", get_runs)
     app.router.add_get("/api/stats", get_stats)
     app.router.add_post("/api/stats", post_stats)
+
+    app.router.add_get("/api/promotion", get_promotion)
+    app.router.add_post("/api/promotion", post_promotion)
 
     app.router.add_get("/api/raw-analysis", get_raw_analysis)
     app.router.add_post("/api/raw-analysis/scan", post_raw_analysis_scan)
