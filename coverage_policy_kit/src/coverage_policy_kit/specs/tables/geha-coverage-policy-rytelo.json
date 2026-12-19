@@ -1,0 +1,63 @@
+{
+  "document_id": "geha-coverage-policy-rytelo",
+  "source": "geha-coverage-policy-rytelo.pdf",
+  "gold": "reviewed candidate/tables/*.json",
+  "tables": [
+    {
+      "page": 1,
+      "section": "Rytelo (imetelstat)",
+      "headers": [
+        "Preference",
+        "Requires Prior Auth",
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Preference": "Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Reblozyl (luspatercept)",
+          "HCPCS Code": "J0896",
+          "Description": "Injection, luspatercept-aamt, 0.25 mg"
+        },
+        {
+          "Preference": "Non-Preferred",
+          "Requires Prior Auth": "Yes",
+          "Drug Name": "Rytelo (imetelstat)",
+          "HCPCS Code": "J0870",
+          "Description": "Injection, imetelstat, 1 mg"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "Billing",
+      "headers": [
+        "Drug Name",
+        "HCPCS Code",
+        "Description"
+      ],
+      "rows": [
+        {
+          "Drug Name": "Rytelo",
+          "HCPCS Code": "J0870",
+          "Description": "Injection, imetelstat, 1 mg"
+        },
+        {
+          "Drug Name": "Reblozyl",
+          "HCPCS Code": "J0896",
+          "Description": "Injection, luspatercept-aamt, 0.25 mg"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": null,
+      "reason": "revision_history"
+    }
+  ],
+  "waivers": [],
+  "source_sha256": "80588f483c6d4281f03ac997befb8d9002b2f515fb8172f5143cd5480efa9f18"
+}
