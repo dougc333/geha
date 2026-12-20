@@ -20,6 +20,9 @@ from .preflight import norm_bbox_from_rect
 EXCLUDE_HEADERS = {("date", "updates"): "revision_history"}
 HEADING_SCALE = 1.3
 FOOTER_ZONE = 60
+# A table continues on the next page if it ended within this many points of the page bottom (was 140;
+# page 24 of infertility-services ends 145 pt above the bottom and its table continues on page 25).
+CONTINUATION_ZONE = 160
 BULLETS = ("\u2022", "\u25e6", "\u25aa", "\u2023", "-")
 MARKER_FONTS = ("symbol", "courier", "wingding")
 NUMBER_MARKER = re.compile(r"^(\d+|[a-zA-Z])[.)]$")
@@ -100,12 +103,40 @@ def grid_to_table(raw: list[list[Any]], forced_headers: list[str] | None = None)
     rows: list[list[str]] = []
     idxs: list[list[int]] = []
     dropped: list[str] = []
+
+    # Merged first column (e.g. "Service Type" spanning several rows): most body rows have the first cell
+    # blank and so only n-1 filled cells. Detect it and fill the blank cell down from the row above.
+    col0 = _nonempty(grid[first])[0][0]
+    body_cells = [_nonempty(r) for r in grid[body:]]
+    blank_first = sum(1 for c in body_cells if len(c) == n - 1 and c and c[0][0] != col0)
+    full_rows = sum(1 for c in body_cells if len(c) == n)
+    fill_first = n >= 3 and blank_first >= 2 and blank_first > full_rows
+
+    leading: list[tuple[int, str]] = []
+    labels: set[int] = set()
     for r in grid[body:]:
         cells = _nonempty(r)
         if len(cells) > n:
             cells = [x for k, x in enumerate(cells) if k == 0 or x[1] != cells[k - 1][1]]
         if dropped or (cells and is_bullet(cells[0][1])):
             dropped.append(" | ".join(c for _, c in cells))
+            continue
+        if forced_headers and not rows and not dropped and len(cells) == 1 and not leading:
+            # Top of a continuation page: the tail of the previous page's last row wrapped onto this page.
+            leading.append(cells[0])
+            continue
+        if fill_first and rows and len(cells) == 1 and cells[0][0] == col0:
+            # Section label row (only the first column filled, e.g. "Unproven/ not medically necessary"):
+            # keep it as its own row instead of gluing it onto the row above.
+            rows.append([cells[0][1]] + [""] * (n - 1))
+            idxs.append([col0] + [-1] * (n - 1))
+            labels.add(len(rows) - 1)
+            continue
+        if fill_first and len(cells) == n - 1 and cells[0][0] != col0:
+            src = next((rows[k][0] for k in range(len(rows) - 1, -1, -1) if k not in labels), "")
+            rows.append([src] + [c for _, c in cells])
+            idxs.append([col0] + [i for i, _ in cells])
+            log.add("merged first column filled down")
             continue
         if len(cells) == n:
             rows.append([c for _, c in cells])
@@ -124,6 +155,7 @@ def grid_to_table(raw: list[list[Any]], forced_headers: list[str] | None = None)
         "dropped_rows": dropped,
         "repairs": sorted(log),
         "repeated_header": bool(forced_headers) and body == 1,
+        "leading_fragment": leading[0] if leading else None,
     }
 
 
@@ -171,11 +203,19 @@ def extract_native_tables(pdf_path: Path, skip_pages: set[int] | None = None) ->
                     prev
                     and not above
                     and t.bbox[1] < 120
-                    and prev[1] > prev[2] - 140
+                    and prev[1] > prev[2] - CONTINUATION_ZONE
                     and prev[3] == pno - 1
                 )
                 tbl = grid_to_table(raw, prev[0]["headers"] if cont else None)
                 if cont and tbl["rows"]:
+                    frag = tbl.get("leading_fragment")
+                    if frag and prev[0]["rows"]:
+                        # Re-attach the wrapped tail to the last row of the previous page (last column when the
+                        # fragment sits in the rightmost filled column, else by column position).
+                        col = len(prev[0]["headers"]) - 1
+                        last = prev[0]["rows"][-1]
+                        key = prev[0]["headers"][col]
+                        last[key] = f"{last[key]} {frag[1]}".strip()
                     prev[0]["rows"].extend(tbl["rows"])
                     prev[0]["pages"].append(pno)
                     prev[0]["page_bboxes"][pno] = [round(v, 1) for v in t.bbox]
