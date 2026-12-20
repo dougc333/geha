@@ -25,6 +25,7 @@ import pymupdf
 
 from . import boxes as boxlib
 from .llm_compiler import LLMConfig
+from .openapi import DOCS_HTML, build_spec
 from .pipeline import CoveragePolicyPipeline
 from .preflight import expand_norm_bbox, render_page_png
 from .renderer import render_standalone_table_html
@@ -413,6 +414,14 @@ def make_handler(ctx: PolicyApiContext):
             parsed = urlparse(self.path)
             path = parsed.path
             qs = parse_qs(parsed.query)
+
+            if path == "/openapi.json":
+                self._send_json(build_spec())
+                return
+
+            if path == "/docs":
+                self._send_bytes(DOCS_HTML.encode("utf-8"), "text/html; charset=utf-8")
+                return
 
             if path == "/api/health":
                 docs = ctx.list_documents()
