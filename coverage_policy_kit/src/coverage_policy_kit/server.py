@@ -57,6 +57,24 @@ class PolicyApiContext:
         p = self.pdf_dir / f"{doc_id}.pdf"
         return p if p.is_file() else None
 
+    # ---------------------------------------------------------- harness verdicts
+    def harness_info(self, doc_id: str, pno: int) -> dict[str, Any] | None:
+        """Verdicts from judge/judge_report.json (written by judge_harness.py), or None if absent."""
+        f = Path(__file__).resolve().parents[2] / "judge" / "judge_report.json"
+        if not f.is_file():
+            return None
+        mtime = f.stat().st_mtime
+        if getattr(self, "_harness_cache", (0, None))[0] != mtime:
+            self._harness_cache = (mtime, json.loads(f.read_text(encoding="utf-8")))
+        doc = self._harness_cache[1].get("documents", {}).get(doc_id)
+        if not doc:
+            return None
+        return {
+            "doc_verdict": doc["verdict"],
+            "page": doc["pages"].get(str(pno)),
+            "pages": {n: v["verdict"] for n, v in doc["pages"].items()},
+        }
+
     # ------------------------------------------------------------ box review
     def get_boxes(self, doc_id: str, pno: int) -> dict[str, Any]:
         pdf = self.pdf_path(doc_id)
@@ -343,6 +361,7 @@ class PolicyApiContext:
         return {
             "document_id": doc_id,
             "approved_pages": self.approved_pages(doc_id, doc.source_sha256),
+            "harness": self.harness_info(doc_id, pno),
             "review_dir": str(self._review_dir(doc_id, doc.source_sha256).resolve()),
             "review_dir_exists": self._review_dir(doc_id, doc.source_sha256).is_dir(),
             "source_name": doc.source_name,

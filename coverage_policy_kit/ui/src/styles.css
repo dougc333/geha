@@ -613,3 +613,11 @@ code {
 
 .review-path { display: flex; gap: 8px; align-items: center; padding: 4px 16px; background: #0f1a2e; border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
 .review-path code { color: var(--text); cursor: copy; user-select: all; }
+
+/* Harness verdicts: cyan = approve, orange = reject, grey = unresolved (separate from the green human approval chip) */
+.status-chip.h-approve { background: rgba(6, 182, 212, 0.18); color: #67e8f9; }
+.status-chip.h-reject { background: rgba(249, 115, 22, 0.22); color: #fdba74; }
+.status-chip.h-unresolved { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+.page-pill.h-approve { box-shadow: inset 0 -3px 0 #06b6d4; }
+.page-pill.h-reject { box-shadow: inset 0 -3px 0 #f97316; background: rgba(249, 115, 22, 0.18); }
+.page-pill.h-unresolved { box-shadow: inset 0 -3px 0 #94a3b8; }

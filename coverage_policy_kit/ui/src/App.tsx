@@ -151,6 +151,14 @@ export const App: React.FC = () => {
         </div>
 
         <div className="header-status">
+          {payload?.harness?.page && (
+            <span
+              className={`status-chip h-${payload.harness.page.verdict === "no_tables" ? "approve" : payload.harness.page.verdict}`}
+              title={`Harness: ${payload.harness.page.reason}`}
+            >
+              HARNESS {payload.harness.page.verdict === "approve" || payload.harness.page.verdict === "no_tables" ? "✓ APPROVE" : payload.harness.page.verdict === "reject" ? "✗ REJECT" : "? UNRESOLVED"}
+            </span>
+          )}
           <span className={`status-chip ${pageApproved ? "green" : ""}`}>
             {pageApproved ? `PAGE ${page} APPROVED` : `PAGE ${page} NOT APPROVED`}
             {payload ? ` · ${approvedPages.length}/${payload.page_count} pages` : ""}
@@ -196,6 +204,16 @@ export const App: React.FC = () => {
           <code title="Click to copy" onClick={() => void navigator.clipboard?.writeText(payload.review_dir)}>
             {payload.review_dir}
           </code>
+        </div>
+      )}
+
+      {payload?.harness?.page && (
+        <div className="review-path">
+          <span>Harness verdict:</span>
+          <code>
+            {payload.harness.page.verdict} — {payload.harness.page.reason} ({payload.harness.page.source})
+          </code>
+          <span>· document: {payload.harness.doc_verdict}</span>
         </div>
       )}
 

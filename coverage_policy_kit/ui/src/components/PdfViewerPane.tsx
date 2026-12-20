@@ -102,12 +102,14 @@ export const PdfViewerPane: React.FC<Props> = ({
         <div className="page-pills">
           {Array.from({ length: Math.min(pageCount, 30) }, (_, idx) => idx + 1).map((p) => {
             const isOcr = ocrSet.has(p);
+            const hv = payload?.harness?.pages?.[String(p)];
+            const hClass = hv ? `h-${hv === "no_tables" ? "approve" : hv}` : "";
             return (
               <button
                 key={p}
-                className={`page-pill ${p === page ? "active" : ""} ${isOcr ? "ocr" : ""}`}
+                className={`page-pill ${p === page ? "active" : ""} ${isOcr ? "ocr" : ""} ${hClass}`}
                 onClick={() => onPageChange(p)}
-                title={isOcr ? `Page ${p} (OCR / LLM 7-page track)` : `Page ${p} ($0 native)`}
+                title={`${isOcr ? `Page ${p} (OCR / LLM 7-page track)` : `Page ${p} ($0 native)`}${hv ? ` · harness: ${hv}` : ""}`}
               >
                 {p}
                 {isOcr && <span className="ocr-dot" />}
