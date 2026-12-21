@@ -19,6 +19,7 @@ from typing import Any
 
 from aiohttp import web
 
+from .openapi_spec import DOCS_HTML, build_spec
 from .pipeline.artifact_io import atomic_json
 from .pipeline.chunk_noise import compute_run_stats, list_runs, load_run_stats, resolve_run
 from .pipeline.promotion import promote_run, promotion_blockers
@@ -232,6 +233,14 @@ async def post_promotion(request: web.Request) -> web.Response:
     return web.json_response({"destination": str(dest.relative_to(request.app[REVIEWED_ROOT]))})
 
 
+async def openapi_json(_request: web.Request) -> web.Response:
+    return web.json_response(build_spec())
+
+
+async def swagger_docs(_request: web.Request) -> web.Response:
+    return web.Response(text=DOCS_HTML, content_type="text/html")
+
+
 async def index(_request: web.Request) -> web.StreamResponse:
     return web.FileResponse(UI_DIST / "index.html")
 
@@ -251,6 +260,9 @@ def create_app(
     app[STATS_ROOT] = stats_root.resolve()
     app[REPORTS_ROOT] = resolved_reports
     app[REVIEWED_ROOT] = (resolved_crawl / "reviewed").resolve()
+
+    app.router.add_get("/openapi.json", openapi_json)
+    app.router.add_get("/docs", swagger_docs)
 
     app.router.add_get("/api/runs", get_runs)
     app.router.add_get("/api/stats", get_stats)
