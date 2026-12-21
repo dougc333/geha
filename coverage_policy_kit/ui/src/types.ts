@@ -120,7 +120,16 @@ export interface VerifyInfo {
   ocr_spec_pages_used: number[];
 }
 
+export type HarnessVerdict = "approve" | "reject" | "no_tables" | "unresolved";
+
+export interface HarnessInfo {
+  doc_verdict: "approve" | "reject" | "unresolved";
+  page: { verdict: HarnessVerdict; reason: string; source: string } | null;
+  pages: Record<string, HarnessVerdict>;
+}
+
 export interface PagePayload {
+  harness: HarnessInfo | null;
   approved_pages: number[];
   review_dir: string;
   review_dir_exists: boolean;
