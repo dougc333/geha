@@ -1,0 +1,1 @@
+- Wellness Pays Program: The Wellness Pays Rewards Program is moving to a new platform. Completion of the health assessment will continue to be a reward but will now be required to access other reward opportunities. Eligibility for rewards will now be limited to the subscriber and spouse. See Section 5(h), Wellness and Other Special Features.

@@ -1,0 +1,130 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; height: 100vh; overflow: hidden; }
+.app { display: flex; flex-direction: column; height: 100vh; }
+header { padding: 10px 16px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+header h1 { font-size: 15px; font-weight: 600; }
+.sub { font-size: 12px; color: #94a3b8; }
+.layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 290px; overflow: hidden; }
+.layout.no-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.layout.no-panel .right-pane { display: none; }
+.left-pane { display: flex; flex-direction: column; border-right: 1px solid #334155; overflow: hidden; background: #0b1120; }
+.toolbar { padding: 8px 12px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.viewer-scroll { flex: 1; overflow: auto; position: relative; padding: 12px; overflow-anchor: none; }
+.page-stage { position: relative; margin: 0 auto 14px; background: #fff; user-select: none; box-shadow: 0 8px 30px rgba(0,0,0,0.6); cursor: crosshair; }
+.page-stage img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.bbox { position: absolute; border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.08); cursor: move; }
+.bbox.manual { border-color: #0284c7; background: rgba(2, 132, 199, 0.1); }
+.bbox.selected { box-shadow: 0 0 0 2px #f59e0b; z-index: 10; }
+.bbox.approved { background: rgba(34, 197, 94, 0.15); }
+.bbox-tag { position: absolute; top: -20px; left: -2px; background: #0f172a; color: #f8fafc; font-size: 11px; padding: 1px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none; border: 1px solid #334155; }
+.handle { position: absolute; width: 10px; height: 10px; background: #f8fafc; border: 2px solid #0f172a; border-radius: 2px; }
+.handle.nw { top: -5px; left: -5px; cursor: nwse-resize; }
+.handle.ne { top: -5px; right: -5px; cursor: nesw-resize; }
+.handle.sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+.handle.se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+.right-pane { display: flex; flex-direction: column; overflow: hidden; background: #0f172a; }
+.panel-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px; }
+.card h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin-bottom: 8px; }
+.btn { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+.btn:hover { background: #475569; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: #2563eb; border-color: #3b82f6; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-ok { background: #16a34a; border-color: #22c55e; }
+.btn-danger { background: #991b1b; border-color: #ef4444; }
+select, input[type="text"], input[type="number"] { background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+.box-item { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 8px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+.box-item.selected { border-color: #f59e0b; }
+.row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #94a3b8; }
+.status-msg { font-size: 12px; color: #93c5fd; }
+.zoom { display: inline-flex; gap: 4px; margin-left: auto; }
+.zoom-level { min-width: 52px; justify-content: center; font-variant-numeric: tabular-nums; }
+.pane-title { font-size: 13px; }
+.pane-error { padding: 8px 12px; font-size: 12px; background: #7f1d1d; color: #fecaca; }
+.viewer-scroll:focus, .md-scroll:focus { outline: none; }
+.viewer-scroll:focus-visible, .md-scroll:focus-visible { box-shadow: inset 0 0 0 2px #3b82f6; }
+.md-scroll { flex: 1; overflow: auto; position: relative; overflow-anchor: none; padding: 12px; background: #fff; color: #1e293b; line-height: 1.5; }
+.md-page { padding: 0.6em 0.4em 1.6em; border-bottom: 1px solid #cbd5e1; overflow-wrap: anywhere; }
+.md-page-no { font-size: 0.8em; font-weight: 600; color: #64748b; margin-bottom: 0.6em; }
+.md-page h1, .md-page h2, .md-page h3, .md-page h4, .md-page h5, .md-page h6 { font-size: 1.2em; line-height: 1.3; margin: 0.9em 0 0.4em; }
+.md-page h1 { font-size: 1.4em; }
+.md-page p, .md-page ul, .md-page pre { margin-bottom: 0.7em; }
+.md-page ul { list-style: none; }
+.md-page li { display: flex; gap: 0.5em; margin-bottom: 0.2em; }
+.md-page a { color: #1d4ed8; }
+.md-page pre { white-space: pre-wrap; }
+.md-table { overflow-x: auto; margin-bottom: 0.9em; }
+.md-table table { border-collapse: collapse; font-size: 0.9em; }
+.md-table th, .md-table td { border: 1px solid #cbd5e1; padding: 0.3em 0.5em; text-align: left; vertical-align: top; min-width: 5em; overflow-wrap: normal; }
+.md-table th { background: #f1f5f9; }
+.md-note { color: #64748b; }
+.right-pane select { min-width: 0; max-width: 100%; }
+.toolbar .zoom .btn { padding: 6px 7px; }
+.toolbar .zoom-level { min-width: 46px; }
+.toolbar input[type="number"] { max-width: 52px; }
+.toolbar { gap: 6px; padding: 8px; min-height: 46px; }
+.handle { z-index: 2; opacity: 0; }
+.bbox:hover > .handle.corner, .bbox.selected > .handle.corner { opacity: 1; }
+.handle.edge { background: transparent; border: 0; border-radius: 0; z-index: 1; }
+.handle.n, .handle.s { left: 0; width: 100%; height: 10px; cursor: ns-resize; }
+.handle.e, .handle.w { top: 0; height: 100%; width: 10px; cursor: ew-resize; }
+.handle.n { top: -6px; }
+.handle.s { bottom: -6px; }
+.handle.e { right: -6px; }
+.handle.w { left: -6px; }
+/* Fixed-height header: edits must never shift the page under the pointer. */
+header { height: 58px; flex-shrink: 0; }
+header > div { min-width: 0; }
+header > div:first-child { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+header h1 { flex-shrink: 0; }
+.pdf-select { width: clamp(220px, 36vw, 460px); font-size: 13px; padding: 8px 10px; text-overflow: ellipsis; }
+@media (max-width: 1300px) { header h1 { display: none; } }
+header > .row { flex: 1 1 0; flex-wrap: nowrap; justify-content: flex-end; }
+header .btn { flex-shrink: 0; white-space: nowrap; }
+.status-msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn-primary:disabled { opacity: 0.5; }
+/* Floats over the PDF so it stays in view and never shifts the page while dragging. */
+.left-pane { position: relative; }
+.save-bar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #1e293b; border: 1px solid #64748b; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); font-size: 13px; white-space: nowrap; }
+.save-bar .btn { font-size: 13px; padding: 8px 14px; }
+.save-bar { max-width: calc(100% - 24px); width: max-content; }
+.save-bar span { white-space: normal; }
+.bbox.error { border: 2px dashed #a21caf; background: rgba(192, 38, 211, 0.12); z-index: 5; }
+.bbox.error .bbox-tag { background: #86198f; border-color: #86198f; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.page-stage.marking .bbox, .page-stage.marking .handle { cursor: crosshair; }
+.btn-error { background: #a21caf; border-color: #d946ef; }
+.btn-error:hover { background: #86198f; }
+.error-item textarea { width: 100%; resize: vertical; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 12px; }
+.md-page-no { display: flex; flex-wrap: wrap; align-items: center; gap: 1em; }
+.md-page-no a, .md-page-no button { font: inherit; font-weight: 500; color: #1d4ed8; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.md-page-no button:disabled { color: #94a3b8; cursor: not-allowed; }
+.view-switch { display: inline-flex; gap: 4px; }
+.view-switch .btn { white-space: nowrap; }
+.table-pane { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; border-top: 3px solid #475569; background: #fff; }
+.table-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+.table-empty { padding: 12px; font-size: 13px; color: #64748b; }
+.md-scroll { flex: 1 1 0; min-height: 0; }
+.check-ok { font-size: 12px; color: #86efac; }
+.check-bad { font-size: 12px; color: #fdba74; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name-list { max-height: 320px; overflow: auto; margin-top: 8px; }
+.name-list textarea { width: 100%; box-sizing: border-box; resize: vertical; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 12px; }
+.field-label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+.suggestion { font-size: 12px; align-items: flex-start; }
+/* On the right, where it hides less of the line printed above the box. */
+.bbox-tag { left: auto; right: -2px; max-width: 55%; font-size: 10px; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
+.db-name { flex: 1; font-size: 12px; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.db-warn { font-size: 12px; color: #fdba74; }
+.db-warn ul, .card details ul { margin: 4px 0 8px; padding-left: 18px; font-size: 12px; }
+.card details { font-size: 12px; margin-top: 4px; }
+.card details li { margin-bottom: 3px; color: #cbd5e1; }
+.card summary { cursor: pointer; color: #cbd5e1; }
+.db-candidate { color: #86efac; }
+.db-chip { font-size: 12px; color: #86efac; }
+.link { background: none; border: 0; padding: 0; color: #93c5fd; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; display: inline; }
+.questions { max-height: 340px; overflow-y: auto; }
+.questions section + section { margin-top: 10px; padding-top: 10px; border-top: 1px solid #334155; }
+.questions h4 { font-size: 12px; font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
+.questions ul { margin: 0; padding-left: 16px; font-size: 12px; color: #cbd5e1; }
+.questions li { margin-bottom: 3px; }
