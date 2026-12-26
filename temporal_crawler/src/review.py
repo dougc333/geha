@@ -2,7 +2,6 @@
 from asyncio import Lock
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
-from hashlib import sha256
 import json
 import mimetypes
 import re
@@ -17,6 +16,7 @@ from temporalio.client import Client
 from temporalio.service import RPCError
 
 from approval_gate import document_approval_status, file_digest
+from code_refs import mark_current, read_code
 from common import (ADDRESS, OUTPUT, PDF, QUEUE, ROOT, active_documents,
                     doc_dir, document_pdf_artifact, document_pdf_dir,
                     extraction_dir, page_dir, read_json, source_pdf,
@@ -28,6 +28,7 @@ from contextual_chunks import CHUNK_INSTRUCTION, DOCUMENT_TEXT, MANIFEST as CONT
 from pipeline_workflows import (ContextualizeChunkWorkflow, ContextualizeFirstTenWorkflow,
                                 ContextualizeRangeWorkflow,
                                 DurableDocumentPipelineV2Workflow, PipelineStageWorkflow)
+from table_specs import SPECS, failed as spec_failed, saved as saved_specs
 from compare_parsers import PARSERS as COMPARISON_PARSERS
 from compare_parsers.common import (normalized_result as comparison_result,
                                     page_catalog as comparison_pages,
@@ -125,32 +126,50 @@ def documents():
     return rows
 
 
+def same_table(first, second) -> bool:
+    """Two boxes are around the same table when they share more than half of the smaller one."""
+    width = min(first[2], second[2]) - max(first[0], second[0])
+    height = min(first[3], second[3]) - max(first[1], second[1])
+    smaller = min((box[2] - box[0]) * (box[3] - box[1]) for box in (first, second))
+    return width > 0 and height > 0 and width * height > smaller / 2
+
+
 @app.get("/api/documents/{document}/docling-candidates")
 def docling_candidates(document: str):
+    """Every table that Docling found, from the table specs. One counts as added while a table box on the page covers it."""
     if document not in active_documents():
         raise HTTPException(404)
-    audit = doc_dir(document) / "table-extraction-audit.json"
-    if not audit.is_file():
-        return []
-    candidates = []
-    for item in read_json(audit)["docling"]["candidates"]:
-        if item["status"] != "needs-box-review":
-            continue
-        page, bbox = item["page"], item["bbox"]
-        detected, review = current(path_for(document, page))
-        left, top, right, bottom = bbox
+    candidates, reviews = [], {}
+    for spec in saved_specs(document):
+        page = spec["page"]
+        if page not in reviews:
+            reviews[page] = current(path_for(document, page))
+        detected, review = reviews[page]
+        left, top, right, bottom = spec["bbox"]
         bbox = [max(0, left), max(0, top), min(detected["width"], right), min(detected["height"], bottom)]
         if not (bbox[0] < bbox[2] and bbox[1] < bbox[3]):
             continue
-        fingerprint = f"{page}:" + ",".join(f"{value:.2f}" for value in bbox)
-        identifier = "docling-" + sha256(fingerprint.encode()).hexdigest()[:20]
-        saved = any(box["id"] == identifier for box in review["boxes"])
+        added = any(box["kind"] == "table" and same_table(box["bbox"], bbox) for box in review["boxes"])
         candidates.append({
-            "id": identifier, "page": page, "bbox": bbox, "rows": item["rows"],
-            "columns": item["columns"], "samples": item["text_sample"],
-            "state": ("approved" if review["approved"] else "added") if saved else "candidate",
+            "id": f"docling-{spec['id']}", "page": page, "bbox": bbox, "rows": spec["rows"], "columns": spec["columns"],
+            "samples": [cell["text"] for cell in spec["cells"] if cell["text"]][:10],
+            "spec": spec["id"], "table": spec["table"], "title": spec["title"],
+            "issues": [issue for check in spec["checks"] if check["status"] == "failed" for issue in check["issues"]],
+            "state": ("approved" if review["approved"] else "added") if added else "candidate",
         })
     return candidates
+
+
+@app.get("/api/documents/{document}/pages/{page}/specs")
+def page_specs(document: str, page: int):
+    """The specs of the tables on a page, as saved by table_specs.py."""
+    if document not in active_documents():
+        raise HTTPException(404)
+    path_for(document, page)
+    specs = saved_specs(document, page)
+    digest = file_digest(source_pdf(document)) if specs else None
+    return [{"spec": spec, "file": (SPECS / document / f"{spec['id']}.json").relative_to(ROOT).as_posix(),
+             "to_review": spec_failed(spec), "pdf_changed": spec["source"]["sha256"] != digest} for spec in specs]
 
 
 def detector(evidence: str) -> str:
@@ -178,6 +197,7 @@ async def page_state(document: str, page: int, request: Request):
     results = {}
     for output in reports:
         report = read_json(output)
+        mark_current(report.get("provenance"))
         report["assets"] = [f.name for f in sorted(output.parent.iterdir())
                             if f.suffix in {".png", ".html", ".md", ".json", ".py"}]
         results[output.parent.name] = report
@@ -214,6 +234,15 @@ async def page_state(document: str, page: int, request: Request):
     return {**detected, **review, "extraction": extraction, "results": results,
             "partial_results": partial_results,
             "source": str((folder / "source.png").relative_to(OUTPUT))}
+
+
+@app.get("/api/code")
+def code(file: str, function: str):
+    """The source of a function that a result names. Only the files in code_refs.FILES can be opened."""
+    try:
+        return read_code(file, function)
+    except KeyError as error:
+        raise HTTPException(404, "This file can't be opened here") from error
 
 
 def check_origin(request):
@@ -974,7 +1003,7 @@ def artifact(artifact: str):
     candidate = (OUTPUT / artifact).resolve()
     if (not candidate.is_relative_to(OUTPUT) or not candidate.is_file()
         or candidate.suffix not in {".pdf", ".png", ".html", ".md", ".json", ".py"}
-        or not re.fullmatch(r"(?:alphabet|microsoft|meta|financial-statements|small-business)/pages/page-\d{4}/.+", artifact)):
+        or not re.fullmatch(r"(?:airbnb|alphabet|microsoft|meta|financial-statements|small-business)/pages/page-\d{4}/.+", artifact)):
         raise HTTPException(404)
     media = mimetypes.guess_type(candidate)[0]
     return FileResponse(candidate, media_type=media,

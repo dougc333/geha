@@ -19,6 +19,7 @@ from PIL import Image, ImageChops, ImageStat
 import pymupdf as fitz
 
 from common import read_json, write_json
+from table_checks import header_rows, main_table, table_grid
 
 MODES = {"visual", "text"}
 MAX_ITERATIONS = 4
@@ -104,22 +105,32 @@ def html_to_markdown(markup: str) -> str:
     rows = []
     for heading in soup.find_all(re.compile(r"^h[1-6]$")):
         rows.append("#" * int(heading.name[1]) + " " + heading.get_text(" ", strip=True))
-    table = soup.find("table")
-    if table:
-        matrix = [[cell.get_text(" ", strip=True) for cell in row.find_all(["th", "td"])]
-                  for row in table.find_all("tr")]
-        if matrix:
-            width = max(map(len, matrix))
-            matrix = [row + [""] * (width - len(row)) for row in matrix]
-            rows.extend(["| " + " | ".join(matrix[0]) + " |",
-                         "| " + " | ".join(["---"] * width) + " |"])
-            rows.extend("| " + " | ".join(row) + " |" for row in matrix[1:])
+    table = main_table(soup)
+    grid = table_grid(table) if table else []
+    if grid:
+        # Markdown has one header row and no merged cells, so each column gets its full name:
+        # "Less than 12 Months" over "Fair Value" becomes "Less than 12 Months Fair Value".
+        count = header_rows(table, grid)
+        header = [" ".join(dict.fromkeys(text for text, _ in column if text)) for column in zip(*grid[:count])]
+        matrix = [header, ["---"] * len(header), *([text if start else "" for text, start in row] for row in grid[count:])]
+        rows.append("\n".join("| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |" for row in matrix))
     if not rows:
         rows.append(visible_text(markup))
     return "\n\n".join(filter(None, rows)).strip() + "\n"
 
 
-def initial_prompt(source: Path, native_text: str) -> list[dict]:
+TABLE_RULES = ("This region is a printed table. Write only the words and numbers printed in it, each in its own column, "
+               "with merged header cells where the print has them. Add no caption, note, summary or description. ")
+
+
+def initial_prompt(source: Path, native_text: str, table: bool = False) -> list[dict]:
+    if table:
+        return [
+            {"type": "text", "text": (
+                "Create a standalone semantic HTML reconstruction of this table. " + TABLE_RULES + "Use HTML/CSS. Do not embed "
+                "the source image, scripts, or external resources. Return HTML only. Native PDF text evidence follows:\n" + native_text)},
+            {"type": "image_url", "image_url": {"url": image_url(source), "detail": "high"}},
+        ]
     return [
         {"type": "text", "text": (
             "Create a standalone semantic HTML reconstruction of this figure. Preserve every visible "
@@ -164,11 +175,11 @@ REVIEW_SCHEMA = {
 
 
 def correction_prompt(source: Path, rendered: Path, candidate: str, review: dict,
-                      native_text: str, mode: str) -> list[dict]:
+                      native_text: str, mode: str, table: bool = False) -> list[dict]:
     return [
         {"type": "text", "text": (
             f"Correct this standalone HTML so it reaches zero {mode}-equivalence errors. "
-            "Preserve correct content, fix every listed issue, use no scripts/external resources/source "
+            + (TABLE_RULES if table else "") + "Preserve correct content, fix every listed issue, use no scripts/external resources/source "
             "image, and return HTML only. Native text evidence:\n" + native_text +
             "\nVERIFIER ISSUES:\n" + json.dumps(review, ensure_ascii=False) +
             "\nCURRENT HTML:\n" + candidate)},
@@ -177,11 +188,17 @@ def correction_prompt(source: Path, rendered: Path, candidate: str, review: dict
     ]
 
 
+def check_errors(item: dict) -> int:
+    return sum(len(result["issues"]) for result in item.get("checks", []))
+
+
 def run_figure_reconstruction(page_pdf: Path, bounds: fitz.Rect, out: Path, mode: str,
                               record: Callable[[str], None], *, model: str = DEFAULT_MODEL,
                               call_model: Callable = fireworks_call,
                               renderer: Callable = render_html,
-                              artifact_mode: str | None = None) -> dict:
+                              artifact_mode: str | None = None,
+                              check: Callable[[str], list[dict]] | None = None) -> dict:
+    """``check`` compares a table's HTML with the PDF in code. What it finds counts as an error, whatever the model says."""
     if mode not in MODES:
         raise ValueError("Figure verification mode must be visual or text")
     out.mkdir(parents=True, exist_ok=True)
@@ -197,7 +214,7 @@ def run_figure_reconstruction(page_pdf: Path, bounds: fitz.Rect, out: Path, mode
     record(f"Creating initial semantic HTML with Fireworks ({model})")
     candidate = clean_html(call_model(
         "You reconstruct document figures as accessible standalone HTML.",
-        initial_prompt(source, native_text), model=model,
+        initial_prompt(source, native_text, check is not None), model=model,
     ))
     history = []
     iteration_prefix = f"iteration-{artifact_mode}-" if artifact_mode else "iteration-"
@@ -214,11 +231,21 @@ def run_figure_reconstruction(page_pdf: Path, bounds: fitz.Rect, out: Path, mode
         issues = list(review.get("issues") or [])
         error_count = max(int(review.get("error_count", len(issues))), len(issues))
         passed = review.get("verdict") == "match" and error_count == 0
+        checks = check(candidate) if check else []
+        found = [f"{item['name']} check: {issue}" for item in checks for issue in item["issues"]]
+        if check:
+            record(f"{mode.title()} loop {iteration}/{MAX_ITERATIONS}: comparing words, numbers and columns with the PDF in code: "
+                   + (f"{len(found)} issue(s)" if found else "all match"))
+        issues += found
+        error_count += len(found)
+        passed = passed and not found
+        review = {**review, "issues": issues, "error_count": error_count}
         history.append({
             "iteration": iteration, "error_count": error_count, "errors": issues,
             "summary": review.get("summary", ""), "passed": passed,
             "visual_similarity": round(visual_similarity(source, png_path), 4),
             "html": html_path.name, "png": png_path.name,
+            **({"checks": checks} if check else {}),
         })
         if passed:
             record(f"{mode.title()} loop passed with zero errors at {iteration}/{MAX_ITERATIONS}; exiting early")
@@ -227,10 +254,11 @@ def run_figure_reconstruction(page_pdf: Path, bounds: fitz.Rect, out: Path, mode
             record(f"{mode.title()} loop {iteration}/{MAX_ITERATIONS}: correcting {error_count} issue(s) with Fireworks")
             candidate = clean_html(call_model(
                 "You correct semantic HTML reconstructions of document figures.",
-                correction_prompt(source, png_path, candidate, review, native_text, mode), model=model,
+                correction_prompt(source, png_path, candidate, review, native_text, mode, check is not None), model=model,
             ))
 
-    best = min(history, key=lambda item: (item["error_count"], -item["visual_similarity"], item["iteration"]))
+    # What the code finds decides first. The model's own review only settles ties.
+    best = min(history, key=lambda item: (check_errors(item), item["error_count"], -item["visual_similarity"], item["iteration"]))
     shutil.copyfile(out / best["html"], out / f"{final_prefix}.html")
     shutil.copyfile(out / best["png"], out / f"{final_prefix}.png")
     (out / f"{final_prefix}.md").write_text(
@@ -241,6 +269,7 @@ def run_figure_reconstruction(page_pdf: Path, bounds: fitz.Rect, out: Path, mode
         "provider": "fireworks",
         "max_iterations": MAX_ITERATIONS, "selected_iteration": best["iteration"],
         "error_count": best["error_count"], "iterations": history, "rows": 0,
+        **({"checks": best["checks"]} if check else {}),
         "source_scale": 3, "browser_scale": 2,
         "reconstruction_approval": {"approved": False},
         "spec_approval": {"approved": False},
@@ -250,18 +279,20 @@ def run_figure_reconstruction(page_pdf: Path, bounds: fitz.Rect, out: Path, mode
 def run_figure_pair(page_pdf: Path, bounds: fitz.Rect, out: Path,
                     record: Callable[[str], None], *, model: str = DEFAULT_MODEL,
                     call_model: Callable = fireworks_call,
-                    renderer: Callable = render_html) -> dict:
+                    renderer: Callable = render_html,
+                    check: Callable[[str], list[dict]] | None = None) -> dict:
     """Create independently verified visual- and text-equivalent reconstructions."""
     modes = {}
     for mode in ("visual", "text"):
         record(f"Starting {mode}-equivalence reconstruction")
         modes[mode] = run_figure_reconstruction(
             page_pdf, bounds, out, mode, record, model=model,
-            call_model=call_model, renderer=renderer, artifact_mode=mode,
+            call_model=call_model, renderer=renderer, artifact_mode=mode, check=check,
         )
-    # Keep the historical generic artifact names as aliases of the default visual result.
+    # The main result is the visual one. For a table it is the text one if that has fewer errors against the PDF.
+    main = min(modes, key=lambda mode: check_errors(modes[mode]))
     for suffix in ("html", "png", "md"):
-        shutil.copyfile(out / f"figure-visual.{suffix}", out / f"figure.{suffix}")
+        shutil.copyfile(out / f"figure-{main}.{suffix}", out / f"figure.{suffix}")
     passed = all(result["status"] == "passed" and result["error_count"] == 0
                  for result in modes.values())
     return {
@@ -272,7 +303,7 @@ def run_figure_pair(page_pdf: Path, bounds: fitz.Rect, out: Path,
         "error_count": sum(result["error_count"] for result in modes.values()),
         "iterations": [{**item, "mode": mode}
                        for mode, result in modes.items() for item in result["iterations"]],
-        "mode_results": modes, "rows": 0, "source_scale": 3, "browser_scale": 2,
+        "mode_results": modes, "main_mode": main, "rows": 0, "source_scale": 3, "browser_scale": 2,
         "reconstruction_approval": {"approved": False},
         "spec_approval": {"approved": False},
     }

@@ -73,6 +73,98 @@ The HTML/PNG correction loop runs up to three predetermined rendering passes ove
 
 The audit checked 25 retained Temporal extraction workflows. Their 29 scheduled activities were all `extract_region`. It also replayed the 12 approved table-labeled regions twice in isolated directories. Each replay pair produced byte-identical HTML, PNG, and Markdown and the same validation verdict. The 11 pre-existing Markdown exports matched the replays. Page 34 had an approval when the audit started and now has a verified extraction. Seven separately queued Docling candidates in this page range had no approval-based extraction in this audit.
 
+## Table reader: two-level headers
+
+| What | Where |
+| --- | --- |
+| Source file | [`src/aligned_tables.py`](src/aligned_tables.py) |
+| Function that finds the headers | `labeled_columns_table()`, the last reader that `table_from_alignment()` tries |
+| Function that writes the two header rows as HTML | `AlignedTable.grouped_header()` |
+| Test | `check_group_headers()` in [`src/test_aligned_tables.py`](src/test_aligned_tables.py) |
+
+Some tables have a group header over several columns, such as "Less than 12 Months" over "Fair Value" and
+"Unrealized Losses" (Microsoft FY2026, page 56). No reader handled this, so extraction fell back to the LLM.
+
+1. Find the header's last line. It starts with units, such as "(In millions)". The other words on it mark the columns.
+2. Look at the header lines above. A line is a group when the printed rule under it covers two or more columns.
+   Otherwise it belongs to the column whose right edge it shares.
+3. Name each column with its group: "Less than 12 Months Unrealized Losses".
+4. Reject the table if a header line fits nowhere or a row has a number missing. It then goes to the LLM fallback.
+
+On page 56 the result passes in about 1 second with no LLM calls. The LLM fallback took 140 seconds and ended as
+`needs-review`. Of the 70 Docling candidates in the Microsoft PDF, the readers now handle 46. Before, they handled 42.
+The headers must have a units line such as "(In millions)" and the columns must be right-aligned.
+
+The LLM fallback can also write equivalent HTML. On page 56 every number was right, but one version had an invented
+footnote. The Markdown headers were in the wrong columns too, but that was `html_to_markdown()` ignoring merged
+cells, not the LLM. It now repeats a group header for each column it covers.
+
+Restart the extraction worker after changing this file. Run the test from `src`: `.venv/bin/python test_aligned_tables.py`.
+
+## Checks on LLM tables
+
+When the LLM writes a table, code compares its HTML with the PDF. No model is involved.
+
+| Check | Function in [`src/table_checks.py`](src/table_checks.py) | Fails when |
+| --- | --- | --- |
+| Words and numbers | `check_words()` | A word or number is missing, changed or added |
+| Columns | `check_columns()` | A number or header is in a column that doesn't match its place on the page |
+
+The checks run in every loop. What they find goes back to the LLM to correct, and a table can't pass or be approved
+while a check fails, whatever the LLM's own review says. They cover boxes marked as tables. Charts and figures aren't
+checked. A scanned table has no text to compare, so it stays `needs-review`. A table with no columns of numbers gets
+only the word check. Currency signs aren't compared.
+
+The review page shows **How it was read and checked** under each result: the function or model that read it, each
+check, and links that open the code. [`src/code_refs.py`](src/code_refs.py) saves a fingerprint of the code with each
+result, so the page can say when a result was made with older code. Older results show "Not recorded" until re-extracted.
+
+To test: 43 of the 46 Microsoft tables that the table reader handles passed when given to the checks as plain HTML. The
+other three have header text that the reader reworded. In those 43, the checks caught every planted mistake: a changed
+digit, a dropped number, swapped numbers, shifted headers, swapped headers, an invented note and a dropped row. Run
+`.venv/bin/python test_table_checks.py` from `src`.
+
+## Table specs
+
+[`src/table_specs.py`](src/table_specs.py) reads every table in the three PDFs with Docling's accurate table model and
+saves one spec file per table, such as `specs/microsoft/page-0056-table-1.json`. No LLM is involved. A spec holds the
+table's cells, merged cells, headers, boxes on the page, the PDF's fingerprint, the Docling version and the result of the
+two checks above.
+
+| Document | Tables | Pages | To review |
+| --- | --- | --- | --- |
+| Microsoft | 70 | 42 | 6 |
+| Alphabet | 73 | 47 | 5 |
+| Airbnb | 67 | 39 | 7 |
+
+These were made with Docling 2.159.1. There are two steps:
+
+1. `read` runs Docling and saves everything it found, unchanged, in `output/<document>/docling/`: one JSON file per 8 pages.
+2. `build` makes the specs from that JSON. It takes a few seconds and doesn't need Docling, unless a PDF is new or changed.
+
+Docling sometimes puts the next column's currency sign at the end of a number (`$ 9,917 $`). `fix_currency()` moves it
+back in the spec, and `currency_signs_moved` says how often. Docling's JSON keeps the mistake.
+
+```sh
+src/.venv/bin/python -B src/table_specs.py build             # all three; or name one, such as: build microsoft
+src/.venv/bin/python -B src/table_specs.py read              # run Docling again, such as after an upgrade (about 20 minutes)
+src/.venv/bin/python -B src/table_specs.py check             # compare the saved specs with the PDFs again
+```
+
+**Tables to review** lists the tables whose spec doesn't match the PDF, with **Previous table** and **Next table**. They have
+a dashed outline on the PDF. Docling only reads the table; `check_spec()` compares the result with the PDF's own text.
+
+The review page shows the spec under the figures, and **Show spec boxes** draws the table and cell boxes on the PDF. The
+Docling candidates come from the specs. A table stays a candidate until a table box on the page covers it. 
+
+**Extract** uses the spec when it passed its checks and the box holds just that table. No LLM is called. When the spec
+failed, Extract tries `aligned_tables.py` and then the LLM, whose table goes through the same checks. On the three
+reports, 192 of 210 tables come from specs, 4 from `aligned_tables.py`, and 14 go to the LLM. Before, 99 did. The code is
+`docling_spec()` and `extract_from_spec()` in [`src/documents.py`](src/documents.py).
+
+To test, run `.venv/bin/python test_table_specs.py`
+from `src`.
+
 ## Run locally
 
 Create the local runtime after cloning. Install the Python dependencies into a virtual environment, install the React dependencies, and make the [Temporal CLI](https://docs.temporal.io/cli) available on `PATH`.

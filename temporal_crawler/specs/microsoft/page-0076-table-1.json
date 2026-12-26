@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "page-0076-table-1",
+  "document": "microsoft",
+  "page": 76,
+  "table": 1,
+  "title": "",
+  "page_size": [
+    594.0,
+    774.0
+  ],
+  "bbox": [
+    38.3,
+    95.8,
+    556.5,
+    158.7
+  ],
+  "rows": 3,
+  "columns": 4,
+  "cells": [
+    {
+      "row": 0,
+      "column": 0,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "(Shares in millions)",
+      "bbox": [
+        39.0,
+        98.4,
+        110.7,
+        105.8
+      ]
+    },
+    {
+      "row": 1,
+      "column": 0,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "Year Ended June 30, Shares purchased",
+      "bbox": [
+        39.0,
+        117.4,
+        116.5,
+        141.2
+      ]
+    },
+    {
+      "row": 1,
+      "column": 1,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "2026 5",
+      "bbox": [
+        433.5,
+        117.4,
+        451.9,
+        141.2
+      ]
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "2025 6",
+      "bbox": [
+        485.0,
+        117.4,
+        503.4,
+        141.2
+      ]
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "2024 6",
+      "bbox": [
+        536.6,
+        117.4,
+        555.0,
+        141.2
+      ]
+    },
+    {
+      "row": 2,
+      "column": 0,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "Average price per share",
+      "bbox": [
+        39.0,
+        144.0,
+        143.1,
+        153.2
+      ]
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "$ 382.92",
+      "bbox": [
+        409.7,
+        144.0,
+        451.9,
+        153.2
+      ]
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "$ 385.10",
+      "bbox": [
+        463.9,
+        144.0,
+        503.4,
+        153.2
+      ]
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "row_span": 1,
+      "column_span": 1,
+      "header": false,
+      "text": "$ 339.46",
+      "bbox": [
+        515.4,
+        144.0,
+        554.9,
+        153.2
+      ]
+    }
+  ],
+  "currency_signs_moved": 0,
+  "source": {
+    "file": "pdf/microsoft.pdf",
+    "sha256": "5a4b912c836199275ed90f6802fac8a5c1b5000cfcff5d89915fe683ba006d18"
+  },
+  "made_by": {
+    "harness": "src/table_specs.py",
+    "tool": "docling",
+    "docling": "2.159.1",
+    "docling_json": "output/microsoft/docling",
+    "table_model": "accurate",
+    "llm_calls": 0,
+    "function": "read_tables",
+    "file": "src/table_specs.py",
+    "line": 98,
+    "sha256": "6df04a190d60c1028bc3953f6729e43744c2c29f429a318ed4531ebac73893ab"
+  },
+  "made_at": "2026-12-23T14:40:52+00:00",
+  "checks": [
+    {
+      "name": "Words and numbers",
+      "status": "passed",
+      "issues": [],
+      "note": "All 12 words and 10 numbers match the PDF"
+    },
+    {
+      "name": "Columns",
+      "status": "failed",
+      "issues": [
+        "Row “Year Ended June 30, Shares purchased” has two values in one cell: 2026 5",
+        "Row “Year Ended June 30, Shares purchased” has two values in one cell: 2025 6",
+        "Row “Year Ended June 30, Shares purchased” has two values in one cell: 2024 6"
+      ],
+      "note": ""
+    }
+  ]
+}
