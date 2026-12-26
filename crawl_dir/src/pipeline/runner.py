@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .artifact_io import atomic_json, resolve_raw_document, run_id, sha256_file
+from .docling_chunks import CHUNKER, SECTION, chunk_document
 from .chunks import (
     build_chunk_records,
     validate_chunks,
@@ -111,8 +112,7 @@ def _split_pages(
     return records
 
 
-def _extract_document(source: Path, markdown_path: Path) -> tuple[list[dict[str, Any]], int, Any]:
-    from docling.chunking import HybridChunker
+def _extract_document(source: Path, markdown_path: Path, document_id: str) -> tuple[list[dict[str, Any]], int, Any]:
     from docling_core.transforms.chunker.tokenizer.huggingface import HuggingFaceTokenizer
 
     from .pdf_conversion import native_text_converter, require_embedded_text
@@ -123,24 +123,11 @@ def _extract_document(source: Path, markdown_path: Path) -> tuple[list[dict[str,
     markdown_path.write_text(document.export_to_markdown() + "\n", encoding="utf-8")
     tokenizer = HuggingFaceTokenizer.from_pretrained(
         # Reserve room for the provenance header added after Docling chunks the
-        # body. The completed record is checked against the hard 512-token
-        # encoder ceiling below, so an overflow can never pass structural QC.
+        # body. A section kept whole can be longer than bge-small's 512 tokens.
+        # The run then carries a warning, because that model would cut its end off.
         model_name="BAAI/bge-small-en-v1.5", max_tokens=380
     )
-    chunker = HybridChunker(tokenizer=tokenizer, merge_peers=True)
-    raw_chunks: list[dict[str, Any]] = []
-    for chunk in chunker.chunk(document):
-        pages = sorted({
-            int(prov.page_no)
-            for item in (getattr(chunk.meta, "doc_items", None) or [])
-            for prov in (getattr(item, "prov", None) or [])
-            if getattr(prov, "page_no", None)
-        })
-        raw_chunks.append({
-            "pages": pages,
-            "headings": list(getattr(chunk.meta, "headings", None) or []),
-            "text": chunker.contextualize(chunk),
-        })
+    raw_chunks = chunk_document(document, tokenizer, document_id)
     page_count = len(document.pages)
     return raw_chunks, page_count, tokenizer
 
@@ -193,7 +180,7 @@ def process_document(
         source_hash=source_hash,
     )
     raw_chunks, extracted_page_count, tokenizer = _extract_document(
-        snapshot, iteration_dir / "document.md"
+        snapshot, iteration_dir / "document.md", document_id
     )
     shutil.copy2(iteration_dir / "document.md", candidate_dir / "document.md")
 
@@ -225,6 +212,11 @@ def process_document(
         encode=lambda value: tokenizer.get_tokenizer().encode(
             value, add_special_tokens=True, truncation=False
         ),
+        max_tokens=SECTION + 20,
+    ))
+    chunk_warnings.extend({**item, "issue": "longer_than_bge_small_reads"} for item in validate_embedding_token_lengths(
+        chunks,
+        encode=lambda value: tokenizer.get_tokenizer().encode(value, add_special_tokens=True, truncation=False),
         max_tokens=512,
     ))
     write_jsonl(candidate_dir / "chunks.jsonl", chunks)
@@ -301,5 +293,6 @@ def process_document(
         "page_content": "candidate/page-content.json",
         "qc_report": "qc-report.json",
         "promotion_status": "not_promoted",
+        "chunker": CHUNKER,
     })
     return run_dir

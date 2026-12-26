@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-vectibix",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-vectibix/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "c1b315d62907bd6a2286cbe79753bc374eccb31c02ce7deeb38cf5af44728536"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-vectibix.json",
+    "sha256": "bd2d146c1c5b60b408e9aa48a8fab9089fef758a9683b76585a77583787b22be",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-vectibix/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:57.680218+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/vectibix/page-001.html",
+        "sha256": "abbc0b6d5426df3f7d780ea7c06fb662241adf6908140cc443782fc2207d108f"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-vectibix/page-001-fullpage.json",
+        "sha256": "e7e9264a3df58569a1839e71c77e8f5520b01149308282e4fa10334e02e176b7"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9914
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/vectibix/page-002.html",
+        "sha256": "6ebcad1567c0db0cb7d236ba03c762f75325d6a6e74ad56a040b24b3db2ab0a0"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-vectibix/page-002-fullpage.json",
+        "sha256": "cf2e15a78f2ea28be9f68b5e198386064e7fe6a4f6edf28081d18f590925d4e3"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/vectibix/page-003.html",
+        "sha256": "205ac3e301839d3b53d1ef6e318a773cdad4688d14ac0b77e928e0cf384e10f8"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-vectibix/page-003-fullpage.json",
+        "sha256": "2a24931aae0e208d36d228ded13a5be1fe8f704285be8ed2c9e208cccc9f4c55"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

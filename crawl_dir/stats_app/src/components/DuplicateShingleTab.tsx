@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { ReviewUpdateInput } from '../rawApi'
 import type { DuplicateCluster, RawAnalysisBundle, ShinglePair } from '../rawTypes'
+import { useAuth } from '../useAuth'
 
 interface Props {
   bundle: RawAnalysisBundle
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function DuplicateShingleTab({ bundle, rescanning, onRescan, onSaveReviews }: Props) {
+  const { can } = useAuth()
   const { params } = bundle.analysis
   const { duplicate_clusters, shingle_pairs, decisions } = bundle
 
@@ -20,6 +22,7 @@ export function DuplicateShingleTab({ bundle, rescanning, onRescan, onSaveReview
   const [relationFilter, setRelationFilter] = useState<string>('all')
   const [selectedPairId, setSelectedPairId] = useState<string | null>(shingle_pairs[0]?.pair_id ?? null)
   const [saving, setSaving] = useState(false)
+  const locked = saving || !can('review.write')
 
   const filteredPairs = useMemo(() => {
     return shingle_pairs.filter((p) => {
@@ -110,7 +113,7 @@ export function DuplicateShingleTab({ bundle, rescanning, onRescan, onSaveReview
         </div>
         <button
           type="button"
-          disabled={rescanning}
+          disabled={rescanning || !can('corpus.scan')}
           onClick={() => void onRescan({ shingle_k: shingleK, min_jaccard: minJaccard, min_containment: minContainment })}
           className="rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
         >
@@ -161,7 +164,7 @@ export function DuplicateShingleTab({ bundle, rescanning, onRescan, onSaveReview
                         </span>
                         <button
                           type="button"
-                          disabled={saving}
+                          disabled={locked}
                           onClick={() => void promoteCanonical(cl, m)}
                           className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium hover:bg-slate-100"
                         >
@@ -261,7 +264,7 @@ export function DuplicateShingleTab({ bundle, rescanning, onRescan, onSaveReview
                   <div className="flex gap-1.5">
                     <button
                       type="button"
-                      disabled={saving}
+                      disabled={locked}
                       onClick={() => void markPairDecision(activePair, 'dup_b_of_a')}
                       className="rounded bg-amber-600 px-2.5 py-1 font-semibold text-white"
                     >
@@ -269,7 +272,7 @@ export function DuplicateShingleTab({ bundle, rescanning, onRescan, onSaveReview
                     </button>
                     <button
                       type="button"
-                      disabled={saving}
+                      disabled={locked}
                       onClick={() => void markPairDecision(activePair, 'distinct_revision')}
                       className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white"
                     >

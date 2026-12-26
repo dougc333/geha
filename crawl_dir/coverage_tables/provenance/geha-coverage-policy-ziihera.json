@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-ziihera",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-ziihera/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "addb184326c16a940eeb8618808d120321f72d77a913ef7f2c2d497399a742ab"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-ziihera.json",
+    "sha256": "997e6d374fd8a151b2b7bf59e82459e53e956f9ac3f8c0af86e7f660865eaee3",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-ziihera/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:59.271207+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/ziihera/page-001.html",
+        "sha256": "c15ed1710e84ed7a39dcfdc73f652b44e1c4e37f57e088ed5f6b3563cd64cf30"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-ziihera/page-001-fullpage.json",
+        "sha256": "acd117276f007cc51ce678a7bc67844d05391bf05319695385f2a0350aa4b56a"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/ziihera/page-002.html",
+        "sha256": "87ca9e4326037deb7f9816743f4ceda05c8c9a41d5bf8d0f0b18878cd455b7ee"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-ziihera/page-002-fullpage.json",
+        "sha256": "977c7954591820738c810e838aad63da71a8c8ea516adc5f0dce6dfa1d348568"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9973
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/ziihera/page-003.html",
+        "sha256": "bad3dba1a6cd8512301052eb79bd3cb04451fe98d70c74584ebfe35108dc0865"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-ziihera/page-003-fullpage.json",
+        "sha256": "7e9b0984a30b48da1a11588b081a8c96e54e9c0e3c729c01b0fadc9512be74e3"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

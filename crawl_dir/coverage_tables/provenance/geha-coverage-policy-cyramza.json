@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-cyramza",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-cyramza/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "da4cabae9c1a1d5315fe46497435db9cad25e4194e16d2ac1c1e713757f256bf"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-cyramza.json",
+    "sha256": "b7136cef078e7a8849339e797606063c3374642d0c16e866825b785d92f8cc98",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-cyramza/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:38.682504+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/cyramza/page-001.html",
+        "sha256": "5b0f1c69cef476edb9361231aad9b52ba6c434517a475b37192a93f827a27f4e"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-cyramza/page-001-fullpage.json",
+        "sha256": "72ed37f554644ae0c37da8f51c21fb10c2f20c0f7ab0e21d222ba2c0dbf8f6cd"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/cyramza/page-002.html",
+        "sha256": "96516c77e0cd11575e273b36d76bb2c3dbcc094a8d306f0c3fb209526b424559"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-cyramza/page-002-fullpage.json",
+        "sha256": "757fd8c1c536ffd8a908b250f499ff5f52f587b2c1f3fe3b5ec2e79312674095"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/cyramza/page-003.html",
+        "sha256": "b1b4b3dee56fb0c447a79f49a21e77cbd7a9fc234e7302585c0fb1dddb5517da"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-cyramza/page-003-fullpage.json",
+        "sha256": "87d79aced5f0496aee404d9069691456f7ff7de9af72edcd33709f68ae7d5056"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

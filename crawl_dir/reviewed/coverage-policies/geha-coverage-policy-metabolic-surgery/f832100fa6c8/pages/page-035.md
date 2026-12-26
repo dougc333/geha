@@ -1,0 +1,17 @@
+Corporate Medical Policy
+
+laparoscopic Roux-en-Y gastric bypass. Any condition that precludes the safe administration of general anesthesia also contraindicates bariatric surgery (ASMBS, 2022).
+
+Bariatric Artery Embolization Bariatric artery embolization for weight loss remains unproven, as the evidence base is small and methodologically limited. Published human studies largely have small samples, variable techniques in terms of target vessels, and limited long-term follow-up. The safety profile is not fully characterized for an elective obesity indication with rare but serious complications. Larger, controlled datasets are needed to define the true incidence and risk modifiers.
+
+Reddy et al. (2020) conducted a single-center, sham-controlled, masked RCT to evaluate the efficacy of transcatheter bariatric embolization (TBE) for weight reduction in obesity. Participants were randomized to either the sham procedure (n = 20) or TBE targeting the left gastric artery (LGA) using embolic beads (n = 20). The primary efficacy end point was the difference in TBWL between the two groups at 6 months. All participants entered a lifestyle counseling program, and follow-up was completed by physicians who were masked to allocated therapy. At 6 months, the TBWL with TBE in the intention-to- treat (ITT) population was 7.4 kg compared with 3.0 kg with the sham procedure. The change in BMI at 6 months in the ITT population was -2.6 with TBE vs. -1.1 with sham. The TBE ITT population maintained the weight loss at 12 months. Participants in the sham group were unblinded at 6 months and permitted to cross over to TBE, and then only the initial group was followed up for 12 months. Limitations include the small sample size, single-center design, absence of a control group after 6 months, and possibility that the efficacy of TBE was related to participant participation in weight management counseling; it is unknown if TBE alone would have an impact on obesity without lifestyle counseling. Additionally, four participants withdrew consent after randomization, and another three withdrew consent prior to the 6- month visit. Furthermore, the clinical significance of the effect and its long-term sustainability and safety are unclear.
+
+Gastric Electrical Stimulator In this 2020 first-in-human (early feasibility), multicenter, phase 1, open, prospective cohort study (Paulus et al., 2020), the authors assessed the safety of Exilis™ gastric electrical stimulation. They also sought to investigate whether the settings can be adjusted for comfortable chronic use in class II or III obese individuals. Meal intake and gastric emptying and motility were also evaluated. In this study, 20 obese participants received an implanted Exilis system, and the amplitude was individually set during four amplitude titration visits. Participants underwent two blinded baseline test days [gastric electrical stimulator (GES) ON vs. OFF], after which long-term, monthly follow-up continued for up to 52 weeks. The results suggest that this device is safe and caused no participant discomfort. At baseline, food intake and satiety were not significantly different when the device was on or off, and significant weight loss occurred at week 26, with an EWL of 14% at 52 weeks. The authors concluded that the data were comparable to those from studies of participants on diet and/or exercise alone but disappointing when
+
+Metabolic Surgery
+
+Effective Date: January 1, 2027
+
+Next Review Date: September 1, 2027
+
+35

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-trodelvy",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-trodelvy/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "8a3d1f30fc2a85b4454e0cf5cd2166129c398c2ea33d2b0ba7fb2991735a57ad"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-trodelvy.json",
+    "sha256": "94bfb8a874f13948b532c5bee172d4f283eaf314891aa641acafaf9cd88e5cf5",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-trodelvy/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:57.149186+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/trodelvy/page-001.html",
+        "sha256": "56a9230972c8ea7a3b5f309b8f3fbd4c90489afd6d40976a622d170448c093c8"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-trodelvy/page-001-fullpage.json",
+        "sha256": "8a0c5de4f96651302f3ee6276372b57fffaabb2ad38b4fc4f0e92d922f0988ef"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/trodelvy/page-002.html",
+        "sha256": "7744507e5611de79b6bdbd97deb9c242165c8227e2f634d9ea08c2cfb5636d97"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-trodelvy/page-002-fullpage.json",
+        "sha256": "473c00daa45b0e52fd3f30b16aa9096bfd8a54e76f912f45c59d2e08825cfd59"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/trodelvy/page-003.html",
+        "sha256": "cce9016e509634eeb1ad524683d78dc3f0d88c005258613be5ee3604ed2d1254"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-trodelvy/page-003-fullpage.json",
+        "sha256": "0c47886125f71af185111d1be8a7ad392de4f10af3978eeca5e2c3f1303c63de"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

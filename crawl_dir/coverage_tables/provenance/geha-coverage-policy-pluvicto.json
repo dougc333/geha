@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-pluvicto",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-pluvicto/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "57f2381b37c3753dccf9ecaa58ae1d0915773f458fbd7c5f4041f21c28f6e8dd"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-pluvicto.json",
+    "sha256": "d29ef4a9cd59cb04d71bb2f08a57a9aeb31c5231e6fcd0f9813452bd3ea6a7ab",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-pluvicto/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": [
+      "WAIVED: table 1 (page 2): section 'Billing' != 'Billing codes'  [reviewed says 'Billing codes'; PDF heading is 'Billing']"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:51.126104+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/pluvicto/page-001.html",
+        "sha256": "c5803d3e91fcf4fd353fbd81e3b8124d88ecb91d1fa745cd142df315158cf979"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-pluvicto/page-001-fullpage.json",
+        "sha256": "999dd8bd19810261282a60c6ddd7339e29f3cab7175a2a8d5f6809fa46cb2d1e"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/pluvicto/page-002.html",
+        "sha256": "25b45f179528ef3aa9d900270853ff3048fe2aad1032e895f5fce152b8e589ea"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-pluvicto/page-002-fullpage.json",
+        "sha256": "7f73230a2270483ba9ed969d4e9c58cb962e725796efc45153d79a20e5822765"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/pluvicto/page-003.html",
+        "sha256": "e4c334e1d2fa72e1b4e6831df27db5961e182491591ea3616b417a87353761f3"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-pluvicto/page-003-fullpage.json",
+        "sha256": "57be973df86dee92b2646c424ee9b40b2d0dbcd878d28f4fead05ce77421c65d"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

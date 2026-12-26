@@ -1,0 +1,1700 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T17:49:17.063865+00:00",
+  "params": {
+    "workers": 4,
+    "shard_size": 20,
+    "shard_threshold": 41,
+    "sec_native_page": 0.35,
+    "sec_ocr_page": 4.5
+  },
+  "makespan": {
+    "naive_1pdf_per_job_sec": 822.7,
+    "lpt_sharded_dedup_sec": 792.5,
+    "speedup_ratio": 1.04,
+    "skipped_duplicate_pages": 68,
+    "ocr_pages_isolated": 342
+  },
+  "queues": [
+    {
+      "queue": "tq-skip-dup",
+      "harness": "also_in[] provenance pointer only ($0)",
+      "pdfs": [
+        {
+          "rel_path": "clinical_guidance/downloads.aap.org/HC/EN/adolescentvaccineschedule-a2847ee03f.pdf",
+          "pages": 1,
+          "reason": "exact_sha256_duplicate"
+        },
+        {
+          "rel_path": "clinical_guidance/downloads.aap.org/HC/EN/childvaccineschedule-ba809f04c2.pdf",
+          "pages": 1,
+          "reason": "exact_sha256_duplicate"
+        },
+        {
+          "rel_path": "coverage-policies/aa_source_not_consistent/geha-coverage-policy-infertility-services.pdf",
+          "pages": 50,
+          "reason": "exact_sha256_duplicate"
+        },
+        {
+          "rel_path": "coverage-policies/aa_source_not_consistent/geha-coverage-policy-intraosseous-radiofrequency-ablation-of-the-basivertebral-nerve.pdf",
+          "pages": 15,
+          "reason": "exact_sha256_duplicate"
+        },
+        {
+          "rel_path": "forms/bill-of-lading-boxed.pdf",
+          "pages": 1,
+          "reason": "exact_sha256_duplicate"
+        }
+      ],
+      "total_pages": 68,
+      "work_units": 0,
+      "est_cpu_sec": 0.0,
+      "pdf_count": 5
+    },
+    {
+      "queue": "tq-harness-coverage",
+      "harness": "coverage_tables/harness_fullpage.py ($0 native)",
+      "pdfs": [
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-bendamustine.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-bevacizumab.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-cyramza.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-erythropoietin-stimulating-agents.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-fruzaqla.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-gemcitabine.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-gnrh-analogues-in-prostate-cancer.pdf",
+          "pages": 5,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-imdelltra.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-infertility-services-20261231.pdf",
+          "pages": 50,
+          "shards": 3
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-intraosseous-radiofrequency-ablation-of-the-basivertebral-nerve-20261231.pdf",
+          "pages": 15,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-intravenous-immune-globulin.pdf",
+          "pages": 5,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-long-acting-gcsfs.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-lunsumio.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-metabolic-surgery.pdf",
+          "pages": 80,
+          "shards": 4
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-non-muscle-invasive-bladder-cancer.pdf",
+          "pages": 5,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-nplate.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-ojjaara-momelotinib.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-paclitaxel-protein-bound.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-pd-1pd-l1s.pdf",
+          "pages": 5,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-pemetrexed.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-pluvicto.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-provenge.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-rituximab.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-rytelo.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-short-acting-gcsfs.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-talvey.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-taxotere-docivyx.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-tecvayli.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-trastuzumab.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-trodelvy.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-vectibix.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-xgeva.pdf",
+          "pages": 5,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-ziihera.pdf",
+          "pages": 3,
+          "shards": 1
+        }
+      ],
+      "total_pages": 251,
+      "work_units": 38,
+      "est_cpu_sec": 87.8,
+      "pdf_count": 33
+    },
+    {
+      "queue": "tq-harness-form",
+      "harness": "harness_form ($0 fillable PDF extractor)",
+      "pdfs": [
+        {
+          "rel_path": "claims/geha-contraceptive-management-reimbursement-form.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "claims/geha-dental-claim-form.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "claims/geha-vision-claim-form.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "dental/fedvip/cdpluschgform.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "dental/fedvip/dental-coordination-of-benefits-form.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "dental/fedvip/geha-dentist-nomination-form.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms/geha-medicare-reimbursement-account-claims-form.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms_directory/dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/Resources/Publications/Forms/ODM06723fillx.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms_directory/dssmanuals.mo.gov/wp-content/uploads/2020/05/im-1sslsp.pdf",
+          "pages": 16,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms_directory/dssmanuals.mo.gov/wp-content/uploads/2020/09/IM-1SSL-Fillable-Secured-6-24-21.pdf",
+          "pages": 16,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms_directory/dssmanuals.mo.gov/wp-content/uploads/2021/06/IM-1ABDS_Spanish.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms_directory/hca.wa.gov/assets/free-or-low-cost/optical_providers_adult_medicaid.pdf",
+          "pages": 11,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms_directory/kynect.ky.gov/benefits/resource/1656714089000/SBE_Assert/Revised_KYState_MedicaidKCHIPQHPAppForFamily.pdf",
+          "pages": 16,
+          "shards": 1
+        },
+        {
+          "rel_path": "forms_directory/kynect.ky.gov/benefits/resource/1656714089000/SBE_Assert/Revised_KYState_MedicaidKCHIPQHPAppForOnePerson.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0005-GEHA-SP.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0005-GEHA.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0007-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0007-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0010-GEHA-DEN-SP.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0010-GEHA-DEN.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0010-GEHA-SP.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0010-GEHA.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0011-GEHA-SP.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0011-GEHA.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0018-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0018-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0021-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0021-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0022-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0022-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0023-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0023-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0024-GEHA-SP.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0024-GEHA.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0035-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0038-GEHA.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0043-GEHA.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0046-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0048-GEHA.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0050-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0065-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0065-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0086-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0086-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0087-GEHA-SP.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0087-GEHA.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0088-GEHA-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0088-GEHA.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0089-GEHA-SP.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0089-GEHA.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0107-GEHA-SP.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0107-GEHA.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0130-SP.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0130.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0133-SP.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0133.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "geha_misc/UMF0171.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-medical-benefits-guide.pdf",
+          "pages": 15,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-medical-benefits-guide.pdf",
+          "pages": 12,
+          "shards": 1
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/AHR_2025HWC_ExecutiveBrief_FINAL-Web.pdf",
+          "pages": 10,
+          "shards": 1
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/ahr_2025hwc_comprehensivereport_final-web.pdf",
+          "pages": 63,
+          "shards": 1
+        },
+        {
+          "rel_path": "prescriptions/geha-prescription-mail-service-order-form.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "prescriptions/geha-prescription-reimbursement-claim-form.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/kpmg.com/kpmg-us/content/dam/kpmg/pdf/2024/future-proofing-banking-enterprise-transformation-imperative.pdf",
+          "pages": 17,
+          "shards": 1
+        }
+      ],
+      "total_pages": 291,
+      "work_units": 64,
+      "est_cpu_sec": 101.9,
+      "pdf_count": 64
+    },
+    {
+      "queue": "tq-figure-specs",
+      "harness": "src/pipeline/figure_specs.py ($0 authored specs)",
+      "pdfs": [
+        {
+          "rel_path": "research/ey-limra-workforce-benefits-study-final-2025.pdf",
+          "pages": 16,
+          "shards": 1
+        }
+      ],
+      "total_pages": 16,
+      "work_units": 1,
+      "est_cpu_sec": 5.6,
+      "pdf_count": 1
+    },
+    {
+      "queue": "tq-sharded-large",
+      "harness": "cache/page-splits/ + process_document (20p LPT shards)",
+      "pdfs": [
+        {
+          "rel_path": "benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf",
+          "pages": 47,
+          "shards": 3
+        },
+        {
+          "rel_path": "dental/fedvip/2025-geha-dental-plan-brochure.pdf",
+          "pages": 54,
+          "shards": 3
+        },
+        {
+          "rel_path": "dental/fedvip/2026-geha-dental-plan-brochure.pdf",
+          "pages": 54,
+          "shards": 3
+        },
+        {
+          "rel_path": "dental/fedvip/2027-geha-dental-plan-brochure.pdf",
+          "pages": 59,
+          "shards": 3
+        },
+        {
+          "rel_path": "medical/fehb/2025-geha-fehb-elevate-plus-and-elevate-options-medical-plan-brochure.pdf",
+          "pages": 132,
+          "shards": 7
+        },
+        {
+          "rel_path": "medical/fehb/2025-geha-fehb-hdhp-plan-brochure.pdf",
+          "pages": 144,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/fehb/2025-geha-fehb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 149,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-elevate-plus-and-elevate-options-medical-plan-brochure.pdf",
+          "pages": 128,
+          "shards": 7
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-hdhp-plan-brochure.pdf",
+          "pages": 141,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 139,
+          "shards": 7
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-elevate-plus-and-elevate-options-medical-plan-brochure.pdf",
+          "pages": 125,
+          "shards": 7
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-hdhp-plan-brochure.pdf",
+          "pages": 142,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 138,
+          "shards": 7
+        },
+        {
+          "rel_path": "medical/pshb/2025-geha-pshb-elevate-plus-and-elevate-options-medical-plan-brochure.pdf",
+          "pages": 154,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/pshb/2025-geha-pshb-hdhp-plan-brochure.pdf",
+          "pages": 155,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/pshb/2025-geha-pshb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 165,
+          "shards": 9
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-hdhp-plan-brochure.pdf",
+          "pages": 151,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 149,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-hdhp-plan-brochure.pdf",
+          "pages": 149,
+          "shards": 8
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-standard-option-medical-plan-brochure.pdf",
+          "pages": 140,
+          "shards": 7
+        },
+        {
+          "rel_path": "policy/content.naic.org/sites/default/files/inline-files/PA%20white%20paper%2012.4.2025%20final.pdf",
+          "pages": 47,
+          "shards": 3
+        },
+        {
+          "rel_path": "policy/contenthub-aem.optumrx.com/content/dam/contenthub/onboarding/assets/Tenncare/Tenncare-PDL.pdf",
+          "pages": 77,
+          "shards": 4
+        },
+        {
+          "rel_path": "policy/es.medicare.gov/publications/10050-s-medicare-and-you.pdf",
+          "pages": 125,
+          "shards": 7
+        },
+        {
+          "rel_path": "policy/kyportal.medimpact.com/sites/default/files/2023-12/kentucky-medicaid-pa-criteria.pdf",
+          "pages": 288,
+          "shards": 15
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/app/uploads/allstatesummaries-ahr24.pdf",
+          "pages": 52,
+          "shards": 3
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/app/uploads/allstatesums-hwc2022.pdf",
+          "pages": 104,
+          "shards": 6
+        },
+        {
+          "rel_path": "research/familymedicine.uw.edu/rhrc/wp-content/uploads/sites/4/2024/10/RHRC_DBOCT2024_MAIN_Andrilla.pdf",
+          "pages": 85,
+          "shards": 5
+        },
+        {
+          "rel_path": "research/files.consumerfinance.gov/f/documents/201709_cfpb_financial-well-being-in-America.pdf",
+          "pages": 104,
+          "shards": 6
+        },
+        {
+          "rel_path": "research/icer.org/wp-content/uploads/2025/10/ICER_2025_Launch-Price-and-Access-Final-Report_For-Publication.pdf",
+          "pages": 114,
+          "shards": 6
+        }
+      ],
+      "total_pages": 3511,
+      "work_units": 190,
+      "est_cpu_sec": 1228.9,
+      "pdf_count": 29
+    },
+    {
+      "queue": "tq-fast-native",
+      "harness": "process_document.py (native Docling do_ocr=False)",
+      "pdfs": [
+        {
+          "rel_path": "appeals/geha-appeal-process-faq.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "appeals/no-surprises-act-notice.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "benefits_research/cri.georgetown.edu/wp-content/uploads/2025/12/CRI_WP_Rao_Burke_EmpBen_Dec2025.pdf",
+          "pages": 30,
+          "shards": 1
+        },
+        {
+          "rel_path": "benefits_research/filecache.mediaroom.com/mr5mr_adp/179080/ADP_Benefits_Survey_2026.pdf",
+          "pages": 11,
+          "shards": 1
+        },
+        {
+          "rel_path": "benefits_research/go.vivvi.com/hubfs/The-R.O.I.-of-Caregiving-Benefits_WhitePaper_Vivvi_The-Fifth-Trimester_2024.pdf",
+          "pages": 13,
+          "shards": 1
+        },
+        {
+          "rel_path": "benefits_research/healthactioncouncil.org/media/1hcai1ig/2024_white_paper.pdf",
+          "pages": 8,
+          "shards": 1
+        },
+        {
+          "rel_path": "benefits_research/healthactioncouncil.org/media/vjrdbigx/2026-hac-white-paper.pdf",
+          "pages": 13,
+          "shards": 1
+        },
+        {
+          "rel_path": "benefits_research/iwpr.org/wp-content/uploads/2022/03/The-Pandemic-Effect_Survey-Brief_FINAL.pdf",
+          "pages": 9,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/ag.ny.gov/sites/default/files/advancedirectives.pdf",
+          "pages": 30,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/diabetes.org/sites/default/files/2023-09/EyeHealth_Resource_Annual-Exam_rev-1.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/diabetes.org/sites/default/files/2023-09/EyeHealth_Resource_Dry-Eye_rev-1.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/diabetes.org/sites/default/files/2023-09/EyeHealth_Resources_Retinopathy_rev-1.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/downloads.aap.org/AAP/PDF/AAP-Immunization-Schedule.pdf",
+          "pages": 19,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/downloads.aap.org/AAP/PDF/CoE_one_pager_with_disclaimer.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/downloads.aap.org/HC/EN/adolescentvaccineschedule-64b2b94747.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "clinical_guidance/downloads.aap.org/HC/EN/childvaccineschedule-b9e6819157.pdf",
+          "pages": 1,
+          "shards": 1
+        },
+        {
+          "rel_path": "coverage-policies/aa_source_not_consistent/geha-medical-necessity-review-criteria.pdf",
+          "pages": 3,
+          "shards": 1
+        },
+        {
+          "rel_path": "dental/fedvip/2026-geha-dental-benefits-guide.pdf",
+          "pages": 9,
+          "shards": 1
+        },
+        {
+          "rel_path": "dental/fedvip/2027-geha-dental-benefits-guide.pdf",
+          "pages": 9,
+          "shards": 1
+        },
+        {
+          "rel_path": "dental/fedvip/cdplusplanbrochure.pdf",
+          "pages": 32,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/advance-care-planning.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-elevate-plus-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-elevate-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-hdhp-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-high-option-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-medical-benefits-guide.pdf",
+          "pages": 16,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-standard-option-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-medicare-benefits-guide.pdf",
+          "pages": 14,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-elevate-plus-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-elevate-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-hdhp-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-high-option-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-standard-option-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-medicare-benefits-guide.pdf",
+          "pages": 12,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/member-rights-responsibilities.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-hdhp-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-high-option-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-medicare-benefits-guide.pdf",
+          "pages": 14,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-standard-option-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-hdhp-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-medical-benefits-guide.pdf",
+          "pages": 10,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-medicare-benefits-guide.pdf",
+          "pages": 11,
+          "shards": 1
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-standard-option-summary-of-benefits-and-coverage.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "policy/ahiporg-production.s3.amazonaws.com/documents/AHIP_HealthCareDollar.pdf",
+          "pages": 4,
+          "shards": 1
+        },
+        {
+          "rel_path": "population_health/acl.gov/sites/default/files/Profile%20of%20OA/2021%20Profile%20of%20OA/2021ProfileOlderAmericans_508.pdf",
+          "pages": 20,
+          "shards": 1
+        },
+        {
+          "rel_path": "population_health/acl.gov/sites/default/files/aging%20and%20Disability%20In%20America/2020Profileolderamericans.final_.pdf",
+          "pages": 21,
+          "shards": 1
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/AHR_2025Senior_ExecutiveBrief_FINAL-Web.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/acewebcontent.azureedge.net/August2018/ACE_PickleballStudy.pdf",
+          "pages": 2,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/aspe.hhs.gov/sites/default/files/documents/485edf2a2d4870f88a456df61c8ff471/prescription-drug-affordability.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/bhw.hrsa.gov/sites/default/files/bureau-health-workforce/data-research/Behavioral-Health-Workforce-Brief-2025.pdf",
+          "pages": 21,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/brand.amia.org/m/3756a1d9ddf0ea58/original/PowerPoint-Presentation.pdf",
+          "pages": 8,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/content.naic.org/sites/default/files/why-do-small-firms-offer-health-insurance-in-spite-of-the-employer-mandate-exemption-jir-2022-06.pdf",
+          "pages": 22,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/ecommunication.thinkbrg.com/22/2684/uploads/comparing-ma-payments-to-ffs-spending-during-risk-model-transitions.pdf",
+          "pages": 5,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/familyequality.org/wp-content/uploads/2019/02/LGBTQ-Family-Building-Study_Jan2019-1.pdf",
+          "pages": 7,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/hcup-us.ahrq.gov/reports/statbriefs/sb311-ED-visit-costs-2021.pdf",
+          "pages": 12,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/healthcostinstitute.org/wp-content/uploads/images/pdfs/HCCI_2022_Health_Care_Cost_and_Utilization_Report.pdf",
+          "pages": 25,
+          "shards": 1
+        },
+        {
+          "rel_path": "research/healthlaw.org/wp-content/uploads/2024/01/2024-01-22-BixbyNHeLP-Cost-Benefit-Analysis-of-Doula-Care.pdf",
+          "pages": 16,
+          "shards": 1
+        },
+        {
+          "rel_path": "vision/geha-vision-plan-brochure.pdf",
+          "pages": 22,
+          "shards": 1
+        }
+      ],
+      "total_pages": 589,
+      "work_units": 58,
+      "est_cpu_sec": 206.1,
+      "pdf_count": 58
+    },
+    {
+      "queue": "tq-ocr-visual",
+      "harness": "1-time 150/300-DPI Vision LLM spec compiler (flagged pages only)",
+      "pdfs": [
+        {
+          "rel_path": "benefits_research/filecache.mediaroom.com/mr5mr_adp/179080/ADP_Benefits_Survey_2026.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            1,
+            5,
+            14
+          ]
+        },
+        {
+          "rel_path": "benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf",
+          "pages": 179,
+          "ocr_page_numbers": [
+            1,
+            3,
+            10,
+            11,
+            12,
+            13,
+            15,
+            17,
+            18,
+            19,
+            20,
+            23,
+            26,
+            28,
+            29,
+            31,
+            36,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            79,
+            80,
+            81,
+            82,
+            84,
+            85,
+            86,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            107,
+            108,
+            109,
+            110,
+            111,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            127,
+            128,
+            129,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            140,
+            141,
+            142,
+            144,
+            145,
+            146,
+            147,
+            148,
+            150,
+            151,
+            152,
+            154,
+            156,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            194,
+            195,
+            196,
+            197,
+            198,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            214,
+            215,
+            216,
+            218,
+            219,
+            220,
+            222,
+            223,
+            224,
+            225
+          ]
+        },
+        {
+          "rel_path": "benefits_research/go.vivvi.com/hubfs/The-R.O.I.-of-Caregiving-Benefits_WhitePaper_Vivvi_The-Fifth-Trimester_2024.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "clinical_guidance/ag.ny.gov/sites/default/files/advancedirectives.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            1,
+            2,
+            4,
+            34
+          ]
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-datroway.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "rel_path": "coverage-policies/geha-coverage-policy-elrexfio.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "rel_path": "dental/fedvip/2025-geha-dental-plan-brochure.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            52,
+            53
+          ]
+        },
+        {
+          "rel_path": "dental/fedvip/2026-geha-dental-benefits-guide.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "rel_path": "dental/fedvip/2026-geha-dental-plan-brochure.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            52,
+            53
+          ]
+        },
+        {
+          "rel_path": "dental/fedvip/2027-geha-dental-benefits-guide.pdf",
+          "pages": 7,
+          "ocr_page_numbers": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            13,
+            14
+          ]
+        },
+        {
+          "rel_path": "dental/fedvip/2027-geha-dental-plan-brochure.pdf",
+          "pages": 5,
+          "ocr_page_numbers": [
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        },
+        {
+          "rel_path": "forms/2rows.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "forms/bill-of-lading-annotated.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "forms/bill-of-lading.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "forms/bill_of_lading_alt_2.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "medical/advance-care-planning.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            1,
+            3
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2025-geha-fehb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            149,
+            150,
+            151
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-elevate-plus-and-elevate-options-medical-plan-brochure.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            128,
+            129,
+            130,
+            131
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-hdhp-plan-brochure.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            141,
+            142,
+            143
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            139
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-fehb-medical-benefits-guide.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            1,
+            4,
+            16,
+            18
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2026-geha-medicare-benefits-guide.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            1,
+            11
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-elevate-plus-and-elevate-options-medical-plan-brochure.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            125,
+            126,
+            127
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-hdhp-plan-brochure.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            142,
+            143
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            138,
+            139
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-fehb-medical-benefits-guide.pdf",
+          "pages": 5,
+          "ocr_page_numbers": [
+            1,
+            3,
+            4,
+            16,
+            18
+          ]
+        },
+        {
+          "rel_path": "medical/fehb/2027-geha-medicare-benefits-guide.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            1,
+            3,
+            4,
+            12
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2025-geha-pshb-elevate-plus-and-elevate-options-medical-plan-brochure.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            154,
+            155
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2025-geha-pshb-hdhp-plan-brochure.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            155
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2025-geha-pshb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            165,
+            166,
+            167
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-hdhp-plan-brochure.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            151
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-high-and-standard-options-medical-plan-brochure.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            149,
+            150,
+            151
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-medical-benefits-guide.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            1,
+            4,
+            12,
+            14
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2026-geha-pshb-medicare-benefits-guide.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            1,
+            11
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-hdhp-plan-brochure.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            149,
+            150,
+            151
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-medical-benefits-guide.pdf",
+          "pages": 6,
+          "ocr_page_numbers": [
+            1,
+            3,
+            4,
+            10,
+            13,
+            14
+          ]
+        },
+        {
+          "rel_path": "medical/pshb/2027-geha-pshb-medicare-benefits-guide.pdf",
+          "pages": 5,
+          "ocr_page_numbers": [
+            1,
+            3,
+            4,
+            11,
+            12
+          ]
+        },
+        {
+          "rel_path": "policy/ahiporg-production.s3.amazonaws.com/documents/AHIP_HealthCareDollar.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "policy/es.medicare.gov/publications/10050-s-medicare-and-you.pdf",
+          "pages": 3,
+          "ocr_page_numbers": [
+            60,
+            118,
+            127
+          ]
+        },
+        {
+          "rel_path": "policy/kyportal.medimpact.com/sites/default/files/2023-12/kentucky-medicaid-pa-criteria.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            1,
+            290
+          ]
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/AHR_2025HWC_ExecutiveBrief_FINAL-Web.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/AHR_2025Senior_ExecutiveBrief_FINAL-Web.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "population_health/assets.americashealthrankings.org/ahr_2025hwc_comprehensivereport_final-web.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "research/acewebcontent.azureedge.net/August2018/ACE_PickleballStudy.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            1,
+            3
+          ]
+        },
+        {
+          "rel_path": "research/content.naic.org/sites/default/files/why-do-small-firms-offer-health-insurance-in-spite-of-the-employer-mandate-exemption-jir-2022-06.pdf",
+          "pages": 2,
+          "ocr_page_numbers": [
+            1,
+            24
+          ]
+        },
+        {
+          "rel_path": "research/ecommunication.thinkbrg.com/22/2684/uploads/comparing-ma-payments-to-ffs-spending-during-risk-model-transitions.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "research/ey-limra-workforce-benefits-study-final-2025.pdf",
+          "pages": 13,
+          "ocr_page_numbers": [
+            1,
+            2,
+            6,
+            7,
+            8,
+            12,
+            13,
+            16,
+            19,
+            20,
+            25,
+            27,
+            28
+          ]
+        },
+        {
+          "rel_path": "research/familyequality.org/wp-content/uploads/2019/02/LGBTQ-Family-Building-Study_Jan2019-1.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            1
+          ]
+        },
+        {
+          "rel_path": "research/files.consumerfinance.gov/f/documents/201709_cfpb_financial-well-being-in-America.pdf",
+          "pages": 8,
+          "ocr_page_numbers": [
+            1,
+            32,
+            38,
+            42,
+            43,
+            50,
+            56,
+            63
+          ]
+        },
+        {
+          "rel_path": "research/hcup-us.ahrq.gov/reports/statbriefs/sb311-ED-visit-costs-2021.pdf",
+          "pages": 1,
+          "ocr_page_numbers": [
+            2
+          ]
+        },
+        {
+          "rel_path": "research/healthcostinstitute.org/wp-content/uploads/images/pdfs/HCCI_2022_Health_Care_Cost_and_Utilization_Report.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            1,
+            8,
+            10,
+            27
+          ]
+        },
+        {
+          "rel_path": "research/icer.org/wp-content/uploads/2025/10/ICER_2025_Launch-Price-and-Access-Final-Report_For-Publication.pdf",
+          "pages": 4,
+          "ocr_page_numbers": [
+            1,
+            25,
+            72,
+            76
+          ]
+        },
+        {
+          "rel_path": "research/kpmg.com/kpmg-us/content/dam/kpmg/pdf/2024/future-proofing-banking-enterprise-transformation-imperative.pdf",
+          "pages": 15,
+          "ocr_page_numbers": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            10,
+            11,
+            17,
+            20,
+            24,
+            26,
+            27,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "total_pages": 342,
+      "work_units": 342,
+      "est_cpu_sec": 1539.0,
+      "pdf_count": 53
+    }
+  ]
+}

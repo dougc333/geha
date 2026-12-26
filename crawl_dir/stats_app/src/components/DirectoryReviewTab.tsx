@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { ReviewUpdateInput } from '../rawApi'
 import type { RawAnalysisBundle, ReviewStatus } from '../rawTypes'
+import { useAuth } from '../useAuth'
 
 interface Props {
   bundle: RawAnalysisBundle
@@ -36,6 +37,7 @@ export function DirectoryReviewTab({ bundle, onSaveReviews }: Props) {
   const [draftSource, setDraftSource] = useState('')
   const [draftNote, setDraftNote] = useState('')
   const [saving, setSaving] = useState(false)
+  const locked = !useAuth().can('review.write') || saving
 
   const visibleFiles = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -202,7 +204,7 @@ export function DirectoryReviewTab({ bundle, onSaveReviews }: Props) {
             <span className="font-semibold text-sky-900">{selectedRels.size} selected:</span>
             <button
               type="button"
-              disabled={saving}
+              disabled={locked}
               onClick={() => applyBulk('keep_canonical')}
               className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white"
             >
@@ -210,7 +212,7 @@ export function DirectoryReviewTab({ bundle, onSaveReviews }: Props) {
             </button>
             <button
               type="button"
-              disabled={saving}
+              disabled={locked}
               onClick={() => applyBulk('duplicate_skip')}
               className="rounded bg-amber-600 px-2.5 py-1 font-semibold text-white"
             >
@@ -218,7 +220,7 @@ export function DirectoryReviewTab({ bundle, onSaveReviews }: Props) {
             </button>
             <button
               type="button"
-              disabled={saving}
+              disabled={locked}
               onClick={() => applyBulk('needs_redownload')}
               className="rounded bg-rose-600 px-2.5 py-1 font-semibold text-white"
             >
@@ -298,7 +300,7 @@ export function DirectoryReviewTab({ bundle, onSaveReviews }: Props) {
                     <td className="px-3 py-2">
                       <select
                         value={curStatus}
-                        disabled={saving}
+                        disabled={locked}
                         onChange={(e) =>
                           void onSaveReviews([{ rel_path: f.rel_path, status: e.target.value as ReviewStatus }])
                         }
@@ -352,7 +354,7 @@ export function DirectoryReviewTab({ bundle, onSaveReviews }: Props) {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  disabled={saving}
+                  disabled={locked}
                   onClick={saveEditor}
                   className="rounded bg-sky-600 px-3 py-1 font-semibold text-white"
                 >

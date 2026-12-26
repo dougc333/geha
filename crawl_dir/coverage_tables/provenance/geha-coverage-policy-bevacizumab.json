@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-bevacizumab",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-bevacizumab/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "de7ee4bfdb1832b904a48657dc69ca957695690a30e349d8ffe001667a196cad"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-bevacizumab.json",
+    "sha256": "642b705900ac9fb692e6259b1ac580a19d71a762548ef076bf0e2ccf37568aaa",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-bevacizumab/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": [
+      "WAIVED: table 1 (page 1): section 'Bevacizumab and Zaltrap: Alymsys, Avastin, Avzivi, Jobvene, Mvasi, Vegzelma, Zirabev, Zaltrap' != 'Bevacizumab and Zaltrap:'  [reviewed section is a truncated title; PDF title wraps onto a second line]"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:38.158410+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/bevacizumab/page-001.html",
+        "sha256": "16e2245dabdb4ff03dbe55b2161dc25ea596f962dfc293dd1c00c2f39e5a2691"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-bevacizumab/page-001-fullpage.json",
+        "sha256": "92b619dacd3b0cd39feb42fe367f6d5743fe995e36df8aaedd4499653267e3ed"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.933
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/bevacizumab/page-002.html",
+        "sha256": "777e7cf6930782034acc683ed22e277f8703350a4713ec27d8e43378bdc959fa"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-bevacizumab/page-002-fullpage.json",
+        "sha256": "1c75ffd112a7e09a439d0044e847171b719f08c898dbfb1f8a015376e0d29982"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/bevacizumab/page-003.html",
+        "sha256": "513eb13a3e1dff63b02ca272fe2000fc6d28224d59b0971348fc982e39814e4c"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-bevacizumab/page-003-fullpage.json",
+        "sha256": "ab53301db53fd44aad939993c6bbbe0f029df62f2aea8960054b1a5650df87e3"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 4,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/bevacizumab/page-004.html",
+        "sha256": "b4fa90ebaaf4a9f80e25e8755b7b0998f483965dd543f430f41e42ae0166ab22"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-bevacizumab/page-004-fullpage.json",
+        "sha256": "27e9fde7921844bef82bfbfa86e078c00eb7cabac636ef6dba8bc4f9349af8c8"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

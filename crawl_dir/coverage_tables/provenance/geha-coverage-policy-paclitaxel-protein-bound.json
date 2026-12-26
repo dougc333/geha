@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-paclitaxel-protein-bound",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-paclitaxel-protein-bound/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "63ff0dde7e121ceab88d2ff7ffedf9da0d08a3c6b6ac63787bc1b2b3ecc73574"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-paclitaxel-protein-bound.json",
+    "sha256": "e13672a640315db0c2f9e196c44fb0e06446e04afe8161c1b60f07a8adc3b2ad",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-paclitaxel-protein-bound/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:48.522971+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/paclitaxel-protein-bound/page-001.html",
+        "sha256": "1fddf31a7136c1b920ce2aacf5916d70a13377e74d5652f42ac0305f7d6babe8"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-paclitaxel-protein-bound/page-001-fullpage.json",
+        "sha256": "5f20a8d4c11ddcc303a1fcd18ed19709cadda8c9b2841bb12f1b59da9cf9e9bf"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9776
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/paclitaxel-protein-bound/page-002.html",
+        "sha256": "49e618c6e8d5eeee6389337ab0c113f99dd36e9664a0067a91d26ec487c5fdca"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-paclitaxel-protein-bound/page-002-fullpage.json",
+        "sha256": "e5a69732526fb5b9be820e1f2e3e237d36f9410b271dd4894ea773e90c03b3ca"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9972
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/paclitaxel-protein-bound/page-003.html",
+        "sha256": "e99f47dcb4c0873ab70190dc91a1b92df4b847c08c4f50b7c60a13de44f0cb9b"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-paclitaxel-protein-bound/page-003-fullpage.json",
+        "sha256": "095c3fdeecdd8f104f686bfd51f5b4e16d587d6c8cfc8d97c7b2f80f64704758"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

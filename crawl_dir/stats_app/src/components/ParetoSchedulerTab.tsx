@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { recomputeSchedule } from '../rawApi'
+import { useAuth } from '../useAuth'
 import type { IngestionSchedule, RawAnalysisBundle } from '../rawTypes'
 
 interface Props {
@@ -17,6 +18,7 @@ export function ParetoSchedulerTab({ bundle, onScheduleUpdated }: Props) {
   const [secNative, setSecNative] = useState(schedule.params.sec_native_page)
   const [secOcr, setSecOcr] = useState(schedule.params.sec_ocr_page)
   const [busy, setBusy] = useState(false)
+  const canScan = useAuth().can('corpus.scan')
 
   const top20 = pareto.shares.top_20pct
   const top10 = pareto.shares.top_10pct
@@ -215,7 +217,7 @@ export function ParetoSchedulerTab({ bundle, onScheduleUpdated }: Props) {
             <button
               type="button"
               onClick={handleRecalc}
-              disabled={busy}
+              disabled={busy || !canScan}
               className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
             >
               {busy ? 'Scheduling…' : 'Recalculate Schedule'}

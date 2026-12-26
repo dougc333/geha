@@ -12,7 +12,8 @@ import json
 import math
 import re
 import statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -580,6 +581,130 @@ def build_ingestion_schedule(
 # --------------------------------------------------------------------------- main 5-tier scanner
 
 
+def _directory_summary(pdf_files: list[dict[str, Any]], non_pdf_files: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    dir_map: dict[str, dict[str, Any]] = {}
+    for f in pdf_files:
+        fam = f["family"]
+        d = dir_map.setdefault(
+            fam,
+            {
+                "directory": fam,
+                "pdf_count": 0,
+                "non_pdf_count": 0,
+                "total_pages": 0,
+                "total_bytes": 0,
+                "unique_sha256": set(),
+                "exact_dup_files": 0,
+                "ocr_pdfs": 0,
+                "ocr_pages": 0,
+                "curated_verified": 0,
+                "untracked_downloads": 0,
+            },
+        )
+        d["pdf_count"] += 1
+        d["total_pages"] += f["page_count"]
+        d["total_bytes"] += f["byte_size"]
+        d["unique_sha256"].add(f["sha256"])
+        if f["is_exact_dup_non_canonical"]:
+            d["exact_dup_files"] += 1
+        if f["ocr_pages"]:
+            d["ocr_pdfs"] += 1
+            d["ocr_pages"] += len(f["ocr_pages"])
+        if f["download_status"] == "curated_verified":
+            d["curated_verified"] += 1
+        elif f["download_status"] in ("untracked_download", "duplicate_download"):
+            d["untracked_downloads"] += 1
+
+    for nf in non_pdf_files:
+        fam = nf["family"]
+        d = dir_map.setdefault(
+            fam,
+            {
+                "directory": fam,
+                "pdf_count": 0,
+                "non_pdf_count": 0,
+                "total_pages": 0,
+                "total_bytes": 0,
+                "unique_sha256": set(),
+                "exact_dup_files": 0,
+                "ocr_pdfs": 0,
+                "ocr_pages": 0,
+                "curated_verified": 0,
+                "untracked_downloads": 0,
+            },
+        )
+        d["non_pdf_count"] += 1
+
+    directories = []
+    for d in sorted(dir_map.values(), key=lambda x: -x["total_pages"]):
+        directories.append({**d, "unique_sha256": len(d["unique_sha256"])})
+    return directories
+
+
+def _summary(
+    pdf_files: list[dict[str, Any]],
+    non_pdf_files: list[dict[str, Any]],
+    duplicate_clusters: list[dict[str, Any]],
+    shingle_pairs: list[dict[str, Any]],
+    pareto: dict[str, Any],
+    failed_downloads: list[dict[str, Any]],
+) -> dict[str, Any]:
+    return {
+        "total_pdfs": len(pdf_files),
+        "unique_sha256": len({f["sha256"] for f in pdf_files}),
+        "exact_dup_groups": sum(1 for c in duplicate_clusters if c["tier"] == "tier1_exact_sha256"),
+        "extra_exact_dup_files": sum(1 for f in pdf_files if f["is_exact_dup_non_canonical"]),
+        "canonical_text_dup_groups": sum(1 for c in duplicate_clusters if c["tier"] == "tier2_canonical_text"),
+        "shingle_near_dup_pairs": len(shingle_pairs),
+        "material_diff_pairs": sum(1 for p in shingle_pairs if p["material_diff_warning"]),
+        "total_pages": pareto["total_pages"],
+        "ocr_pdfs": sum(1 for f in pdf_files if f["ocr_pages"]),
+        "ocr_pages": sum(len(f["ocr_pages"]) for f in pdf_files),
+        "non_pdf_artifacts": len(non_pdf_files),
+        "failed_catalog_downloads": len(failed_downloads),
+    }
+
+
+def without_hidden(bundle: dict[str, Any], hidden: Callable[[str], bool]) -> dict[str, Any]:
+    """The analysis as if the hidden files weren't in raw/, with every total worked out again."""
+    analysis, audit = bundle["analysis"], bundle["download_audit"]
+    files = [dict(f) for f in analysis["files"] if not hidden(f["rel_path"])]
+    others = [f for f in analysis["non_pdf_files"] if not hidden(f["rel_path"])]
+    by_path = {f["rel_path"]: f for f in files}
+    clusters = []
+    for cluster in bundle["duplicate_clusters"]:
+        members = [path for path in cluster["members"] if path in by_path]
+        canonical = cluster["canonical"] if cluster["canonical"] in members else members[0] if members else ""
+        if canonical and cluster["tier"] == "tier1_exact_sha256":
+            by_path[canonical]["is_exact_dup_non_canonical"] = False
+        if len(members) > 1:
+            extra = [by_path[path] for path in members if path != canonical]
+            clusters.append({
+                **cluster, "canonical": canonical, "members": members, "member_count": len(members),
+                "wasted_bytes": sum(f["byte_size"] for f in extra), "wasted_pages": sum(f["page_count"] for f in extra),
+            })
+        elif members and cluster["tier"] == "tier1_exact_sha256":
+            by_path[canonical]["exact_dup_group_id"] = None
+    pairs = [p for p in bundle["shingle_pairs"] if p["file_a"] in by_path and p["file_b"] in by_path]
+    decisions = {path: decision for path, decision in bundle["decisions"].items() if not hidden(path)}
+    failed = [item for item in audit["failed_catalog_downloads"] if not hidden(str(item.get("relative_path", "")))]
+    pareto = _compute_pareto_zipf(files)
+    return {
+        "analysis": {
+            **analysis, "summary": _summary(files, others, clusters, pairs, pareto, failed), "pareto": pareto,
+            "directories": _directory_summary(files, others), "files": files, "non_pdf_files": others,
+        },
+        "duplicate_clusters": clusters,
+        "shingle_pairs": pairs,
+        "download_audit": {
+            **audit, "failed_catalog_downloads": failed, "non_pdf_artifacts": others,
+            "status_counts": dict(Counter(f["download_status"] for f in files)),
+        },
+        "schedule": build_ingestion_schedule(files, decisions, **bundle["schedule"].get("params", {})),
+        "decisions": decisions,
+    }
+
+
 def run_raw_corpus_analysis(
     crawl_dir: Path,
     reports_dir: Path,
@@ -917,64 +1042,7 @@ def run_raw_corpus_analysis(
 
     shingle_pairs.sort(key=lambda p: (-max(p["jaccard"], p["containment"]), p["pair_id"]))
 
-    # Directory summary tree
-    dir_map: dict[str, dict[str, Any]] = {}
-    for f in pdf_files:
-        fam = f["family"]
-        d = dir_map.setdefault(
-            fam,
-            {
-                "directory": fam,
-                "pdf_count": 0,
-                "non_pdf_count": 0,
-                "total_pages": 0,
-                "total_bytes": 0,
-                "unique_sha256": set(),
-                "exact_dup_files": 0,
-                "ocr_pdfs": 0,
-                "ocr_pages": 0,
-                "curated_verified": 0,
-                "untracked_downloads": 0,
-            },
-        )
-        d["pdf_count"] += 1
-        d["total_pages"] += f["page_count"]
-        d["total_bytes"] += f["byte_size"]
-        d["unique_sha256"].add(f["sha256"])
-        if f["is_exact_dup_non_canonical"]:
-            d["exact_dup_files"] += 1
-        if f["ocr_pages"]:
-            d["ocr_pdfs"] += 1
-            d["ocr_pages"] += len(f["ocr_pages"])
-        if f["download_status"] == "curated_verified":
-            d["curated_verified"] += 1
-        elif f["download_status"] in ("untracked_download", "duplicate_download"):
-            d["untracked_downloads"] += 1
-
-    for nf in non_pdf_files:
-        fam = nf["family"]
-        d = dir_map.setdefault(
-            fam,
-            {
-                "directory": fam,
-                "pdf_count": 0,
-                "non_pdf_count": 0,
-                "total_pages": 0,
-                "total_bytes": 0,
-                "unique_sha256": set(),
-                "exact_dup_files": 0,
-                "ocr_pdfs": 0,
-                "ocr_pages": 0,
-                "curated_verified": 0,
-                "untracked_downloads": 0,
-            },
-        )
-        d["non_pdf_count"] += 1
-
-    directories = []
-    for d in sorted(dir_map.values(), key=lambda x: -x["total_pages"]):
-        directories.append({**d, "unique_sha256": len(d["unique_sha256"])})
-
+    directories = _directory_summary(pdf_files, non_pdf_files)
     pareto = _compute_pareto_zipf(pdf_files)
     schedule = build_ingestion_schedule(pdf_files, decisions)
 
@@ -999,20 +1067,9 @@ def run_raw_corpus_analysis(
             "min_containment": min_containment,
             "tlsh_available": _tlsh is not None,
         },
-        "summary": {
-            "total_pdfs": len(pdf_files),
-            "unique_sha256": len(sha_groups),
-            "exact_dup_groups": sum(1 for c in duplicate_clusters if c["tier"] == "tier1_exact_sha256"),
-            "extra_exact_dup_files": sum(1 for f in pdf_files if f["is_exact_dup_non_canonical"]),
-            "canonical_text_dup_groups": sum(1 for c in duplicate_clusters if c["tier"] == "tier2_canonical_text"),
-            "shingle_near_dup_pairs": len(shingle_pairs),
-            "material_diff_pairs": sum(1 for p in shingle_pairs if p["material_diff_warning"]),
-            "total_pages": pareto["total_pages"],
-            "ocr_pdfs": sum(1 for f in pdf_files if f["ocr_pages"]),
-            "ocr_pages": sum(len(f["ocr_pages"]) for f in pdf_files),
-            "non_pdf_artifacts": len(non_pdf_files),
-            "failed_catalog_downloads": len(manifests["catalog_failed"]),
-        },
+        "summary": _summary(
+            pdf_files, non_pdf_files, duplicate_clusters, shingle_pairs, pareto, manifests["catalog_failed"]
+        ),
         "pareto": pareto,
         "directories": directories,
         "files": pdf_files,

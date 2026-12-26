@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-provenge",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-provenge/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "f3a989c1b299ffe36523ee3e4a6bb1eec2bd9a3175da5d22e21ee712df89aa2e"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-provenge.json",
+    "sha256": "676e94b47c3819d5995b93e0090bb68dde38958101e998de39aad86b1fa9dc26",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-provenge/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:51.629475+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/provenge/page-001.html",
+        "sha256": "1497db6772cf07671dc2d4a6823c932cc29880ea19a6f3730741675a2014cc31"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-provenge/page-001-fullpage.json",
+        "sha256": "741391a16bab3a502f0a904502c9ea6e21b0de7fc2c2a0fc78a0213bf645508c"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/provenge/page-002.html",
+        "sha256": "e7a85d04d923a11614b058b0255695db95dca8091386786ba3fc9648191c7f33"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-provenge/page-002-fullpage.json",
+        "sha256": "48b7bad58d72391d7ac7eba6801d3667369a69bc929f22af2c0688600690aa2f"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/provenge/page-003.html",
+        "sha256": "25613c6fff5098795772db44756edbd705fc1734e622700f378a8bd95d3dbeaa"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-provenge/page-003-fullpage.json",
+        "sha256": "ef6d1ad9debf182f538d13a2fd8f26f11bfb15fa30c9b8e0718e68c349751d42"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

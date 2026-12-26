@@ -1,6 +1,6 @@
 # Minimal document graph example
 
-All values are **synthetic teaching data**, not findings from Georgetown, EY,
+All values are **synthetic**, not findings from Georgetown, EY,
 or any other real report. The example uses only Python's standard library.
 
 ```bash

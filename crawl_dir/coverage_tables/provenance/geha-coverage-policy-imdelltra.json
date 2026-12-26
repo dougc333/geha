@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-imdelltra",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-imdelltra/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "f7a62181bd66064b235c73a6966a50a93b7b62313fd2fee58f817d6226b0d5b2"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-imdelltra.json",
+    "sha256": "b79d92cad2becb6343c87eb3fd9be469a1225ac94b7c9be88b4cb435294fd78c",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-imdelltra/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:42.924797+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/imdelltra/page-001.html",
+        "sha256": "ac0534a68111bf0ff1239d8c99c26f2260403c954e429c7146b995d24bee6094"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-imdelltra/page-001-fullpage.json",
+        "sha256": "9da2d0536683f40816273cd3190e2bd1db5ae7b0102816ffe78f08bbfb2cd276"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/imdelltra/page-002.html",
+        "sha256": "28338435d8a10cc20c30c26f58a16d4ed39631cad7689f1cfbace182650f41d9"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-imdelltra/page-002-fullpage.json",
+        "sha256": "9db77df4d2d0eea8235cf928503d28192937cf26e5e16db5cecc44374a25e47c"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/imdelltra/page-003.html",
+        "sha256": "7fd28bdfe610b7d59162f0fe9679e4dc9dc7a3fffdf179e0df7bfb3eff0ba57a"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-imdelltra/page-003-fullpage.json",
+        "sha256": "8d3385cbca31bd4db2b6b6316ed3d83de596eb911d06f6f40fa051853e2d4d11"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9932
+      }
+    }
+  ]
+}

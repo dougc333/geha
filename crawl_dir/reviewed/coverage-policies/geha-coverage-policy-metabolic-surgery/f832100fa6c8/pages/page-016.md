@@ -1,0 +1,17 @@
+Corporate Medical Policy
+
+- The Metabolic and Bariatric Surgery Accreditation and Quality Improvement Program guidelines should be followed when building an adolescent MBS program; it is the responsibility of the adolescent MBS program to have a transition plan in place for adolescents to transition to an adult MBS program for lifelong care
+Impact of Obesity and Obesity Treatment on Fertility and Fertility Therapy In a position statement endorsed by the American College of Obstetricians and Gynecologists and The Obesity Society (Kominiarek et al., 2017), the ASMBS summarizes that:
+
+- Metabolic surgery is effective in achieving significant and sustained weight loss in morbidly obese women and has been shown in case-control studies to improve fertility.
+- Pregnancy is not recommended during the rapid weight loss phase after metabolic surgery; therefore, counseling and follow-up regarding contraception during this period are important.
+- The specific impact of either medical weight loss treatments or metabolic surgery on the responsiveness to subsequent treatments for infertility in both men and women is not clearly understood at this time.
+Revisional Metabolic Surgery Revisional procedures are intended to optimize or correct a prior operation, while conversion procedures change one metabolic procedure to another and introduce additional therapeutic mechanisms. A suboptimal clinical response may be characterized by initial total body weight loss of less than 20% or inadequate improvement in an obesity-related condition that was a significant indication for surgery. Recurrent weight gain may be characterized by regain of more than 30% of the weight initially lost or worsening of an obesity-related condition that was a significant indication for surgery. These thresholds are intended to support consistent reporting and should not replace individualized clinical judgment. Obesity is a chronic disease that may require long-term management with behavioral interventions, pharmacotherapy, metabolic surgery, nutritional support, or a combination of these approaches. Treatment should be individualized based on clinical response, obesity-related complications, and patient-specific needs (IFSO 2023).
+
+In a literature review evaluating the RYGB limb lengths on outcomes (Aleassa et al., 2023), the ASMBS states that type 1 distalization as a revisional procedure, lengthening the biliopancreatic limb length and shortening the common channel (CC), results in significant weight loss but carries a risk of severe macro- and micronutrient deficiencies, especially if the CC is < 200 cm and a total alimentary limb length (TALL) (AL plus CC) is < 400 cm. Additionally, patients who undergo distalization of an RYGB as a revisional procedure should adhere to aggressive vitamin supplementation and regular nutrition monitoring in order to avoid nutritional complications. In a systematic review of reoperative metabolic surgery, the ASMBS Revision Task Force (Brethauer et al., 2014) states that the indications for and outcomes with reoperative metabolic surgery are procedure specific, but the current evidence supports additional treatment for persistent obesity, comorbid disease, and complications. Additional surgical therapy may benefit patients who present with insufficient weight loss, continued comorbid disease, or weight gain after the index metabolic
+
+Metabolic Surgery
+
+Effective Date: January 1, 2027
+
+16

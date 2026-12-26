@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-lunsumio",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-lunsumio/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "6d5c6a6739db5a388e4f12070318d7b3d57e45bf0e65d897d8c99c7c19a1a762"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-lunsumio.json",
+    "sha256": "ffbe2ed62e75bacca106818cee7c6d41d6c8d9fb99a365c1f064150c99adb4b6",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-lunsumio/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:45.525101+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/lunsumio/page-001.html",
+        "sha256": "5a5bdaf7c1bc3b7451953ca448307f1442d0298fa358d8cf30a1d72b62d9c388"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-lunsumio/page-001-fullpage.json",
+        "sha256": "3383e0aee14b9dd2df590aaa7df3fbf721e085e8365def5c578f56b2f55264eb"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/lunsumio/page-002.html",
+        "sha256": "7de46a7581698289818a21eb69c318f51cb2559c003538c4b8f193d9937564db"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-lunsumio/page-002-fullpage.json",
+        "sha256": "ee9f338f27f272d311ceb0de011437276d1cbe503ae36ecd04c319885da404d5"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/lunsumio/page-003.html",
+        "sha256": "3ecd74e8cb6435ec1538825ba44e584b2a24bd50cc433c639da104e1ef5a2147"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-lunsumio/page-003-fullpage.json",
+        "sha256": "467d08a336267a19ddfe38aa045ae53d636105478071696226296612eab5cdb4"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-bendamustine",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261120T175354Z-5fc841/input/source.pdf",
+    "sha256": "1f6c02199c2417cf1aa80a55aea1242b012c419a3352bb66e9032dd8964da233"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-bendamustine.json",
+    "sha256": "0267b52ce8d2dad4db6969043178e96d43cae4d3d6cf61a346cba2aaca612748",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261120T175354Z-5fc841",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:37.253096+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/bendamustine/page-001.html",
+        "sha256": "25f61435a009459b230b6ea6acf42f5809cf67894de1d6065c26963348615c6f"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-bendamustine/page-001-fullpage.json",
+        "sha256": "980529f3a837f5f23f4cf0571c43ad86acc7ecc209cb02dda41b3c8b56c97c15"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9799
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/bendamustine/page-002.html",
+        "sha256": "8185a7982ae5fe0cd9f8c2035276b5cb9d53d2bdc67d7d3268ea233263217a6d"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-bendamustine/page-002-fullpage.json",
+        "sha256": "282954fd1083620b2d89c954a3d6778ebd09948d8a554fdf0c0126ed341b98c4"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9912
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/bendamustine/page-003.html",
+        "sha256": "71557b3ef844f4bd012f8d253d02882bca85b79125b79545a338018015a54960"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-bendamustine/page-003-fullpage.json",
+        "sha256": "f9ef82bddf5542c42c9df32d0e23813f8ad2780435b13402ab4bc57e1c1fa19a"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

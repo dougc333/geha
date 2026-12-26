@@ -27,19 +27,29 @@ import pymupdf
 import harness
 
 FOOTER_ZONE = 60           # points from the bottom edge: page number + running title
-MARKER_FONTS = ("symbol", "courier", "wingding")
 NUMBER_MARKER = re.compile(r"^(\d+|[a-zA-Z])[.)]$")
+BULLET = "o•◦▪‣\uf000-\uf0ff"
+LEADING_BULLET = re.compile(rf"^\s*([{BULLET}])\s+(?=[\w(\"“‘'])")       # bullet and text stored as one line
+SQUASHED_BULLET = re.compile(r"(?:^|\s)o\s+(?=[A-Z])|\s[•◦▪‣\uf000-\uf0ff]\s")   # bullet left inside a block's text
 LABEL = re.compile(r"^[A-Z][\w()/ ,-]{1,40}:(\s|$)")   # "Policy type: ..." starts its own paragraph
 URL = re.compile(r"https?://[^\s<>\"]+")
 
 
 # --------------------------------------------------------------------------- lines
+# Raised footnote numbers are kept between these private characters until the HTML is written, so
+# "0-2" with footnote 2 does not become "0-22". The spec outline and word check see plain text.
+SUP_OPEN, SUP_CLOSE = "\ue000", "\ue001"
+FOOTNOTE = re.compile(r"\s*\d+(?:\s*,\s*\d+)*\s*")
+
+
 def _runs(spans):
     runs = []
     for s in spans:
         text = s["text"]
         if not text:
             continue
+        if s["flags"] & 1 and FOOTNOTE.fullmatch(text):
+            text = f"{SUP_OPEN}{text}{SUP_CLOSE}"
         bold = bool(s["flags"] & 16) or "bold" in s["font"].lower()
         italic = bool(s["flags"] & 2) or any(k in s["font"].lower() for k in ("italic", "oblique"))
         if runs and runs[-1][1:] == (bold, italic):
@@ -50,7 +60,7 @@ def _runs(spans):
 
 
 def read_lines(page: pymupdf.Page) -> list[dict]:
-    lines = []
+    lines, words = [], page.get_text("words")
     for b in page.get_text("dict")["blocks"]:
         for l in b.get("lines", []):
             text = harness.clean("".join(s["text"] for s in l["spans"]))
@@ -58,18 +68,37 @@ def read_lines(page: pymupdf.Page) -> list[dict]:
                 continue
             main = max(l["spans"], key=lambda s: len(s["text"].strip()))
             x0, y0, x1, y1 = l["bbox"]
-            lines.append({"x0": x0, "y0": y0, "x1": x1, "y1": y1, "text": text, "size": main["size"],
-                          "font": main["font"], "runs": _runs(l["spans"]),
-                          "bold": all(r[1] for r in _runs(l["spans"]) if r[0].strip())})
+            line = {"x0": x0, "y0": y0, "x1": x1, "y1": y1, "text": text, "size": main["size"],
+                    "font": main["font"], "runs": _runs(l["spans"]),
+                    "bold": all(r[1] for r in _runs(l["spans"]) if r[0].strip())}
+            lines += _split_bullet(line, words)
     return sorted(lines, key=lambda l: (round(l["y0"]), l["x0"]))
+
+
+def _split_bullet(line: dict, words: list) -> list[dict]:
+    """Separate "o Text" into the bullet and its text, as if the PDF had stored them apart."""
+    match = LEADING_BULLET.match(line["text"])
+    row = sorted(w for w in words if w[0] >= line["x0"] - 1 and w[2] <= line["x1"] + 1
+                 and line["y0"] - 1 <= (w[1] + w[3]) / 2 <= line["y1"] + 1)
+    if not match or len(row) < 2 or row[0][4] != match.group(1):
+        return [line]
+    runs, drop = [], len(LEADING_BULLET.match("".join(r[0] for r in line["runs"])).group(0))
+    for text, bold, italic in line["runs"]:
+        kept, drop = text[drop:], max(0, drop - len(text))
+        if kept:
+            runs.append((kept, bold, italic))
+    return [
+        {**line, "x1": row[0][2], "text": match.group(1), "runs": [(match.group(1), False, False)], "bold": False},
+        {**line, "x0": row[1][0], "text": line["text"][match.end():], "runs": runs,
+         "bold": all(r[1] for r in runs if r[0].strip())},
+    ]
 
 
 def is_marker(line: dict) -> bool:
     t = line["text"]
     if NUMBER_MARKER.match(t):
         return True
-    return len(t) == 1 and (t in "•◦▪‣-" or "" <= t <= ""
-                            or (t == "o" and any(k in line["font"].lower() for k in MARKER_FONTS)))
+    return len(t) == 1 and (t == "-" or bool(re.match(f"[{BULLET}]", t)))
 
 
 def join_markers(lines: list[dict]) -> list[dict]:
@@ -110,7 +139,7 @@ def _glue(prev_runs, new_runs):
 def _inline(runs) -> str:
     out = []
     for text, bold, italic in runs:
-        t = html.escape(text)
+        t = html.escape(text).replace(SUP_OPEN, "<sup>").replace(SUP_CLOSE, "</sup>")
         if bold and t.strip():
             t = f"<strong>{t}</strong>"
         if italic and t.strip():
@@ -129,15 +158,22 @@ def _link(raw: str) -> str:
     return f'<a href="{href}">{url}</a>{tail}{raw[len(url) + len(tail):]}'
 
 
+def _grow(block: dict, line: dict) -> None:
+    """Extend a block's box over another of its lines."""
+    x0, y0, x1, y1 = block["box"]
+    block["box"] = [min(x0, line.get("marker_x", line["x0"])), min(y0, line["y0"]), max(x1, line["x1"]), max(y1, line["y1"])]
+
+
 def _plain(runs) -> str:
-    return harness.clean("".join(r[0] for r in runs))
+    return harness.clean("".join(r[0] for r in runs).replace(SUP_OPEN, "").replace(SUP_CLOSE, ""))
 
 
 def build_blocks(page: pymupdf.Page, tables: list[dict], pno: int) -> dict:
     H = page.rect.height
     LINKS[:] = [l["uri"] for l in page.get_links() if l.get("uri")]
     lines = join_markers(read_lines(page))
-    furniture = [l["text"] for l in lines if l["y0"] >= H - FOOTER_ZONE]
+    footer = [l for l in lines if l["y0"] >= H - FOOTER_ZONE]
+    furniture = [l["text"] for l in footer]
     lines = [l for l in lines if l["y0"] < H - FOOTER_ZONE]
     body = statistics.median(l["size"] for l in lines) if lines else 11
     log: set = set()
@@ -180,7 +216,7 @@ def build_blocks(page: pymupdf.Page, tables: list[dict], pno: int) -> dict:
         blk = None
         if l["size"] >= heading_min:
             if prev and prev["type"] == "heading" and abs(prev["size"] - l["size"]) < 0.5 and l["y0"] - prev["y1"] < 20:
-                prev["runs"] = _glue(prev["runs"], l["runs"]); prev["y1"] = l["y1"]
+                prev["runs"] = _glue(prev["runs"], l["runs"]); prev["y1"] = l["y1"]; _grow(prev, l)
                 continue
             blk = {"type": "heading", "level": 1 if l["size"] >= 24 else 2, "size": l["size"]}
         elif "marker" in l:
@@ -189,14 +225,15 @@ def build_blocks(page: pymupdf.Page, tables: list[dict], pno: int) -> dict:
         elif (prev and prev["type"] in ("paragraph", "item") and abs(prev["x0"] - l["x0"]) < 3
               and -5 <= l["y0"] - prev["y1"] < 0.6 * l["size"] and not is_marker(l)
               and prev.get("bold") == l["bold"] and not LABEL.match(l["text"])):
-            prev["runs"] = _glue(prev["runs"], l["runs"]); prev["y1"] = l["y1"]
+            prev["runs"] = _glue(prev["runs"], l["runs"]); prev["y1"] = l["y1"]; _grow(prev, l)
             continue
         elif prev and prev["type"] == "item" and l["x0"] > prev["marker_x"] + 3 and -5 <= l["y0"] - prev["y1"] < 0.6 * l["size"]:
-            prev["runs"] = _glue(prev["runs"], l["runs"]); prev["y1"] = l["y1"]   # hanging continuation
+            prev["runs"] = _glue(prev["runs"], l["runs"]); prev["y1"] = l["y1"]; _grow(prev, l)   # hanging continuation
             continue
         else:
             blk = {"type": "paragraph"}
-        blk.update({"x0": l["x0"], "y": l["y0"], "y1": l["y1"], "runs": list(l["runs"]), "bold": l["bold"]})
+        blk.update({"x0": l["x0"], "y": l["y0"], "y1": l["y1"], "runs": list(l["runs"]), "bold": l["bold"],
+                    "box": [l.get("marker_x", l["x0"]), l["y0"], l["x1"], l["y1"]]})
         blocks.append(blk)
         prev = blk
 
@@ -218,7 +255,21 @@ def build_blocks(page: pymupdf.Page, tables: list[dict], pno: int) -> dict:
         if b["type"] == "item":
             b["level"] = 1 + min(range(len(xs)), key=lambda k: abs(xs[k] - b["marker_x"]))
     links = sorted({l["uri"] for l in page.get_links() if l.get("uri")})
-    return {"blocks": blocks, "furniture": furniture, "links": links, "repairs": sorted(log)}
+    boxes = [_box("list item" if b["type"] == "item" else b["type"], b.get("box") or b["bbox"],
+                  b.get("text") or " | ".join(b.get("headers", []))) for b in blocks]
+    boxes += [_box("footer", [l["x0"], l["y0"], l["x1"], l["y1"]], l["text"]) for l in footer]
+    return {"blocks": blocks, "furniture": furniture, "links": links, "repairs": sorted(log), "boxes": boxes}
+
+
+def _box(kind: str, bbox, text: str) -> dict:
+    return {"type": kind, "bbox": [round(float(v), 1) for v in bbox], "text": text[:80]}
+
+
+def boxes_match(got: list[dict], want: list[dict], tolerance: float = 2) -> bool:
+    """Same boxes in the same order, allowing two points (under a millimetre) of movement."""
+    return len(got) == len(want) and all(
+        g["type"] == w["type"] and all(abs(a - b) <= tolerance for a, b in zip(g["bbox"], w["bbox"]))
+        for g, w in zip(got, want))
 
 
 tables_excluded: dict[int, list] = {}
@@ -345,7 +396,7 @@ def page_words(page: pymupdf.Page, drop_footer: bool, markers: list[str] | None 
 def html_words(doc: str) -> list[str]:
     body = re.sub(r"<footer>.*?</footer>|<style>.*?</style>|<title>.*?</title>|<p class=\"cont\">.*?</p>"
                   r"|<thead data-synthetic.*?</thead>", " ", doc, flags=re.S)
-    body = re.sub(r"</?(a|strong|em)\b[^>]*>", "", body)           # inline tags never split a word
+    body = re.sub(r"</?(a|strong|em|sup)\b[^>]*>", "", body)           # inline tags never split a word
     return [harness._quotes(w).lower() for w in html.unescape(re.sub(r"<[^>]+>", " ", body)).split()]
 
 
@@ -361,7 +412,8 @@ def spec_for(doc_id: str, source: str, pno: int, data: dict, doc: str, page) -> 
     return {"document_id": doc_id, "page": pno, "source": source, "status": "draft-unreviewed",
             "min_word_recall": 0.98, "min_word_precision": 0.98, "min_order_ratio": 0.9,
             "needs_ocr": data.get("needs_ocr", False), "furniture": data["furniture"], "links": data["links"],
-            "images": sum(1 for b in data["blocks"] if b["type"] == "image"), "blocks": outline(data)}
+            "images": sum(1 for b in data["blocks"] if b["type"] == "image"), "blocks": outline(data),
+            "page_size": [round(page.rect.width, 1), round(page.rect.height, 1)], "boxes": data.get("boxes", [])}
 
 
 def check_page(spec: dict, page, data: dict, doc: str) -> list[str]:
@@ -375,6 +427,9 @@ def check_page(spec: dict, page, data: dict, doc: str) -> list[str]:
             continue   # table cells are read row-wise in HTML, column-wise in the PDF word stream
         if f[key] < spec[spec_key]:
             errs.append(f"word {key} {f[key]:.3f} < {spec[spec_key]}")
+    for b in data["blocks"]:
+        if b["type"] in ("item", "paragraph") and (found := SQUASHED_BULLET.search(b["text"])):
+            errs.append(f"list bullet left inside text: ...{b['text'][max(0, found.start() - 30):found.end() + 30]}...")
     if data["furniture"] != spec["furniture"]:
         errs.append(f"furniture {data['furniture']} != {spec['furniture']}")
     if data["links"] != spec["links"]:
@@ -383,6 +438,8 @@ def check_page(spec: dict, page, data: dict, doc: str) -> list[str]:
     for uri in data["links"]:
         if html.escape(uri) not in hrefs and uri not in hrefs:
             errs.append(f"PDF link annotation not present as <a>: {uri}")
+    if "boxes" in spec and not boxes_match(data["boxes"], spec["boxes"]):
+        errs.append(f"bounding boxes differ: {len(data['boxes'])} now, {len(spec['boxes'])} in the spec")
     got, want = outline(data), spec["blocks"]
     got_img = [g for g in got if g["type"] == "image"]
     if len(got_img) != spec["images"]:
