@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-erythropoietin-stimulating-agents",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-erythropoietin-stimulating-agents/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "9d7c4587f6a3e38852b7679ef327750203d26861f6389b3f1dec14f1fc7a0cb4"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-erythropoietin-stimulating-agents.json",
+    "sha256": "5630c100db0a14c104bd53ce43402d372fdf4425fce2700ff2727a85d5d9ad7a",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-erythropoietin-stimulating-agents/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": [
+      "WAIVED: table 1 (page 1): section 'Erythropoietin Stimulating Agents: Aranesp (Darbepoetin alfa), Procrit (Epoetin alfa), Epogen (Epoetin alfa), Retacrit (epoetin alfa-epbx)' != 'Erythropoietin Stimulating Agents:'  [reviewed section is a truncated title]"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:40.405696+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/erythropoietin-stimulating-agents/page-001.html",
+        "sha256": "2e5b411b1f8167b33785b0664a030962820cfe228a08ed6609c231ec9912a86c"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-erythropoietin-stimulating-agents/page-001-fullpage.json",
+        "sha256": "5444ba90dd34ffbe1cd53f1ca0f791dc0e00d9965463d2d23129a3a845646a34"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9798
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/erythropoietin-stimulating-agents/page-002.html",
+        "sha256": "773769c873e8b3be9d3b218bfa115b07a8da80b077f02e2a84ffdb112e6c51ba"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-erythropoietin-stimulating-agents/page-002-fullpage.json",
+        "sha256": "9cbbcc7754c96dec1e394c6387369befbbaef8372d80f686bd2c7e7d492476df"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/erythropoietin-stimulating-agents/page-003.html",
+        "sha256": "5407d6c00e777f59ed1aa1e2026aa47887092074a37b88ecde59e749bded3064"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-erythropoietin-stimulating-agents/page-003-fullpage.json",
+        "sha256": "09f58cc61cfcc1da6a9745d467f8762a86d89510e05826c3979449ac8ba38449"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 4,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/erythropoietin-stimulating-agents/page-004.html",
+        "sha256": "2d3624ed25da73cb1974443e1a4290f405b150c659ac36906e39a3173377f2a0"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-erythropoietin-stimulating-agents/page-004-fullpage.json",
+        "sha256": "df0004be932a8db513d7aae781dc93bb366ab6cdaad92587074d91e57074437c"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

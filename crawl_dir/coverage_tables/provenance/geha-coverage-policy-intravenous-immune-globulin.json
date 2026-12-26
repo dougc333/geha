@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-intravenous-immune-globulin",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-intravenous-immune-globulin/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "28d27fbf33ca8e3a1b42b2b95feee73b4f13515f3bb3a2a82dc82770119da705"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-intravenous-immune-globulin.json",
+    "sha256": "1d681c2cf7d1a43d3162005bf074df70db53808085549920a1a51b2056a221aa",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-intravenous-immune-globulin/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": [
+      "WAIVED: table 1 (page 3): row count 13 != 12  [reviewed output omits the Yimmugo row that continues onto page 4]"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:43.925782+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/intravenous-immune-globulin/page-001.html",
+        "sha256": "d23152bcd36c1b9117d8dbad5851d63345d99f07eeb94fb44fa34207ad737756"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-intravenous-immune-globulin/page-001-fullpage.json",
+        "sha256": "e48e3dbe3485ab3492dae0abd3dbbf34e43aefd2a7d13a89e5046854e3bb23d3"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/intravenous-immune-globulin/page-002.html",
+        "sha256": "41abd81d339cb388e7f2e5820b7a0c7dace7d3376e9ef173e86d54cf40734a95"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-intravenous-immune-globulin/page-002-fullpage.json",
+        "sha256": "698bd42b7b6dc0ff8ca87339b2e8288bd52aa52e0d51f50ddc017128f40f61f9"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/intravenous-immune-globulin/page-003.html",
+        "sha256": "b8c48932a00a13baf40a4d08aacd3665f7bfb79e74c8dfeb66e3c89efbe0b5c8"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-intravenous-immune-globulin/page-003-fullpage.json",
+        "sha256": "85366a770563167843997589b7595e2897852531943fa1d23828d4856eb41310"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 4,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/intravenous-immune-globulin/page-004.html",
+        "sha256": "03c1b8ca2b9efdf28d58cb3e89cfd44678c876100007587dfd910c1c0fda65a2"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-intravenous-immune-globulin/page-004-fullpage.json",
+        "sha256": "e3b645300179456cc5505e7b3a68389d0f2cc522a465d88780e0ec7d2de635c5"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 5,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/intravenous-immune-globulin/page-005.html",
+        "sha256": "053ddcdc61c7ec0cf77528783b7d7f4f40e37350fe5bb28c3dfda51017b71751"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-intravenous-immune-globulin/page-005-fullpage.json",
+        "sha256": "66c9355471802cbcb502912bb544e27c194981dba05d9541805a88662e197ac0"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-talvey",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-talvey/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "c3d7383ffc065d743e0f2ad1bfdd5dfa6bac2710b7ff5fe446e5b7a6ce1e00ab"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-talvey.json",
+    "sha256": "1bd91adf039a1aa6c172a8bdce831a8f115accda6fc9c3c7dc44d7596bacf86f",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-talvey/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:54.447588+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/talvey/page-001.html",
+        "sha256": "91fd7262362f50a28a2eabb0de3bd44b5f26d35c9846ffab196ff1eaff46d748"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-talvey/page-001-fullpage.json",
+        "sha256": "76a81dccf1276e5c4fa0e4f2132b12657e4a3ded019c914961786badaa75bb2b"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/talvey/page-002.html",
+        "sha256": "630f9b091c611eeb714206da6da2f98b47fef43bda56265bc23c197a44dd9885"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-talvey/page-002-fullpage.json",
+        "sha256": "f57fd4eb6a37939bc90b5c2c81359777df7cef2d547777ba5bc2bc5c35e67cb7"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/talvey/page-003.html",
+        "sha256": "48128cbc9921a98fba812fda5be4d65d3b1239ed92c6b1eadbb4cd49887950b0"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-talvey/page-003-fullpage.json",
+        "sha256": "3cd33c0f4907ead1f2c7813a4138c99f31c024310c9693f3380c85c0dc5652ad"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

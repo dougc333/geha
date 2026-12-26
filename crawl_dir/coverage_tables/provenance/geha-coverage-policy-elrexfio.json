@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-elrexfio",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-elrexfio/agent-demo-20261120T174942Z-5005c7/input/source.pdf",
+    "sha256": "8f45d349eb5b75cde9e4ac045d3844e9f6e6bf79c1bc389197256587f6bbcbfb"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-elrexfio.json",
+    "sha256": "3752de3b4c2480e6a28cb6cc527764b9ef8bcb2aaad5c0490631fee3cefcb4fe",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-elrexfio/agent-demo-20261120T174942Z-5005c7",
+    "check": "passed",
+    "messages": [
+      "SKIP needs OCR: pages [1, 2] have no text layer"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:39.409208+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "llm",
+      "html": {
+        "file": "runs/coverage-policies/geha-coverage-policy-elrexfio/agent-demo-20261120T174942Z-5005c7/pages/page-001/final.html",
+        "sha256": "4b5666aff517dd84abbfa19105e7a17577392fe9f92b717f30a361f094d0d3c4"
+      },
+      "reproduced": null,
+      "needs_ocr": true,
+      "spec": null,
+      "spec_status": null,
+      "check": null,
+      "errors": [],
+      "llm": {
+        "tool": "whole_page_semantic_html",
+        "run": "agent-demo-20261120T174942Z-5005c7",
+        "review_rounds": 1,
+        "remaining_differences": 0
+      }
+    },
+    {
+      "page": 2,
+      "method": "llm",
+      "html": {
+        "file": "runs/coverage-policies/geha-coverage-policy-elrexfio/agent-demo-20261120T174942Z-5005c7/pages/page-002/final.html",
+        "sha256": "55b9ea9f6ada55d0ed051f39b987058d4ee0d10af1029ac476fc6a8fac7d3303"
+      },
+      "reproduced": null,
+      "needs_ocr": true,
+      "spec": null,
+      "spec_status": null,
+      "check": null,
+      "errors": [],
+      "llm": {
+        "tool": "whole_page_semantic_html",
+        "run": "agent-demo-20261120T174942Z-5005c7",
+        "review_rounds": 1,
+        "remaining_differences": 0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/elrexfio/page-003.html",
+        "sha256": "4674d6c7f8d497cf1ad5357f977498e0c97415c8cb23647ce4ee44f9c49a6f67"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-elrexfio/page-003-fullpage.json",
+        "sha256": "b4d8e5c916360d558c2aaf49a804ed4022fb3beebf5838809c07fed1f117205d"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

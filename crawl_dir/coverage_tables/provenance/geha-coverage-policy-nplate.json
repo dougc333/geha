@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-nplate",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-nplate/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "c97fa5fff760bffe646afdfa89f18aac9e7753888acc2cd28f090e767a7817ef"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-nplate.json",
+    "sha256": "bd2def617284c687d5d852cc913b276a7c23dcc57e3c37a2eaeb77dd5aa6a13e",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-nplate/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:47.190236+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/nplate/page-001.html",
+        "sha256": "91c612342664a4e580cb4d373f247aed394e18c07c1c82b4a5af294d7d3d29d3"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-nplate/page-001-fullpage.json",
+        "sha256": "77298a1e49627e71ed64cd9b78637bf4dd40272b9b87b622b49fd2adb61b3530"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/nplate/page-002.html",
+        "sha256": "36dcaf429dc5093de5dce4420b1a1bd4e522bd82bcc37f297a7944e7e1ee5678"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-nplate/page-002-fullpage.json",
+        "sha256": "801b7f5da4facc8f3448eaa6dc9ce3b7b97bfdfcd9164c33412043e339057665"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/nplate/page-003.html",
+        "sha256": "25618f1340df61cd4946a2b52e6371997124a7f5e8628e8d4b22dce235c2ba21"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-nplate/page-003-fullpage.json",
+        "sha256": "141ff025b4e8e05e9cc338da38ca31bb4dc9bb0c989e40e987d2f724d19e5f90"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 0.9928,
+        "order": 0.9964
+      }
+    }
+  ]
+}

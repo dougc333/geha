@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-rituximab",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-rituximab/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "757d379204b3c54e381d0f737e35f26b1ce7c063efbee885837bdb74b6db8a3e"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-rituximab.json",
+    "sha256": "cb3eef6a6d954b13c15740ec04b39477307927d91fc791c60bc54810f677071a",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-rituximab/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": [
+      "WAIVED: table 1 (page 1): headers ['Preference', 'Requires Prior Auth', 'Drug Name', 'HCPCS Code', 'Description'] != ['Preference', 'Requires Prior Drug', 'Name', 'HCPCS Code', 'Description']  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 1 [Requires Prior Drug]: None != 'Auth Yes'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 1 [Name]: None != 'Ruxience'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 2 [Requires Prior Drug]: None != 'Yes'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 2 [Name]: None != 'Truxima'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 3 [Requires Prior Drug]: None != 'Yes'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 3 [Name]: None != 'Rituxan Hycela'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 4 [Requires Prior Drug]: None != 'Yes'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 4 [Name]: None != 'Rituxan'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]",
+      "WAIVED: table 1 (page 1) row 5 [Requires Prior Drug]: None != 'Yes'  [reviewed headers are garbled ('Requires Prior Drug', 'Name')]"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:52.383459+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/rituximab/page-001.html",
+        "sha256": "16eb7909aaa4ffe72dcf163e9cb79c72c5d0fe758091d6a42bfe575e02ec154e"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-rituximab/page-001-fullpage.json",
+        "sha256": "5d5bc1ac730972f98804d952daaaaae667771bf617db77c191809ad5538772a2"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9896
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/rituximab/page-002.html",
+        "sha256": "eda8618de2ca7f91be879fa7a4b068805a4bd9bf746da3ef849e5b7e78b0a5c1"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-rituximab/page-002-fullpage.json",
+        "sha256": "0f784b45ea2451da55fe4fa9a405103c41747a589b03638f93729095e3d5202e"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/rituximab/page-003.html",
+        "sha256": "8405d3d97571b7a560b5339a0360cf0ae65c7884c56fdcc70c5daf3116e34932"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-rituximab/page-003-fullpage.json",
+        "sha256": "596cd7d7f9ab99cf64b167fff5c1ec5199ba5518867a61338f860fc77160b184"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

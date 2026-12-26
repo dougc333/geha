@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-pemetrexed",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-pemetrexed/verify-native-tables-sanitized-20261009/input/source.pdf",
+    "sha256": "c876c51d54bc3e5bc800787cce3686383dbd189f9dc09267c12be198315db3dc"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-pemetrexed.json",
+    "sha256": "f99d74828257744333977e5ea400bc45bb1229f6f3e0e210c27c5ba38ad1474e",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-pemetrexed/verify-native-tables-sanitized-20261009",
+    "check": "passed",
+    "messages": [
+      "WAIVED: table count: got 2, spec 3  [reviewed output keeps the page 2 and page 3 billing tables apart; harness merges the page-break continuation]",
+      "WAIVED: table 2 (page 2): row count 10 != 3  [same page-break split]"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:50.560690+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/pemetrexed/page-001.html",
+        "sha256": "5d319755e1a40bb91f97612a68c472ed25d47c7b7618213221d384bd1e951d5e"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-pemetrexed/page-001-fullpage.json",
+        "sha256": "953ccaa312decb2dfb3bf01f5eba72fabc23d4d2b287c15e274c38a1bf42047c"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.8722
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/pemetrexed/page-002.html",
+        "sha256": "d6a5e2e55280edc3ff0f3d5dc3e44786d54388c0bbd8cf13a15c324dcb71e8c9"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-pemetrexed/page-002-fullpage.json",
+        "sha256": "b9f020754203891914fca458846addea42c49874732161d5e0a36d5e2268a866"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/pemetrexed/page-003.html",
+        "sha256": "1a8648f755294b5a34b7793a8e4c9a8ab42fcc4b8cbcec0123a28e27a7082072"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-pemetrexed/page-003-fullpage.json",
+        "sha256": "86eca2da50e647ab223929d8fb76600492228faee31f976569123148d41b1667"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "failed",
+      "errors": [
+        "PDF link annotation not present as <a>: https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0f006b06-ab85-423d-ba0c-dfc3fc25844e&type=display"
+      ],
+      "fidelity": {
+        "recall": 0.9957,
+        "precision": 0.9915,
+        "order": 0.9893
+      }
+    },
+    {
+      "page": 4,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/pemetrexed/page-004.html",
+        "sha256": "71e58db1e0fd261a08670d4adf706724b24b80e3a3005275b558b78de62a67d8"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-pemetrexed/page-004-fullpage.json",
+        "sha256": "13aa649b8753d51c8bc1490e7f3f9e41a3aaba667b77c5af2132832fb7b99bbe"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

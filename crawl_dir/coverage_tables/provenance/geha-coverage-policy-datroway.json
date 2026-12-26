@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-datroway",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261120T172341Z-0c0138/input/source.pdf",
+    "sha256": "2fada993e5d40fa441ba6fa952befa658705cdba0d1756aec4d2734b0c6e6458"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-datroway.json",
+    "sha256": "345988a821ed6f17575ca93719bcad822d31ec9c68b0725da9666209e48cfcf3",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261120T172341Z-0c0138",
+    "check": "passed",
+    "messages": [
+      "SKIP needs OCR: pages [1, 2, 3] have no text layer"
+    ]
+  },
+  "recorded_at": "2026-12-23T03:25:39.090712+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "llm",
+      "html": {
+        "file": "runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/final.html",
+        "sha256": "6785323a8bb13ad3d161befc2288005764ce43fb0231d73496c688f4b42361ad"
+      },
+      "reproduced": null,
+      "needs_ocr": true,
+      "spec": null,
+      "spec_status": null,
+      "check": null,
+      "errors": [],
+      "llm": {
+        "tool": "whole_page_semantic_html",
+        "run": "agent-demo-20261118T215739Z-60f07f",
+        "review_rounds": 1,
+        "remaining_differences": 0
+      }
+    },
+    {
+      "page": 2,
+      "method": "llm",
+      "html": {
+        "file": "runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/final.html",
+        "sha256": "e7ea9711850c0f178caee45579d0d5a5342c030ed9514e0daa3ab09aede275da"
+      },
+      "reproduced": null,
+      "needs_ocr": true,
+      "spec": null,
+      "spec_status": null,
+      "check": null,
+      "errors": [],
+      "llm": {
+        "tool": "whole_page_semantic_html",
+        "run": "agent-demo-20261118T215739Z-60f07f",
+        "review_rounds": 2,
+        "remaining_differences": 0
+      }
+    },
+    {
+      "page": 3,
+      "method": "llm",
+      "html": {
+        "file": "runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/final.html",
+        "sha256": "30365725e7cc196a8e5bec2504adce2a7fb76595db8a29d0295f5b3926051d4e"
+      },
+      "reproduced": null,
+      "needs_ocr": true,
+      "spec": null,
+      "spec_status": null,
+      "check": null,
+      "errors": [],
+      "llm": {
+        "tool": "whole_page_semantic_html",
+        "run": "agent-demo-20261118T215739Z-60f07f",
+        "review_rounds": 1,
+        "remaining_differences": 0
+      }
+    },
+    {
+      "page": 4,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/datroway/page-004.html",
+        "sha256": "a6311fbe4636cff3f0a2062a497483799c292caf0d25a4a35cc3e9f301fa8707"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-datroway/page-004-fullpage.json",
+        "sha256": "e2841f0f6a4ed5928333bcf87dfba7e675f1a076fe11816515a9081587175277"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9559
+      }
+    }
+  ]
+}

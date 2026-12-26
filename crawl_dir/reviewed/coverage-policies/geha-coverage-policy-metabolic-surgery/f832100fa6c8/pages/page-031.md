@@ -1,0 +1,17 @@
+Corporate Medical Policy
+
+group and 62.7% ±15.3%, 77.5% ±18.4%, and 80.1% ±20.8% in the gastric bypass group at the 6-, 12-, and 24-month follow-ups, respectively. All comorbidities and QOL improved. The authors concluded that bariatric surgery is effective and safe for the treatment of obesity; while both procedures are effective for weight loss, remission of obesity-associated comorbidities, and QOL, sleeve gastrectomy is associated with fewer complications and nutritional deficiencies.
+
+In 2024, Leang et al. conducted a systematic review and meta-analysis aimed at summarizing the literature and evaluating the perioperative outcomes of patients with obesity undergoing robotic gastric bypass versus laparoscopic gastric bypass surgery. Twenty-eight eligible studies comprised a total of 82,155 patients; 9,051 robotic bypass surgery (RBS) patients versus 73,104 laparoscopic bypass surgery (LBS) patients were included. All included studies compared Roux-en-Y gastric bypass. RBS was noted to have a higher reoperation rate within 30 days (4.4% versus 3.4%; odds ratio 1.31 [95% CI, 1.04-1.66]; P = .027; I2 = 43.5%) than LBS. All other endpoints measured (complication rate, anastomotic leak, anastomotic stricture, surgical site infections, hospital readmission, length of stay, operative time, conversion rate, and mortality) did not show any difference between RBS and LBS. This systematic review and meta-analysis showed that there was no significant difference in key outcome measures in robotic versus laparoscopic gastric bypass. RBS was associated with a slightly higher reoperation rate, and there was no reduction in the overall complication rate with use of the robotic platform.
+
+Adjustable gastric banding (using open or laparoscopic approaches) for individuals ≥ 18 years of age The Adjustable Gastric Band is a device made of silicone that is placed around the top part of the stomach to limit the amount of food a person can eat. It has been available in the United States since 2001. The impact on obesity related diseases and long-term weight loss is less than with other procedures. Its use has therefore declined over the past decade. The feeling of fullness depends upon the size of the opening between the pouch and the rest of the stomach. The opening size can be adjusted with fluid injections through a port underneath the skin. Food goes through the stomach normally but is limited by the smaller opening of the band. It is less successful against type 2 diabetes and has modest effects on metabolism (ASMBS, 2026)
+
+Agrawal et al. (2025) reported results from a pragmatic, open-label, randomized controlled trial evaluating Roux-en-Y gastric bypass versus adjustable gastric banding and sleeve gastrectomy. The By- Band-Sleeve trial found that adjustable gastric banding led to significantly less weight loss and smaller quality-of-life gains than either Roux-en-Y gastric bypass or sleeve gastrectomy. 1,346 individuals were randomly assigned to one of these bariatric procedures (n = 463 in Roux en-Y, 468 in adjustable gastric banding, and 420 in sleeve gastrectomy). Outcomes measured included proportion of individuals achieving greater than or equal to 50% excess weight loss and quality of life. At 3-year follow-up, 68% of RYGB and 41% of SG patients achieved ≥ 50% excess weight loss, compared to only 25% with band (p < 0.05), and mean EQ-5D-5L quality of life scores improved to 0.72 (RYGB) and 0.68 (SG) vs 0.62 with band
+
+Metabolic Surgery
+
+Effective Date: January 1, 2027
+
+Next Review Date: September 1, 2027
+
+31

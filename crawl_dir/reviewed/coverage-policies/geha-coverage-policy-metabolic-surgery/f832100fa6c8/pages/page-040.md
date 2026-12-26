@@ -1,0 +1,17 @@
+Corporate Medical Policy
+
+In a 2024 Hayes Health Technology Assessment, it was determined that there is an overall low-quality body of evidence that suggests that SADS provided clinically significant weight loss and that efficacy and safety are generally similar with SADS vs. other common bariatric surgical procedures. SADS was associated with some statistically significant improvements in weight loss compared with RYGB, Roux- en-Y/duodenal switch, and LSG, with no significant differences relative to BPD/DS. However, only one to three studies evaluated each comparison between SADS and a competing bariatric technique, and every study was poor quality.
+
+Esparham et al. (2023) conducted a systematic review that evaluated the efficacy and safety of SADI-S in mid- and long-term follow-up. The review included 10 studies, with a total of 1,707 individuals, reporting outcomes with ≥ 3 years of follow-up. The majority of the articles were retrospective, and due to the heterogeneity of the included studies regarding surgical technique and reported variables, the authors were unable to perform a meta-analysis. The percentage of EWL was 70.9% to 88.7% at 6 years and 80.4% at 10 years. The more common late complications were malabsorption (6.3%) and GERD (3.6%). The remission rates of hypertension, diabetes, GERD, OSA, and dyslipidemia were 62.9%, 81.3%, 53.2%, 60.9%, and 69.7%, respectively. While the authors concluded that SADI-S/SADS is a safe and effective surgical technique, with durable weight loss and a high rate of comorbidity resolution, they also noted that it is important to consider the potential risk and complications associated with this hypoabsorptive procedure and the need for long-term follow-up.
+
+Transoral Endoscopic Surgery/ Vertical Sutured Gastroplasty or Endoluminal Vertical Gastroplasty, In 2025, Zhu et al. conducted a systematic review and network meta-analysis evaluating endoscopic bariatric surgery, comparing the safety and efficacy with those of LSG. There were 18 studies included in the review, with 766,135 individuals for procedures, including LSG, endoscopic sleeve gastroplasty (ESG), nonadjustable intragastric balloon (NIB), BioEnterics Intragastric Balloon (BIB), and adjustable intragastric balloon (AIB). There were 12 retrospective studies, five prospective studies, and one cross- sectional study. The authors noted that for a 6- and 12-month intervention, LSG is the most effective for weight reduction compared with NIB, AIB, and ESG. For percentage of TBWL < 6 months, the LSG group showed the most significant weight loss compared with the other endoscopic bariatric surgery groups. For safety outcomes, the order of the observed incidence of AEs from small to large was ESG, NIB, AIB, LSG, and BIB. The authors concluded that ESG is an effective and safe, minimally invasive surgical method, and its 12-month effect is better than that of NIB. These findings are limited by the indirect nature of network meta-analyses, inclusion of observational studies, and lack of long-term outcomes. (The publication by Gudur et al., 2023, previously cited in this policy, is included in this systematic review.)
+
+Steir, et al. (2025) evaluated the efficacy, safety, and clinical indications of ESG as a minimally invasive alternative for obesity management. The review was based on the comprehensive meta-analysis
+
+Metabolic Surgery
+
+Effective Date: January 1, 2027
+
+Next Review Date: September 1, 2027
+
+40

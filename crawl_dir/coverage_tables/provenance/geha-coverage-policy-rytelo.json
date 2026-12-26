@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-rytelo",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-rytelo/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "80588f483c6d4281f03ac997befb8d9002b2f515fb8172f5143cd5480efa9f18"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-rytelo.json",
+    "sha256": "d54c12a8c1a639f955e14304f2d74ab02a8187a0b50809ff9f130e6b2228fcd3",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-rytelo/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:53.124959+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/rytelo/page-001.html",
+        "sha256": "8daae913469850d070a2ce7b53c6a36dd81e1c7c89d0c39872b58ef1da46574c"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-rytelo/page-001-fullpage.json",
+        "sha256": "bcf53980dfb38a1160ac4c9060a4f75b80ccd55cb19c6838332441aee3187590"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9913
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/rytelo/page-002.html",
+        "sha256": "0d44a7eb747b802886c7bc1d017543f198c2b438f390d259a47ab09716d51b4d"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-rytelo/page-002-fullpage.json",
+        "sha256": "b07a4cef2f32c43f017384c9288f7453da2ca67cb77055988a1bb484634f4e87"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/rytelo/page-003.html",
+        "sha256": "aebd8a1c8fbba75ca856c4bb485feab6295212b33b64dd67b0077552bbc1780b"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-rytelo/page-003-fullpage.json",
+        "sha256": "527f76017a613acc022560c61a87dab3ac2a69a15ae87f98300323d3e518609f"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-tecvayli",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-tecvayli/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "7a8369769c65689d80f62a3787d4fe4b3d388fdc5162f5365a93b5ff03e483e5"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-tecvayli.json",
+    "sha256": "8f01f6c53f685142ab80d583d88e9e30ee7e64e2b9f9b7f366c4bae8de542fdc",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-tecvayli/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:55.684392+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/tecvayli/page-001.html",
+        "sha256": "5aa9e51637aea40714d01c123c873148a10a8bcb529d54772a51bd0558ec4db6"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-tecvayli/page-001-fullpage.json",
+        "sha256": "c249a623c6f60becb6e71e680abd723892618dd51c757f6b34ca02416e6c48c9"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/tecvayli/page-002.html",
+        "sha256": "6482c64c80c334a31a633fc418ebaf8e8a41bd418747c5d6ef764f5138f1ec96"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-tecvayli/page-002-fullpage.json",
+        "sha256": "61f3c1bf7e1378bcf65956eb801e5ebfb63a3ff7917193340f0e312376022da3"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/tecvayli/page-003.html",
+        "sha256": "db5e2be1a212dd8d8397bf9012429963a2149daba1203913a8d28299cf7e6d0d"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-tecvayli/page-003-fullpage.json",
+        "sha256": "6320106936f5ef9a601409e4d92e7f3a287d8a85463c7a56f27d4c112c60ce3e"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

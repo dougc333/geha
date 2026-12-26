@@ -1,31 +1,53 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ChunkTable } from './components/ChunkTable'
+import { AuditTab, UsersTab } from './components/AdminTabs'
+import { ChunkReviewTab } from './components/ChunkReviewTab'
+import { ApprovedTab } from './components/ApprovedTab'
+import { ChangePassword } from './components/AuthGate'
 import { DirectoryReviewTab } from './components/DirectoryReviewTab'
 import { DuplicateShingleTab } from './components/DuplicateShingleTab'
+import { PlanIndexesTab, PlanSearchTab } from './components/PlanTabs'
+import { GuideTab } from './components/GuideTab'
+import { HarnessTab } from './components/HarnessTab'
 import { JsonInspectorTab } from './components/JsonInspectorTab'
+import { LabelsTab } from './components/LabelsTab'
 import { ParetoSchedulerTab } from './components/ParetoSchedulerTab'
-import { PromotionTab } from './components/PromotionTab'
-import { RunSelector } from './components/RunSelector'
-import { StatusBar } from './components/StatusBar'
-import { SummaryCards } from './components/SummaryCards'
+import { PipelineTab } from './components/PipelineTab'
+import { errorText } from './http'
 import { fetchRawAnalysis, saveReviewUpdates, scanRawAnalysis } from './rawApi'
 import type { ReviewUpdateInput } from './rawApi'
 import type { IngestionSchedule, RawAnalysisBundle } from './rawTypes'
-import { StatsProvider } from './store'
+import { secondary } from './ui'
+import { useAuth } from './useAuth'
+import { useRoute } from './useRoute'
 
-type TabId = 'pareto' | 'directory' | 'duplicates' | 'json' | 'run_stats' | 'promotion'
+type TabId =
+  | 'pipeline' | 'harness' | 'guides' | 'chunks' | 'indexes' | 'search' | 'state-machine' | 'approved' | 'pareto' | 'directory' | 'duplicates' | 'json' | 'labels' | 'users' | 'audit'
+const RAW_TABS: TabId[] = ['pareto', 'directory', 'duplicates', 'json']
 
-const TABS: { id: TabId; label: string }[] = [
-  { id: 'pareto', label: 'Pareto & Workflow Scheduler' },
-  { id: 'directory', label: 'Directory & Download Review' },
-  { id: 'duplicates', label: 'Duplicate Hashes & Shingling' },
-  { id: 'json', label: 'JSON Inspector' },
-  { id: 'run_stats', label: 'Run Chunk Stats' },
-  { id: 'promotion', label: 'Promotion (Silver → Gold)' },
+const TABS: { id: TabId; label: string; needs: string }[] = [
+  { id: 'pipeline', label: 'Pipeline', needs: 'runs.read' },
+  { id: 'harness', label: 'Harness / Spec', needs: 'runs.read' },
+  { id: 'guides', label: 'Guide Footnotes', needs: 'runs.read' },
+  { id: 'chunks', label: 'Chunk Review', needs: 'runs.read' },
+  { id: 'indexes', label: 'BM25 Indexes', needs: 'runs.read' },
+  { id: 'search', label: 'BM25 Search', needs: 'runs.read' },
+  { id: 'state-machine', label: 'State Machine RAG', needs: 'runs.read' },
+  { id: 'approved', label: 'Approved Documents', needs: 'approved.read' },
+  { id: 'pareto', label: 'Pareto & Workflow Scheduler', needs: 'runs.read' },
+  { id: 'directory', label: 'Directory & Download Review', needs: 'runs.read' },
+  { id: 'duplicates', label: 'Duplicate Hashes & Shingling', needs: 'runs.read' },
+  { id: 'json', label: 'JSON Inspector', needs: 'runs.read' },
+  { id: 'labels', label: 'Labels', needs: 'labels.manage' },
+  { id: 'users', label: 'Users', needs: 'users.manage' },
+  { id: 'audit', label: 'Audit Log', needs: 'audit.read' },
 ]
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('pareto')
+  const { me, can, signOut } = useAuth()
+  const [changingPassword, setChangingPassword] = useState(false)
+  const route = useRoute()
+  const tabs = TABS.filter((t) => can(t.needs))
+  const activeTab = tabs.find((t) => t.id === route.tab)?.id ?? tabs[0].id
   const [bundle, setBundle] = useState<RawAnalysisBundle | null>(null)
   const [loading, setLoading] = useState(true)
   const [rescanning, setRescanning] = useState(false)
@@ -38,15 +60,16 @@ export default function App() {
       const cached = await fetchRawAnalysis()
       setBundle(cached)
     } catch (err) {
-      setError(String(err))
+      setError(errorText(err))
     } finally {
       setLoading(false)
     }
   }, [])
 
+  const readsRuns = can('runs.read')
   useEffect(() => {
-    void loadRaw()
-  }, [loadRaw])
+    if (readsRuns) void loadRaw()
+  }, [loadRaw, readsRuns])
 
   const handleRescan = useCallback(
     async (params: { shingle_k: number; min_jaccard: number; min_containment: number }) => {
@@ -56,7 +79,7 @@ export default function App() {
         const fresh = await scanRawAnalysis(params)
         setBundle(fresh)
       } catch (err) {
-        setError(String(err))
+        setError(errorText(err))
       } finally {
         setRescanning(false)
       }
@@ -65,34 +88,41 @@ export default function App() {
   )
 
   const handleSaveReviews = useCallback(async (updates: ReviewUpdateInput[]) => {
-    const res = await saveReviewUpdates(updates)
-    setBundle((prev) =>
-      prev
-        ? {
-            ...prev,
-            decisions: res.decisions,
-            schedule: res.schedule ?? prev.schedule,
-          }
-        : prev,
-    )
+    setError(null)
+    try {
+      const res = await saveReviewUpdates(updates)
+      setBundle((prev) =>
+        prev ? { ...prev, decisions: res.decisions, schedule: res.schedule ?? prev.schedule } : prev,
+      )
+    } catch (err) {
+      setError(errorText(err))
+    }
   }, [])
 
   const handleScheduleUpdated = useCallback((schedule: IngestionSchedule) => {
     setBundle((prev) => (prev ? { ...prev, schedule } : prev))
   }, [])
 
+  if (changingPassword)
+    return (
+      <ChangePassword required={false} onDone={() => void signOut()} onCancel={() => setChangingPassword(false)} />
+    )
+
   return (
-    <StatsProvider>
       <main className="mx-auto grid max-w-7xl gap-5 px-4 py-6 text-slate-900 sm:px-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Corpus(crawl_dir) Analysis &amp; PreIngestion Planner</h1>
+            <h1 className="text-2xl font-bold tracking-tight">Corpus(crawl_dir) Analysis &amp; Table Workflow</h1>
             <p className="mt-1 text-sm text-slate-600">
               Pareto/Zipf concentration, 5-tier whole-file deduplication &amp; shingling, directory/download review,
               JSON inspection, and LPT workflow scheduling for <code>crawl_dir/raw</code> + <code>crawl_dir/runs</code>.
             </p>
           </div>
-          {activeTab !== 'run_stats' && activeTab !== 'promotion' && (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-slate-600">{me.username} · {me.role}</span>
+            <button type="button" className={secondary} onClick={() => setChangingPassword(true)}>Change password</button>
+            <button type="button" className={secondary} onClick={() => void signOut()}>Sign out</button>
+          {RAW_TABS.includes(activeTab) && can('corpus.scan') && (
             <button
               type="button"
               disabled={rescanning}
@@ -102,15 +132,16 @@ export default function App() {
               {rescanning ? 'Scanning crawl_dir/raw…' : 'Rescan crawl_dir/raw'}
             </button>
           )}
+          </div>
         </header>
 
         {/* Top Navigation Tabs */}
         <nav className="flex flex-wrap gap-1.5 border-b border-slate-200 pb-2">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
-              onClick={() => setActiveTab(t.id)}
+              onClick={() => route.go(t.id)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 activeTab === t.id
                   ? 'bg-sky-600 text-white shadow-xs'
@@ -124,17 +155,26 @@ export default function App() {
 
         {error && <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">{error}</div>}
 
-        {activeTab === 'run_stats' ? (
-          <>
-            <section className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4">
-              <RunSelector />
-              <StatusBar />
-            </section>
-            <SummaryCards />
-            <ChunkTable />
-          </>
-        ) : activeTab === 'promotion' ? (
-          <PromotionTab />
+        {activeTab === 'pipeline' ? (
+          <PipelineTab />
+        ) : activeTab === 'harness' ? (
+          <HarnessTab />
+        ) : activeTab === 'guides' ? (
+          <GuideTab />
+        ) : activeTab === 'chunks' ? (
+          <ChunkReviewTab />
+        ) : activeTab === 'indexes' ? (
+          <PlanIndexesTab />
+        ) : activeTab === 'search' ? (
+          <PlanSearchTab />
+        ) : activeTab === 'state-machine' ? null : activeTab === 'approved' ? (
+          <ApprovedTab />
+        ) : activeTab === 'labels' ? (
+          <LabelsTab />
+        ) : activeTab === 'users' ? (
+          <UsersTab />
+        ) : activeTab === 'audit' ? (
+          <AuditTab />
         ) : activeTab === 'json' ? (
           <JsonInspectorTab />
         ) : loading ? (
@@ -146,7 +186,7 @@ export default function App() {
             <p className="text-sm text-slate-600">No cached raw-corpus analysis found yet.</p>
             <button
               type="button"
-              disabled={rescanning}
+              disabled={rescanning || !can('corpus.scan')}
               onClick={() => void handleRescan({ shingle_k: 5, min_jaccard: 0.25, min_containment: 0.6 })}
               className="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700"
             >
@@ -166,6 +206,5 @@ export default function App() {
           />
         )}
       </main>
-    </StatsProvider>
   )
 }

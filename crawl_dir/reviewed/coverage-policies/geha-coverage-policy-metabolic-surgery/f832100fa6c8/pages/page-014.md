@@ -1,0 +1,16 @@
+Corporate Medical Policy
+
+In a position statement (Ghiassi et al., 2024), the ASMBS indicates that the adoption of One Anastomosis Gastric Bypass (OAGB) outside the United States has resulted in numerous publications that report on the early and mid- and long-term results. OAGB results in effective weight loss at 5 years and beyond as well as metabolic effects that are comparable to those with RYGB or sleeve gastrectomy. Evidence has also shown that OAGB is effective as a revision option after restrictive operations such as LAGB, VBG, and sleeve gastrectomy. The authors note that since the majority of the peer-reviewed evidence on OAGB is retrospective, with a few RCTs, well-designed RCTs to compare OAGB with other established bariatric procedures are encouraged. Single Anastomosis Duodeno-ileal Bypass with Sleeve Gastrectomy In an updated statement (Kallies and Rogers, 2020) on Single Anastomosis Duodeno-ileal Bypass with Sleeve Gastrectomy (SADIS), the ASMBS has concluded that SADI-S provides similar outcomes to those with the classic Biliopancreatic diversion with duodenal switch (BPD/DS) procedure and therefore should be recognized. The Society’s conclusion is that the current available peer-reviewed literature does not suggest that outcomes will differ substantially from those seen with the classic duodenal switch procedure. While the ASMBS endorses SADI-S as an appropriate metabolic surgical procedure, the society indicates that the publication of long-term safety and efficacy outcomes is still needed and strongly encouraged; concerns remain about intestinal adaptation, nutritional issues, and long-term weight loss/regain following this procedure. Sleeve Gastrectomy A 2017 ASMBS updated position statement on sleeve gastrectomy as a metabolic procedure (Ali et al., 2017) summarizes the following:
+
+- Substantial long-term outcome data published in peer-reviewed literature, including studies comparing outcomes of various surgical procedures, confirm that sleeve gastrectomy provides significant and durable weight loss, improvements in medical comorbidities, improved QOL, and low complication and mortality rates for obesity treatment.
+- Sleeve gastrectomy is now the most commonly performed procedure in the United States (~53.8% of all metabolic procedures), followed by RYGB (23.1% of all procedures) (Chaar et al., 2018).
+- In terms of initial early weight loss and improvement of most weight-related comorbid conditions, sleeve gastrectomy and RYGB appear similar.
+- Sleeve gastrectomy is an acceptable option for a primary metabolic procedure or as a first-stage procedure in high-risk patients as part of a planned, staged approach.
+- The effect of sleeve gastrectomy on GERD is less clear because GERD improvement is less predictable, and GERD may worsen or develop de novo. Preoperative counseling specific to GERD-related outcomes is recommended for all patients undergoing sleeve gastrectomy.
+- As with any metabolic procedure, long-term weight regain can occur after sleeve gastrectomy and may require one or more of a variety of reinterventions.
+- As with any bariatric procedure, long-term weight regain can occur after sleeve gastrectomy and may require one or more of a variety of reinterventions.
+Metabolic Surgery
+
+Effective Date: January 1, 2027
+
+14

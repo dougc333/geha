@@ -35,6 +35,12 @@ def document_id(document: str | Path) -> str:
     return "--".join(Path(document).with_suffix("").parts)
 
 
+def _version_rank(folder: Path) -> tuple[bool, str, str]:
+    """A fully approved run comes before page-by-page approvals, then the latest one wins."""
+    manifest = json.loads((folder / "manifest.json").read_text())
+    return manifest.get("promotion_status") == "promoted", str(manifest.get("promoted_at", "")), folder.name
+
+
 def _newest_structurally_valid_run(family: str, identifier: str) -> Path | None:
     candidates: list[tuple[str, Path]] = []
     for run in (RUNS_ROOT / family / identifier).glob("*"):
@@ -70,7 +76,7 @@ def document_artifacts(
     elif reviewed_document.is_dir():
         versions = [path for path in reviewed_document.iterdir() if (path / "manifest.json").is_file()]
         if versions:
-            return max(versions, key=lambda path: path.name)
+            return max(versions, key=_version_rank)
     if allow_candidate:
         candidate = _newest_structurally_valid_run(family, identifier)
         if candidate is not None:

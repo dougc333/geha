@@ -115,7 +115,7 @@ class TestStatsServerRawApi(unittest.IsolatedAsyncioTestCase):
                 crawl / "raw" / "medical" / "doc1.pdf",
                 ["GEHA 2026 medical benefits summary covering hospital stays and outpatient care. " * 6],
             )
-            app = create_app(crawl / "runs", crawl / "stats", crawl_root=crawl, reports_root=reports)
+            app = create_app(crawl / "runs", crawl_root=crawl, reports_root=reports)
 
             # Initially 204 before scan
             r0 = await get_raw_analysis(make_mocked_request("GET", "/api/raw-analysis", app=app))

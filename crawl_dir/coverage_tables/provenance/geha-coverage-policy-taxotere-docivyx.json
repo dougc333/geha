@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "document_id": "geha-coverage-policy-taxotere-docivyx",
+  "harness_model_calls": 0,
+  "tuned": true,
+  "source": {
+    "file": "runs/coverage-policies/geha-coverage-policy-taxotere-docivyx/batch-20261009-token-safe/input/source.pdf",
+    "sha256": "f99bde09d767624524d403e5855c06d1f242d0b5422e5a74d9573eba857d7fbf"
+  },
+  "harness": [
+    {
+      "file": "harness.py",
+      "sha256": "259683560b47d724c5da42891545936343fcbe0f37869f40d8840e33621d5477"
+    },
+    {
+      "file": "harness_fullpage.py",
+      "sha256": "a688eb203f3d2da24f390097890bdb5df0068ef2b887b050b44b1ce8df92a42f"
+    }
+  ],
+  "pymupdf": "1.28.2",
+  "table_spec": {
+    "file": "specs/geha-coverage-policy-taxotere-docivyx.json",
+    "sha256": "5c764e15db7cda17d28ba4da444bb697b6d496c86ee56a236d642dd004797d8e",
+    "expected_from": "reviewed candidate/tables/*.json in runs/coverage-policies/geha-coverage-policy-taxotere-docivyx/batch-20261009-token-safe",
+    "check": "passed",
+    "messages": []
+  },
+  "recorded_at": "2026-12-23T03:25:55.083498+00:00",
+  "pages": [
+    {
+      "page": 1,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/taxotere-docivyx/page-001.html",
+        "sha256": "ed571d47f00de0c29e4e0f85229c88b5b68dcf4641893552d0b10ebbd1b1c8ce"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-taxotere-docivyx/page-001-fullpage.json",
+        "sha256": "d92fa914256ad2d4b37c3bf30b690ec0e86cdf79ce2b76816a1e98c626b8862c"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.9913
+      }
+    },
+    {
+      "page": 2,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/taxotere-docivyx/page-002.html",
+        "sha256": "309530f44dbb475c31acab89ff889d9e11c252f0b0b164607163886217980186"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-taxotere-docivyx/page-002-fullpage.json",
+        "sha256": "3cb017a0064a422e19d46ee2320460cc3991cb94793c1a334def860eadd445ac"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 0.992
+      }
+    },
+    {
+      "page": 3,
+      "method": "harness",
+      "html": {
+        "file": "out-fullpage/taxotere-docivyx/page-003.html",
+        "sha256": "4fa388893dfb7e40d47d3a073929824eb619d0834d60eb6518d9481b6da26ccc"
+      },
+      "reproduced": true,
+      "needs_ocr": false,
+      "spec": {
+        "file": "specs/fullpage/geha-coverage-policy-taxotere-docivyx/page-003-fullpage.json",
+        "sha256": "f77eda5731087682f7c82c2650cc905fddf0b1746b6e6341510861e2acf34142"
+      },
+      "spec_status": "draft-unreviewed",
+      "check": "passed",
+      "errors": [],
+      "fidelity": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "order": 1.0
+      }
+    }
+  ]
+}

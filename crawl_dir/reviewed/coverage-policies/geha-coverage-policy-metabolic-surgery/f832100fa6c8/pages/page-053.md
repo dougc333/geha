@@ -1,0 +1,17 @@
+Corporate Medical Policy
+
+for the management of morbid obesity. However, this study is limited by the lack of a comparison group, small sample size, and short-term follow-up.
+
+Vagus Nerve Blocking Apovian et al. (2017) reported the 2-year outcomes from the ReCharge study in participants initially randomized to an active intervention. At 24 months, 123 VBLOC participants (76%) remained in the trial. Participants who presented at 24 months (n = 103) had a mean EWL of 21% (8% TWL); 58% of participants had ≥ 5% TWL, and 34% had ≥ 10% TWL. Among the subset of participants with abnormal preoperative values, significant improvements were observed in mean LDL (-16 mg/dL) and HDL cholesterol (+4 mg/dL), triglycerides (-46 mg/dL), HbA1c (-0.3%), and systolic (-11 mm Hg) and diastolic blood pressures (-10 mm Hg). QOL measures were significantly improved. Heartburn/dyspepsia and implant site pain were the most frequently reported AEs. The primary related SAE rate was 4.3%. The findings are limited by the lack of a comparison group.
+
+Morton et al. (2016) reported 12-month outcomes from the ReCharge study. Overall, 53 participants were randomized to VBLOC and 31 to sham. Qualifying obesity-related comorbidities included dyslipidemia (73%), hypertension (58%), sleep apnea (33%), and T2D (8%). The VBLOC group achieved a percentage of EWL of 33% (11% TWL) compared with 19% of EWL (6% TWL) with sham at 12 months (treatment difference, 14 percentage points; 95% CI, 7-22; p < 0.0001). Common AEs with VBLOC through 12 months were heartburn/dyspepsia and implant site pain; the majority of events were reported as mild or moderate. The authors concluded that VBLOC therapy resulted in significantly greater weight loss than the sham control in participants with moderate obesity and comorbidities; additionally, it had a well-tolerated safety profile. Longer-term outcomes are needed to demonstrate the continued durability of this procedure.
+
+Shikora et al. (2016) reported 2-year outcomes from the VBLOC DM2 study, a prospective case series in 28 participants with T2D, a BMI between 30 and 40 kg/m2, and a previous VBLOC procedure. At 24 months, the mean percentage of EWL was 22% (95% CI, 15%-28%; p < 0.0001) or 7.0% of TWL (95% CI, 5.0%-9.0%; p < 0.0001). HbA1c decreased by 0.6 percentage points (95% CI, 0.2-1.0; p = 0.0026), on average, from 7.8% at baseline. Fasting plasma glucose levels declined by 15 mg/dL (95% CI, 0-29 mg/dL; p = 0.0564), on average, from 151 mg/dL at baseline. Among participants who were hypertensive at baseline, systolic blood pressure declined by 10 mm Hg (95% CI, 2-19 mm Hg; p = 0.02), diastolic blood pressure declined by 6 mm Hg (95% CI, 0-12 mm Hg; p = 0.0423), and mean arterial pressure declined by 7 mm Hg (95% CI, 2-13 mm Hg; p = 0.014). Waist circumference was significantly reduced by 7 cm (95% CI, 4-10 cm; p < 0.0001) from a baseline of 120 cm. The most common AEs were mild or moderate heartburn, implant site pain, and constipation. The authors concluded that improvements in obesity and glycemic control were largely sustained after 2 years of treatment with VBLOC therapy, with a well- tolerated risk profile. The findings are limited by the lack of a comparison group. Randomized controlled studies, with larger participant populations, are needed to validate these findings.
+
+Metabolic Surgery
+
+Effective Date: January 1, 2027
+
+Next Review Date: September 1, 2027
+
+53
