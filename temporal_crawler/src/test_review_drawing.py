@@ -31,12 +31,13 @@ def main():
             for name in ("source.png", "detected.json"):
                 shutil.copyfile(original / "pages" / page / name, target / name)
         seed_box_navigation(fixture)
-        common.write_json(fixture / "table-extraction-audit.json", {"docling": {"candidates": [
-            {"page": 34, "bbox": [40, 80, 520, 275], "rows": 6, "columns": 4,
-             "text_sample": ["Sample financial statement"], "status": "needs-box-review"},
-            {"page": 34, "bbox": [40, 400, 520, 550], "rows": 4, "columns": 3,
-             "text_sample": ["Second table"], "status": "needs-box-review"},
-        ]}})
+        def spec(table, bbox, rows, columns, text):
+            return {"id": f"page-0034-table-{table}", "document": "microsoft", "page": 34, "table": table, "title": "", "bbox": bbox,
+                    "rows": rows, "columns": columns, "checks": [], "source": {"sha256": ""}, "currency_signs_moved": 0,
+                    "made_by": {"docling": "test", "file": "src/table_specs.py", "function": "read_tables", "line": 1},
+                    "cells": [{"row": 0, "column": 0, "row_span": 1, "column_span": 1, "header": False, "text": text, "bbox": None}]}
+
+        specs = [spec(1, [40, 80, 520, 275], 6, 4, "Sample financial statement"), spec(2, [40, 400, 520, 550], 4, 3, "Second table")]
         describe = AsyncMock(return_value=SimpleNamespace(status=WorkflowExecutionStatus.RUNNING))
         review.app.state.temporal = Mock(start_workflow=AsyncMock(),
                                          get_workflow_handle=Mock(return_value=SimpleNamespace(describe=describe)))
@@ -45,6 +46,7 @@ def main():
         with (patch.object(common, "OUTPUT", output),
               patch.object(review, "OUTPUT", output),
               patch.object(review, "active_documents", return_value=["microsoft"]),
+              patch.object(review, "saved_specs", lambda document, page=None: [item for item in specs if page in (None, item["page"])]),
               patch.object(review, "check_origin")):
             thread = threading.Thread(target=server.run, daemon=True)
             thread.start()
@@ -88,7 +90,7 @@ def verify(fixture):
         page = browser.new_page(viewport={"width": 1400, "height": 1050})
         page.add_init_script("Object.defineProperty(Crypto.prototype, 'randomUUID', {value: undefined})")
         page.goto("http://127.0.0.1:4191/")
-        expect(page.get_by_text("Box detector: PyMuPDF")).to_be_visible()
+        expect(page.get_by_text("Box detector: PyMuPDF")).to_have_count(0)
         page.get_by_role("button", name="Page 7 1 boxes").click()
         expect(page.get_by_role("heading", name="Source page 7")).to_be_visible()
         expect(page.locator(".items").get_by_text("PyMuPDF", exact=False)).to_be_visible()
@@ -206,7 +208,7 @@ def verify_box_navigation(fixture):
         page.get_by_role("button", name="Next", exact=True).click()
         expect(page.get_by_role("heading", name="Source page 31")).to_be_visible()
         page.get_by_role("button", name="Previous", exact=True).click()
-        expect(page.get_by_text("3 rows", exact=False)).to_be_visible()
+        expect(page.locator(".extraction-result")).to_contain_text("3 rows")
         expect(page.get_by_role("button", name="Next", exact=True)).to_be_in_viewport()
         assert page.evaluate("window.scrollY") == 0
         print("Verified next page, box navigation across empty pages, selection within a page, and reopening an approved result.")

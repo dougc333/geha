@@ -86,6 +86,128 @@ function TextPreview({src, label='Markdown'}) {
   </div>;
 }
 
+const CHECK_STATUS = {passed:['✓','Matches the PDF'], failed:['✗','Doesn’t match the PDF'],
+  'by-position':['✓','Read by position'], 'not-checked':['–','Not checked']};
+
+/** Which code or model read this box, what was checked, and links to the functions that did it. */
+function Provenance({result}) {
+  const [open, setOpen] = useState(null);
+  const provenance = result.provenance;
+  if (!provenance) return <section className="provenance" aria-label="How it was read and checked">
+    <h3>How it was read and checked</h3>
+    <p className="hint">Not recorded. This was extracted before the app saved it. Re-extract to record it.</p>
+  </section>;
+  const reader = provenance.read_by;
+  const old = [reader, ...provenance.checks.map(check => check.checked_by)].some(item => item.current === false);
+  return <section className="provenance" aria-label="How it was read and checked">
+    <h3>How it was read and checked</h3>
+    <dl>
+      <dt>Read by</dt>
+      <dd>{reader.kind === 'llm' && <span>LLM {reader.model.split('/').at(-1)}, called from </span>}
+        <CodeLink item={reader} onOpen={setOpen}/></dd>
+      {provenance.checks.map(check => {
+        const [mark, words] = CHECK_STATUS[check.status];
+        return <React.Fragment key={check.name}>
+          <dt>{check.name}</dt>
+          <dd>
+            <strong className={`check-${check.status}`}>{mark} {words}</strong>
+            {check.note && <span>{check.note}.</span>}
+            {check.issues.length > 0 && <ul>{check.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
+            <span className="hint">{check.status === 'by-position' ? 'Read by ' : 'Checked by '}<CodeLink item={check.checked_by} onOpen={setOpen}/></span>
+          </dd>
+        </React.Fragment>;
+      })}
+      {provenance.checks.length === 0 && <><dt>Checks</dt><dd>Code doesn’t check charts and figures. Only the LLM reviewed this one.</dd></>}
+    </dl>
+    {old && <p className="old-code">Made with older code. Re-extract to use the current code.</p>}
+    {open && <CodeViewer item={open} onClose={() => setOpen(null)}/>}
+  </section>;
+}
+
+const sameTable = (first, second) => {
+  const width = Math.min(first[2], second[2]) - Math.max(first[0], second[0]);
+  const height = Math.min(first[3], second[3]) - Math.max(first[1], second[1]);
+  const smaller = Math.min(...[first, second].map(box => (box[2] - box[0]) * (box[3] - box[1])));
+  return width > 0 && height > 0 && width * height > smaller / 2;
+};
+
+/** The saved Docling spec of each table on the page, at the bottom of the review panel. */
+function TableSpecs({specs, chosen, shown, onChoose, onShow}) {
+  const [code, setCode] = useState(null);
+  if (!specs) return <section className="table-specs"><h2>Table spec</h2><p className="hint">Loading…</p></section>;
+  if (!specs.length) return <section className="table-specs"><h2>Table spec</h2><p className="hint">Docling found no table on this page.</p></section>;
+  const {spec, file, pdf_changed: changed} = specs.find(item => item.spec.id === chosen) || specs[0];
+  const cells = new Map(spec.cells.map(cell => [`${cell.row}/${cell.column}`, cell]));
+  const covered = new Set(spec.cells.flatMap(cell => Array.from({length:cell.row_span * cell.column_span},
+    (_, index) => `${cell.row + Math.floor(index / cell.column_span)}/${cell.column + index % cell.column_span}`)));
+  return <section className="table-specs" aria-label="Table spec">
+    <header>
+      <h2>Table spec</h2>
+      {specs.length > 1 && <div className="cluster" role="group" aria-label="Tables on this page">
+        {specs.map(item => <button key={item.spec.id} aria-pressed={item.spec.id === spec.id} onClick={() => onChoose(item.spec.id)}>
+          Table {item.spec.table}{item.to_review ? ' ⚠' : ''}</button>)}
+      </div>}
+      <button aria-pressed={shown} onClick={() => onShow(!shown)}>{shown ? 'Hide spec boxes' : 'Show spec boxes'}</button>
+    </header>
+    <p><strong>{spec.title || `Table ${spec.table}`}</strong> <span className="hint">page {spec.page}, {spec.rows} rows, {spec.columns} columns</span></p>
+    <p className="hint">{file}</p>
+    {changed && <p className="old-code">The PDF changed after this spec was made. Build the specs again.</p>}
+    <dl>
+      <dt>Read by</dt>
+      <dd>Docling {spec.made_by.docling}, from <CodeLink item={spec.made_by} onOpen={setCode}/></dd>
+      {spec.checks.map(check => {
+        const [mark, words] = CHECK_STATUS[check.status];
+        return <React.Fragment key={check.name}><dt>{check.name}</dt><dd>
+          <strong className={`check-${check.status}`}>{mark} {words}</strong>{check.note && <span>{check.note}.</span>}
+          {check.issues.length > 0 && <ul>{check.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
+        </dd></React.Fragment>;
+      })}
+    </dl>
+    <div className="spec-scroll" tabIndex={0} role="region" aria-label="Table as Docling read it"><table><tbody>
+      {Array.from({length:spec.rows}, (_, row) => <tr key={row}>{Array.from({length:spec.columns}, (_, column) => {
+        const cell = cells.get(`${row}/${column}`);
+        if (!cell) return covered.has(`${row}/${column}`) ? null : <td key={column}/>;
+        const Tag = cell.header ? 'th' : 'td';
+        return <Tag key={column} rowSpan={cell.row_span} colSpan={cell.column_span}>{cell.text}</Tag>;
+      })}</tr>)}
+    </tbody></table></div>
+    <details open><summary>Spec file</summary><pre tabIndex={0} aria-label="Spec file">{JSON.stringify(spec, null, 2)}</pre></details>
+    {code && <CodeViewer item={code} onClose={() => setCode(null)}/>}
+  </section>;
+}
+
+function CodeLink({item, onOpen}) {
+  return <button type="button" className="code-link" onClick={() => onOpen(item)}>
+    <code>{item.function}()</code> in {item.file}, line {item.line}</button>;
+}
+
+function CodeViewer({item, onClose}) {
+  const dialog = useRef(null);
+  const start = useRef(null);
+  const [code, setCode] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => { dialog.current.showModal(); }, []);
+  useEffect(() => {
+    json(`/api/code?${new URLSearchParams({file:item.file,function:item.function})}`).then(setCode)
+      .catch(problem => setError(problem.message));
+  }, [item]);
+  useLayoutEffect(() => { start.current?.scrollIntoView({block:'start'}); }, [code]);
+  return <dialog ref={dialog} className="code-viewer" aria-label={`Code of ${item.function}`} onClose={onClose}>
+    <header>
+      <strong>{item.function}() in {item.file}</strong>
+      <button type="button" onClick={() => dialog.current.close()}>Close</button>
+    </header>
+    {item.current === false && <p className="old-code">This file changed after the extraction. You are looking at the current code.</p>}
+    {error && <p className="extraction-error" role="alert">{error}</p>}
+    {code && !code.line && <p className="hint">This function is no longer in the file.</p>}
+    {code && <pre tabIndex={0}>{code.text.split('\n').map((line, index) => {
+      const number = index + 1;
+      return <span key={number} ref={number === code.line ? start : null}
+        className={number >= code.line && number <= code.end_line ? 'in-function' : ''}><i>{number}</i>{line}{'\n'}</span>;
+    })}</pre>}
+  </dialog>;
+}
+
 function FigureComparison({result,mode,iteration}) {
   const file = name => result?.assets?.includes(name) ? asset(`${result.path}/${name}`) : null;
   const activeMode = iteration?.mode || mode;
@@ -325,6 +447,10 @@ function App() {
   const [onlyBoxes,setOnlyBoxes] = useState(false);
   const [queue,setQueue] = useState('pages');
   const [docling,setDocling] = useState([]);
+  const [specPages,setSpecPages] = useState({});
+  const [specId,setSpecId] = useState('');
+  const [showSpecs,setShowSpecs] = useState(false);
+  const [reviewId,setReviewId] = useState('');
   const [candidateId,setCandidateId] = useState('');
   const [view,setView] = useState('html');
   const [iteration,setIteration] = useState('selected');
@@ -351,7 +477,13 @@ function App() {
   const pendingCount = pendingPages.reduce((total, page) => total + page.table_boxes, 0);
   const doclingRemaining = docling.filter(item => candidateState(item) !== 'approved').length;
   const candidate = queue === 'docling' && docling.find(item => item.id === candidateId && item.page === n);
-  const candidateBox = candidate && boxes.find(box => box.id === candidate.id);
+  const candidateBox = candidate && boxOf(candidate, boxes);
+  const specs = specPages[pageKey];
+  const toReview = docling.filter(item => item.issues.length);
+  const reviewing = queue === 'review' ? toReview.find(item => item.id === reviewId && item.page === n) : undefined;
+  const reviewIndex = toReview.indexOf(reviewing);
+  const specShown = reviewing ? reviewing.spec : specs?.some(item => item.spec.id === specId) ? specId
+    : specs?.find(item => chosen && sameTable(item.spec.bbox, chosen.bbox))?.spec.id;
   const candidateIndex = candidate ? docling.indexOf(candidate) : -1;
   const visiblePages = (current?.page_summaries || []).filter(page => !onlyBoxes || pageHasBoxes(page));
   const boxPages = queue === 'pending' ? pendingPages : current?.page_summaries || [];
@@ -395,6 +527,16 @@ function App() {
       .catch(error => { if (error.name !== 'AbortError') setMessage(error.message); });
     return () => controller.abort();
   }, [doc]);
+
+  useEffect(() => {
+    if (!doc || specPages[pageKey]) return;
+    const controller = new AbortController();
+    json(`${prefix}/specs`, {signal:controller.signal}).then(found => setSpecPages(previous => ({...previous,[pageKey]:found})))
+      .catch(error => { if (error.name !== 'AbortError') setMessage(error.message); });
+    return () => controller.abort();
+  }, [pageKey]);
+
+  useEffect(() => setSpecId(''), [pageKey, chosen?.id]);
 
   useEffect(() => {
     if (!doc) return;
@@ -452,7 +594,7 @@ function App() {
     const viewport = list.getBoundingClientRect();
     if (bounds.top < viewport.top) list.scrollTop += bounds.top - viewport.top;
     else if (bounds.bottom > viewport.bottom) list.scrollTop += bounds.bottom - viewport.bottom;
-  }, [n, doc, onlyBoxes, queue, candidateId]);
+  }, [n, doc, onlyBoxes, queue, candidateId, reviewId]);
 
   useLayoutEffect(() => {
     const page = requestedPage.current;
@@ -465,9 +607,9 @@ function App() {
   }, [doc, current?.pages, n]);
 
   useLayoutEffect(() => {
-    if (gesture.current || !selection.reveal || (!candidate && !chosen)) return;
+    if (gesture.current || !selection.reveal || (!candidate && !chosen && !reviewing)) return;
     const scroller = scrollPane.current;
-    const selector = candidate && !candidateBox ? '.box.docling-preview' : '.box.active';
+    const selector = reviewing ? '.review-mark.active' : candidate && !candidateBox ? '.box.docling-preview' : '.box.active';
     const box = scroller?.querySelector(selector);
     if (!box) return;
     const region = box.getBoundingClientRect();
@@ -475,7 +617,12 @@ function App() {
     if (region.top < viewport.top + 24 || region.bottom > viewport.bottom - 12) {
       scrollSource(scroller.scrollTop + region.top - viewport.top - 28);
     }
-  }, [selection, chosen?.id, candidate?.id, candidateBox?.id, doc, n]);
+  }, [selection, chosen?.id, candidate?.id, candidateBox?.id, reviewing?.id, doc, n]);
+
+  useEffect(() => {
+    const panel = reviewing && specs && document.querySelector('.table-specs');
+    if (panel) panel.scrollIntoView({block:'start'});
+  }, [reviewing?.id, Boolean(specs)]);
 
   useEffect(() => () => cancelAnimationFrame(scrollFrame.current), []);
 
@@ -562,23 +709,46 @@ function App() {
     if (previous !== scroller.scrollTop) expectedScrollTop.current = scroller.scrollTop;
   }
 
+  /** The box on the page that covers this Docling table, whoever drew it. */
+  function boxOf(item, list) {
+    return list.find(box => box.id === item.id) || list.find(box => box.kind === 'table' && sameTable(box.bbox, item.bbox));
+  }
+
   function candidateState(item) {
     const key = `${doc}/${item.page}`;
     const saved = pages[key];
     if (!saved) return item.state;
-    if (!applyChanges(saved.boxes, drafts[key]).some(box => box.id === item.id)) return 'candidate';
+    if (!boxOf(item, applyChanges(saved.boxes, drafts[key]))) return 'candidate';
     return saved.approved && !drafts[key] ? 'approved' : 'added';
   }
 
   function openCandidate(item) {
     setCandidateId(item.id);
     switchPage(item.page);
-    select(item.id, false, true);
+    const list = applyChanges(pages[`${doc}/${item.page}`]?.boxes || [], drafts[`${doc}/${item.page}`]);
+    select(boxOf(item, list)?.id || item.id, false, true);
+  }
+
+  function openReview(item) {
+    setReviewId(item.id);
+    switchPage(item.page);
+    const list = applyChanges(pages[`${doc}/${item.page}`]?.boxes || [], drafts[`${doc}/${item.page}`]);
+    select(boxOf(item, list)?.id || '', false, true);
+  }
+
+  /** In the review list, the buttons in the spec panel move the list too. A table that passed closes the list. */
+  function chooseSpec(id) {
+    const item = queue === 'review' && toReview.find(item => item.page === n && item.spec === id);
+    if (item) return openReview(item);
+    if (queue === 'review') openQueue('pages');
+    setSpecId(id);
   }
 
   function openQueue(mode) {
     setQueue(mode);
     setCandidateId('');
+    setReviewId('');
+    if (mode === 'review' && toReview.length) openReview(toReview.find(item => item.page >= n) || toReview[0]);
     if (mode === 'pending' && !pendingPages.some(page => page.page === n) && pendingPages.length) {
       switchPage(pendingPages[0].page);
     }
@@ -656,6 +826,7 @@ function App() {
       setDocling([]);
       setQueue('pages');
       setCandidateId('');
+      setReviewId('');
       setMessage('');
       select('');
     }
@@ -866,14 +1037,20 @@ function App() {
         </button>
         <button aria-pressed={queue==='docling'} disabled={pending || !docling.length}
           onClick={()=>openQueue('docling')}>Review Docling candidates ({doclingRemaining})</button>
+        <button className="review-button" aria-pressed={queue==='review'} disabled={pending || !toReview.length}
+          onClick={()=>openQueue('review')}>⚠ Tables to review ({toReview.length})</button>
       </nav>
       <span role="status">{message}</span>
     </div>
-    <main className={queue === 'docling' ? 'candidate-queue' : undefined}>
+    <main className={['docling','review'].includes(queue) ? 'candidate-queue' : undefined}>
       <aside className="rail" ref={rail}
-        aria-label={queue==='docling' ? 'Docling candidates' : queue==='pending' ? 'Pending table boxes' : 'Document pages'}>
+        aria-label={queue==='review' ? 'Tables to review' : queue==='docling' ? 'Docling candidates' : queue==='pending' ? 'Pending table boxes' : 'Document pages'}>
         {queue==='pending' && !pendingPages.length && <p className="hint">No tables awaiting approval.</p>}
-        {queue==='docling' ? docling.map(item => {
+        {queue==='review' ? toReview.map(item => <button key={item.id} aria-current={reviewing?.id===item.id?'page':undefined}
+          disabled={pending} onClick={()=>openReview(item)}>
+          Page {item.page} <small>Table {item.table}</small>
+          <small className="review-flag">⚠ {item.issues.length} {item.issues.length === 1 ? 'problem' : 'problems'}</small>
+        </button>) : queue==='docling' ? docling.map(item => {
           const state = candidateState(item);
           return <button key={item.id} aria-current={candidate?.id===item.id?'page':undefined}
             disabled={pending} onClick={()=>openCandidate(item)}>
@@ -884,6 +1061,7 @@ function App() {
           aria-current={page.page===n?'page':undefined} onClick={()=>switchPage(page.page)} disabled={pending}>
           Page {page.page} <small>{queue==='pending' ? `${page.table_boxes} awaiting approval`
             : drafts[`${doc}/${page.page}`]?'Unsaved edits':page.approved?'Approved':page.boxes?`${page.boxes} boxes`:'No boxes'}</small>
+          {toReview.some(item => item.page === page.page) && <small className="review-flag">⚠ Table to review</small>}
         </button>)}
       </aside>
       <section className="source pane">
@@ -891,6 +1069,8 @@ function App() {
           <div className="cluster">
             <button aria-label="Zoom out" onClick={()=>setZoom(z=>Math.max(65,z-15))}>−</button><span>{zoom}%</span>
             <button aria-label="Zoom in" onClick={()=>setZoom(z=>Math.min(200,z+15))}>+</button>
+            <button aria-pressed={showSpecs} disabled={!specs?.length} onClick={()=>setShowSpecs(shown=>!shown)}>
+              {showSpecs ? 'Hide spec boxes' : 'Show spec boxes'}</button>
             {doc && <a target="_blank" rel="noreferrer" href={`/api/documents/${doc}/source#page=${n}`}>Open full PDF</a>}
           </div>
         </header>
@@ -921,6 +1101,16 @@ function App() {
                   aria-label="Docling candidate outline" style={pos(candidate.bbox,page)}>
                   <span className="tag">Docling candidate</span>
                 </div>}
+                {toReview.filter(item => item.page === page.page).map(item => <div key={item.id} style={pos(item.bbox,page)}
+                  className={`review-mark ${reviewing?.id === item.id ? 'active' : ''}`}><span>⚠ Needs review</span></div>)}
+                {showSpecs && <svg className="spec-boxes" viewBox={`0 0 ${page.width} ${page.height}`} preserveAspectRatio="none"
+                  role="img" aria-label={`Spec boxes of ${specPages[key]?.length || 0} tables`}>
+                  {(specPages[key] || []).map(({spec}) => <g key={spec.id}>
+                    {spec.cells.map((cell, index) => cell.bbox && <rect key={index} className={cell.header ? 'spec-header' : 'spec-cell'}
+                      x={cell.bbox[0]} y={cell.bbox[1]} width={cell.bbox[2]-cell.bbox[0]} height={cell.bbox[3]-cell.bbox[1]}/>)}
+                    <rect className="spec-table" x={spec.bbox[0]} y={spec.bbox[1]} width={spec.bbox[2]-spec.bbox[0]} height={spec.bbox[3]-spec.bbox[1]}/>
+                  </g>)}
+                </svg>}
                 {preview?.key === key && <div className="box preview" style={pos(preview.bbox,page)}/>}
               </div>
             </div>;
@@ -931,6 +1121,13 @@ function App() {
       <section className="review pane">
         <header className="panehead"><h2>Region review</h2><span className={'state '+(data?.approved&&!dirty?'approved':'')}>
           {savingBoxes?'Saving…':dirty?'Unsaved changes':approved?'Boxes approved':'Approval pending'}</span></header>
+        {reviewing && <nav className="actions box-navigation" aria-label="Tables to review navigation">
+          <button disabled={pending || reviewIndex <= 0}
+            onClick={()=>openReview(toReview[reviewIndex - 1])}>Previous table</button>
+          <span>⚠ {reviewIndex + 1} of {toReview.length} to review</span>
+          <button disabled={pending || reviewIndex + 1 >= toReview.length}
+            onClick={()=>openReview(toReview[reviewIndex + 1])}>Next table</button>
+        </nav>}
         {candidate && <nav className="actions box-navigation" aria-label="Candidate navigation">
           <button disabled={pending || candidateIndex <= 0}
             onClick={()=>openCandidate(docling[candidateIndex - 1])}>Previous candidate</button>
@@ -974,7 +1171,6 @@ function App() {
             {approved ? 'Boxes approved' : 'Approve boxes'}
           </button>
         </div>
-        <div className="detector">Box detector: PyMuPDF</div>
         <div className="items" aria-label="Detected boxes">
           {!boxes.length && <p className="hint">No regions on this page.</p>}
           {boxes.map((box,index)=><button key={box.id} aria-pressed={chosen?.id===box.id} onClick={()=>select(box.id, false, true)}>
@@ -1067,6 +1263,7 @@ function App() {
                 : listResult ? `${result.item_count} items` : `${result.rows} rows`} · {result.seconds.toFixed(2)} s</span>
               {figureResult && <span>{result.provider || 'fireworks'} · {result.model}</span>}
             </div>
+            <Provenance key={result.path} result={result}/>
             {figureResult && <div className="actions figure-approvals">
               <button className="primary" disabled={pending || displayingPrevious || result.status !== 'passed' || result.error_count !== 0
                 || result.verification_mode !== 'both' || result.reconstruction_approval?.approved}
@@ -1090,6 +1287,7 @@ function App() {
             : retryExtraction ? 'Select a box to view its result.'
             : boxes.length ? 'Click Extract to start processing the approved boxes.'
             : 'Add and approve a box to extract it.'}</p>}
+          {doc && <TableSpecs specs={specs} chosen={specShown} shown={showSpecs} onChoose={chooseSpec} onShow={setShowSpecs}/>}
         </div>
       </section>
     </main>

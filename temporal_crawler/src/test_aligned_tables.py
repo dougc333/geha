@@ -31,7 +31,7 @@ def run():
         copyfile(original, target / "source.pdf")
         box = {"id": "test-table", "kind": "table", "bbox": BOX}
         write_json(target / "approvals" / "1.json", {"revision": 1, "approved": True, "boxes": [box]})
-        with patch.object(documents, "page_dir", return_value=target):
+        with patch.object(documents, "page_dir", return_value=target), patch.object(documents, "docling_spec", return_value=None):
             report = documents.extract_region("microsoft", 30, 1, box["id"])
         assert report["rows"] == 2 and report["title"] == "General and Administrative", report
         assert report["method"] == "pymupdf-aligned-text"
@@ -138,7 +138,52 @@ def check_income_statement_and_previous_fallback():
         assert len(previous.rows) == 6
 
 
+DEBT_BOX = [28.983231046098474, 69.59142001147399, 568.1250519126944, 277.9435650086055]
+
+
+def check_group_headers():
+    source = page_dir("microsoft", 56) / "source.pdf"
+    with fitz.open(source) as pdf:
+        page = pdf[0]
+        result = table_from_alignment(page, fitz.Rect(DEBT_BOX))
+        assert result.title == "Unrealized Losses on Debt Investments"
+        assert result.rows[0] == [
+            "(In millions)", "Less than 12 Months Fair Value", "Less than 12 Months Unrealized Losses",
+            "12 Months or Greater Fair Value", "12 Months or Greater Unrealized Losses",
+            "Total Fair Value", "Total Unrealized Losses",
+        ]
+        assert result.group_rows == {1} and result.rows[1][0] == "June 30, 2026"
+        assert result.rows[2] == [
+            "U.S. government and agency securities", "$ 19,100", "$ (100)", "$ 22,042", "$ (1,054)", "$ 41,142", "$ (1,154)",
+        ]
+        assert result.rows[-1] == ["Total", "$ 25,145", "$ (137)", "$ 23,232", "$ (1,137)", "$ 48,377", "$ (1,274)"]
+        assert [(first, last) for first, last, _ in result.header_groups] == [(1, 2), (3, 4)]
+        assert result.html(1).count('colspan="2"') == 2 and result.html(1).count('rowspan="2"') == 3
+
+        prior = table_from_alignment(page, fitz.Rect(37, 280, 560, 430))
+        assert prior.rows[-1] == ["Total", "$ 4,560", "$ (65)", "$ 38,176", "$ (1,560)", "$ 42,736", "$ (1,625)"]
+        maturities = table_from_alignment(page, fitz.Rect(30, 480, 568, 645))
+        assert maturities.rows[0] == ["(In millions)", "Adjusted Cost Basis", "Estimated Fair Value"]
+        assert maturities.rows[-1] == ["Total", "$ 72,170", "$ 71,084"] and not maturities.header_groups
+
+        # One number missing from a row: reject the table, so it can't lose the rows below without a warning.
+        page.add_redact_annot(fitz.Rect(370, 212, 392, 220))
+        page.apply_redactions()
+        assert table_from_alignment(page, fitz.Rect(DEBT_BOX)) is None
+
+    with TemporaryDirectory(dir=OUTPUT) as folder:
+        target = Path(folder)
+        copyfile(source, target / "source.pdf")
+        box = {"id": "group-headers", "kind": "table", "bbox": DEBT_BOX}
+        write_json(target / "approvals" / "1.json", {"revision": 1, "approved": True, "boxes": [box]})
+        with patch.object(documents, "page_dir", return_value=target), patch.object(documents, "docling_spec", return_value=None):
+            report = documents.extract_region("microsoft", 56, 1, box["id"])
+        assert report["status"] == "passed" and report["method"] == "pymupdf-aligned-text", report
+        print(report)
+
+
 if __name__ == "__main__":
+    check_group_headers()
     check_groups_and_bullets()
     check_repurchase_and_dividends()
     check_unearned_revenue_schedule()

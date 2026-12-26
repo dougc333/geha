@@ -13,8 +13,12 @@ from temporalio import activity
 from temporalio.exceptions import ApplicationError
 
 from aligned_tables import bullet_list_from_alignment, table_from_alignment
+from approval_gate import file_digest
+from code_refs import reference
 from common import extraction_dir, OUTPUT, doc_dir, local_cache, page_dir, read_json, source_pdf, write_json
 from compare_parsers.pymupdf import coordinates, figure_boxes, overlap, rect, tables_on
+from table_checks import check_columns, check_table, check_words, read_source
+from table_specs import failed as spec_failed, saved as saved_specs, table_markup
 
 
 @activity.defn
@@ -184,6 +188,58 @@ def similarity(source, rendered):
     return min(hits_a/a_ink, hits_b/b_ink)
 
 
+def llm_provenance(report: dict) -> dict:
+    """Which model wrote the HTML, and what the code found when it compared a table with the PDF."""
+    from figure_reconstruction import run_figure_reconstruction
+    checks = report["mode_results"][report["main_mode"]].get("checks", [])
+    checkers = {"Words and numbers": check_words, "Columns": check_columns}
+    return {"read_by": {"kind": "llm", "model": report["model"], **reference(run_figure_reconstruction)},
+            "checks": [{**item, "checked_by": reference(checkers[item["name"]])} for item in checks]}
+
+
+def docling_spec(document: str, number: int, bounds) -> dict | None:
+    """The saved Docling spec of the one table in this box, unless the PDF has changed since it was made."""
+    inside = [spec for spec in saved_specs(document, number)
+              if (rect(spec["bbox"]) & bounds).get_area() >= .8 * rect(spec["bbox"]).get_area()]
+    if len(inside) != 1 or inside[0]["source"]["sha256"] != file_digest(source_pdf(document)):
+        return None
+    return inside[0]
+
+
+def extract_from_spec(spec: dict, page_pdf, out, record) -> dict:
+    """Write a table's files from its spec. No model is called."""
+    from figure_reconstruction import html_to_markdown, render_html
+    record(f"Using the Docling spec {spec['id']}, which matches the PDF. No LLM call")
+    table = table_markup(spec)
+    (out / "table.html").write_text(
+        "<!doctype html><meta charset='utf-8'><style>body{margin:0;background:#fff;color:#151515;font:12px/1.2 Arial}"
+        "table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:2px 5px;text-align:left;vertical-align:top}"
+        "th{background:#eef2f6}</style>" + table, encoding="utf-8")
+    (out / "table.md").write_text((f"## {spec['title']}\n\n" if spec["title"] else "") + html_to_markdown(table), encoding="utf-8")
+    left, top, right, bottom = spec["bbox"]
+    with fitz.open(page_pdf) as pdf:
+        page = pdf[0]
+        page.get_pixmap(clip=rect([left - 2, top - 2, right + 2, bottom + 2]) & page.rect, matrix=fitz.Matrix(1.45, 1.45)).save(out / "source.png")
+    record("Creating PNG")
+    render_html(out / "table.html", out / "table.png", round((right - left) * 1.45), 200, 1)
+    checkers = {"Words and numbers": check_words, "Columns": check_columns}
+    return {"status": "passed", "iterations": [], "method": "docling-spec", "title": spec["title"], "table_bbox": spec["bbox"],
+            "rows": len({cell["row"] for cell in spec["cells"] if not cell["header"]}), "spec": f"specs/{spec['document']}/{spec['id']}.json",
+            "provenance": {"read_by": {"kind": "code", **{key: spec["made_by"][key] for key in ("function", "file", "line", "sha256")}},
+                           "checks": [{**check, "checked_by": reference(checkers[check["name"]])} for check in spec["checks"]]}}
+
+
+def reader_provenance(reader, errors: list[str]) -> dict:
+    """Which function read the PDF. The loop in extract_region compared its words with the PDF."""
+    checked_by = reference(extract_region)
+    return {"read_by": {"kind": "code", **reference(reader)}, "checks": [
+        {"name": "Words and numbers", "status": "failed" if errors else "passed", "issues": errors,
+         "note": "" if errors else "The HTML has the same words and numbers as the PDF text it was read from", "checked_by": checked_by},
+        {"name": "Columns", "status": "by-position", "issues": [],
+         "note": "Each value was read from its place on the page", "checked_by": reference(reader)},
+    ]}
+
+
 @activity.defn
 def extract_region(document: str, number: int, revision: int, box_id: str, attempt: int = 0,
                    verification_mode: str = "both") -> dict:
@@ -218,7 +274,15 @@ def extract_region(document: str, number: int, revision: int, box_id: str, attem
             record(f"Figure reconstruction failed: {error}")
             raise
         report.update(seconds=round(time.perf_counter() - start, 5),
-                      path=str(out.relative_to(OUTPUT)))
+                      path=str(out.relative_to(OUTPUT)), provenance=llm_provenance(report))
+        record("Writing verification.json")
+        write_json(out / "verification.json", report)
+        record("Saved verification.json")
+        return report
+    spec = docling_spec(document, number, bounds) if region["kind"] == "table" else None
+    if spec and not spec_failed(spec):
+        report = extract_from_spec(spec, target / "source.pdf", out, record)
+        report.update(seconds=round(time.perf_counter() - start, 5), path=str(out.relative_to(OUTPUT)))
         record("Writing verification.json")
         write_json(out / "verification.json", report)
         record("Saved verification.json")
@@ -233,7 +297,8 @@ def extract_region(document: str, number: int, revision: int, box_id: str, attem
         original = page.get_text(clip=bounds)
         if region["kind"] == "table":
             padded = fitz.Rect(bounds.x0 - 1, bounds.y0 - 1, bounds.x1 + 1, bounds.y1 + 1) & page.rect
-            found = tables_on(page, clip=padded)
+            # Where Docling failed, the simple table finder isn't trusted either: the LLM reads it and the same checks run.
+            found = [] if spec else tables_on(page, clip=padded)
             selected = max(found, key=lambda table: overlap(table[0], bounds)) if found else None
             rows = selected[1] if selected else []
             if selected:
@@ -256,14 +321,16 @@ def extract_region(document: str, number: int, revision: int, box_id: str, attem
     if region["kind"] == "table" and not rows and not structured:
         from figure_reconstruction import run_figure_pair
         record("No deterministic table cells detected; switching to visual + text figure reconstruction")
+        with fitz.open(target / "source.pdf") as pdf:
+            printed = read_source(pdf[0], bounds)
         try:
-            report = run_figure_pair(target / "source.pdf", bounds, out, record)
+            report = run_figure_pair(target / "source.pdf", bounds, out, record, check=lambda markup: check_table(markup, printed))
         except Exception as error:
             record(f"Figure reconstruction fallback failed: {error}")
             raise
         report.update(seconds=round(time.perf_counter() - start, 5),
                       path=str(out.relative_to(OUTPUT)), source_kind="table",
-                      method="llm-figure-fallback")
+                      method="llm-figure-fallback", provenance=llm_provenance(report))
         record("Writing verification.json")
         write_json(out / "verification.json", report)
         record("Saved verification.json")
@@ -333,6 +400,9 @@ def extract_region(document: str, number: int, revision: int, box_id: str, attem
     report = {"status": status, "iterations": history, "rows": row_count,
               "seconds": round(time.perf_counter() - start, 5),
               "path": str(out.relative_to(OUTPUT))}
+    if history:
+        reader = aligned.reader if aligned else bullet_list_from_alignment if bullets else tables_on if region["kind"] == "table" else figure_data
+        report["provenance"] = reader_provenance(reader, best["errors"])
     if aligned:
         report.update(method="pymupdf-aligned-text", title=aligned.title, table_bbox=coordinates(aligned.bounds))
         if aligned.group_rows:

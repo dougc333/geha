@@ -43,6 +43,8 @@ class AlignedTable:
     group_rows: set[int]
     column_labels: list[str] | None = None
     footnotes: list[list[Line]] = field(default_factory=list)
+    header_groups: list[tuple[int, int, list[Line]]] = field(default_factory=list)  # first column, last column, words
+    reader: object = None  # the function that read it
 
     @property
     def rows(self):
@@ -55,7 +57,27 @@ class AlignedTable:
     def source_text(self):
         lines = [line for row in self.cells for cell in row for line in cell]
         lines.extend(line for note in self.footnotes for line in note)
+        lines.extend(line for *_, words in self.header_groups for line in words)
         return " ".join(line.text for line in lines)
+
+    def grouped_header(self, iteration):
+        """Two header rows: groups such as "Less than 12 Months" over the columns they cover."""
+        def cell(lines, attributes):
+            return f"<th {attributes}>" + " ".join(positioned_text(line, self.bounds, iteration) for line in lines) + "</th>"
+
+        starts = {first: (last, words) for first, last, words in self.header_groups}
+        grouped = {column for first, last, _ in self.header_groups for column in range(first, last + 1)}
+        top, bottom = [], []
+        for column, lines in enumerate(self.cells[0]):
+            name = f'aria-label="{escape(self.column_labels[column], quote=True)}"'
+            if column in starts:
+                last, words = starts[column]
+                top.append(cell(words, f'scope="colgroup" colspan="{last - column + 1}"'))
+            if column in grouped:
+                bottom.append(cell(lines, f'scope="col" {name}'))
+            else:
+                top.append(cell(lines, f'scope="col" rowspan="2" {name}'))
+        return f"<tr>{''.join(top)}</tr><tr>{''.join(bottom)}</tr>"
 
     def html(self, iteration):
         bounds = self.bounds
@@ -73,6 +95,8 @@ class AlignedTable:
                     text = " ".join(positioned_text(line, bounds, iteration) for line in cell)
                     cells.append(f"<{tag}{name}>{text}</{tag}>")
             markup.append("<tr>" + "".join(cells) + "</tr>")
+        if self.header_groups:
+            markup[0] = self.grouped_header(iteration)
         groups = []
         for index, row in enumerate(markup[1:], 1):
             if not groups or index in self.group_rows:
@@ -253,11 +277,15 @@ def table_from_alignment(page, clip):
                 and 0 < header_top - group[0].box.y1 < 50
             ), "")
         footnotes = obligation_notes(bands, last) if obligations else []
-        return aligned_table(page, clip, title, rows, group_rows, column_labels, footnotes)
-    return (sensitivity_table(page, clip, bands)
-            or year_statement_table(page, clip, bands)
-            or dated_dividend_table(page, clip, bands)
-            or dated_amount_table(page, clip, bands))
+        table = aligned_table(page, clip, title, rows, group_rows, column_labels, footnotes)
+        table.reader = table_from_alignment
+        return table
+    for reader in (sensitivity_table, year_statement_table, dated_dividend_table, dated_amount_table, labeled_columns_table):
+        table = reader(page, clip, bands)
+        if table:
+            table.reader = reader
+            return table
+    return None
 
 
 def sensitivity_table(page, clip, bands):
@@ -384,6 +412,82 @@ def year_statement_table(page, clip, bands):
     return None
 
 
+def horizontal_rules(page):
+    return [(min(item[1].x, item[2].x), max(item[1].x, item[2].x), item[1].y)
+            for path in page.get_drawings() for item in path["items"]
+            if item[0] == "l" and abs(item[1].y - item[2].y) <= .5]
+
+
+def labeled_columns_table(page, clip, bands):
+    """Read a table whose columns have worded headers, with or without group headers above them.
+
+    The header's last line starts with units such as "(In millions)". A header line above it is a group
+    when a printed rule under it covers two or more columns. Anything that fits neither a group nor one
+    column rejects the table, because a wrong header is worse than none.
+    """
+    for index, band in enumerate(bands):
+        units, *anchors = band
+        if (len(anchors) < 2 or not re.fullmatch(r"\(In .+\)", units.text, re.I)
+            or any(VALUE.fullmatch(line.text) or YEAR.fullmatch(line.text) for line in anchors)):
+            continue
+
+        above, top = [], units.box.y0
+        for prior in reversed(bands[:index]):
+            if any(line.box.x0 <= units.box.x1 for line in prior) or top - max(line.box.y1 for line in prior) > 10:
+                break
+            above = [*prior, *above]
+            top = min(line.box.y0 for line in prior)
+        rules = [rule for rule in horizontal_rules(page) if top < rule[2] < units.box.y0]
+        columns = [[anchor] for anchor in anchors]
+        groups, fits = [], True
+        for line in reversed(above):
+            rule = next((rule for rule in rules if 0 <= rule[2] - line.box.y1 <= 8
+                         and rule[0] - 2 <= line.box.x0 and line.box.x1 <= rule[1] + 2), None)
+            covered = [column for column, anchor in enumerate(anchors, 1)
+                       if rule and rule[0] < (anchor.box.x0 + anchor.box.x1) / 2 < rule[1]]
+            nearest = min(range(len(anchors)), key=lambda column: abs(anchors[column].box.x1 - line.box.x1))
+            if len(covered) >= 2:
+                groups.insert(0, (covered[0], covered[-1], [line]))
+            elif abs(anchors[nearest].box.x1 - line.box.x1) <= 6:
+                columns[nearest].insert(0, line)
+            else:
+                fits = False
+        if not fits or any(left[1] >= right[0] for left, right in zip(groups, groups[1:])):
+            continue
+
+        rows, group_rows = [[[units], *columns]], set()
+        last = units.box.y1
+        complete = True
+        for row_index, following in enumerate(bands[index + 1:], index + 1):
+            if following[0].box.y0 - last > 24:
+                break
+            row = aligned_row(following, anchors)
+            if row is None:
+                heading = following[0]
+                next_band = bands[row_index + 1] if row_index + 1 < len(bands) else []
+                if (len(following) == 1 and heading.bold and heading.box.x1 < anchors[0].box.x0
+                    and next_band and next_band[0].box.y0 - heading.box.y1 <= 18 and aligned_row(next_band, anchors)):
+                    group_rows.add(len(rows))
+                    row = [[heading], *[[] for _ in anchors]]
+                else:
+                    # A line of numbers that can't be placed belongs to this table, so the table isn't complete.
+                    complete = not any(VALUE.fullmatch(line.text) for line in following)
+                    break
+            rows.append(row)
+            last = max(line.box.y1 for line in following)
+        if not complete or len(rows) - len(group_rows) < 3:
+            continue
+
+        names = {column: " ".join(line.text for line in words) for first, end, words in groups for column in range(first, end + 1)}
+        labels = [units.text] + [" ".join([*([names[column]] if column in names else []), *(line.text for line in lines)])
+                                 for column, lines in enumerate(columns, 1)]
+        title = next((group[0].text for group in reversed(bands[:index])
+                      if len(group) == 1 and group[0].box.y1 < top and group[0].box.x0 <= units.box.x1
+                      and (group[0].bold or group[0].text.isupper()) and not group[0].text.startswith("(")), "")
+        return aligned_table(page, clip, title, rows, group_rows, labels, header_groups=groups)
+    return None
+
+
 def obligation_notes(bands, table_bottom):
     notes = []
     for band in bands:
@@ -400,13 +504,13 @@ def obligation_notes(bands, table_bottom):
     return notes
 
 
-def aligned_table(page, clip, title, rows, group_rows, column_labels=None, footnotes=()):
+def aligned_table(page, clip, title, rows, group_rows, column_labels=None, footnotes=(), header_groups=()):
     bounds = fitz.Rect()
     for row in rows:
         for cell in row:
             for line in cell:
                 bounds |= line.box
-    for note in footnotes:
+    for note in [*footnotes, *(words for *_, words in header_groups)]:
         for line in note:
             bounds |= line.box
     bounds = (bounds + (-1.5, -1.5, 1.5, 3.5)) & clip
@@ -420,7 +524,7 @@ def aligned_table(page, clip, title, rows, group_rows, column_labels=None, footn
             right = min(bounds.x1, max(item[1].x, item[2].x))
             if bounds.y0 <= y <= bounds.y1 and right - left >= 12:
                 rules.append((left, right, y))
-    return AlignedTable(title, bounds, rows, rules, group_rows, column_labels, list(footnotes))
+    return AlignedTable(title, bounds, rows, rules, group_rows, column_labels, list(footnotes), list(header_groups))
 
 
 def glyph_bands(page, clip, borders):
