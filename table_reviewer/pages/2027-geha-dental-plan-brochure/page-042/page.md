@@ -1,0 +1,28 @@
+- Any implant services or treatment provided primarily for cosmetic.
+- Initial placement of implants in edentulous arch when existing complete denture exists. (i.e. G.E.H.A will not upgrade the denture).
+- Any procedure, appliance or restoration that alters the bite and/or restores or maintains the bite. Bite means the way teeth meet or occlusion and vertical dimension. Such procedures include, but are not limited to, equilibration, periodontal splinting, full mouth rehabilitation, restorations for malalignment of teeth. This exclusion does not apply to Class D covered services.
+- Services or treatments that are not the least costly alternative that accomplishes a result that meets accepted standards of professional dental care as determined by us.
+- Crowns, inlays and onlays performed to restore tooth structure lost due to attrition, erosion or abrasion.
+- Any procedure, appliance, restoration or treatment as a result of mail order or online orthodontic services.
+- Services or treatment started or performed prior to the effective date of your current coverage.
+- Services rendered after the termination of coverage.
+- Diagnosis and/or treatment of jaw joint problems, including temporomandibular joint (TMJ) syndrome, craniomandibular disorders, or other conditions of the joint linking the jawbone and skull or the complex of muscles, nerves and other tissue related to that joint.
+- General anesthesia provided in connection with services that are not covered.
+- Oral sedation.
+- Precision dentures, characterization or personalization of crowns, dentures or restorations.
+- Gold foil restorations.
+- Restorations, including veneers, which are placed for cosmetic purposes only.
+- Protective restoration.
+- Composite resin inlays.
+- Services or treatments that are necessary due to patient failure to follow the dental practitioner’s instructions.
+- Services or treatments that are not the least costly alternative that accomplishes a result that meets accepted standards of professional dental care as determined by us.
+- Any service or treatment that is part of the complete dental procedure is considered a component of, and is included in, the fee for the complete procedure.
+- Services received from a dental or medical department maintained by or on behalf of any employer, mutual benefit association, labor union, trust or similar person or group.
+- Services performed by a dentist who is compensated by a facility for similar covered services performed for members.
+- Treatment or services for injuries resulting from the maintenance or use of a motor vehicle if such treatment or service is paid or payable under a plan or policy of motor vehicle insurance, including a certified self-insurance plan.
+- Service or care required as a result of complications from a treatment or service not covered under the dental plan.
+- Fraudulent claims for service.
+- Claims submitted later than December 31 of the calendar year following the one in which the expense was incurred, except when the member was legally incapable.
+- Submitting claim forms.
+- Filling out paperwork.
+- State or territorial taxes on dental services performed.

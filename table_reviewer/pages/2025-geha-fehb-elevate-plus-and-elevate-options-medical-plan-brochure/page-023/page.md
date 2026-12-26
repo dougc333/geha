@@ -1,0 +1,39 @@
+- Discectomy/fusion
+- Durable medical equipment over $1,000
+- Eyelid surgery or brow lift
+- Functional Endoscopic Sinus Surgery (FESS)
+- Genetic testing
+- Growth hormone therapy (GHT)
+- Gynecomastia treatment - cosmetic
+- Harvesting of sperm/eggs and storage of sperm/embryos/eggs for iatrogenic infertility diagnosis
+- Hyoid myotomy and suspension
+- Hysterectomy except for diagnosis of cancer
+- Implantable cardiac monitoring
+- Inpatient admissions
+- Intensive outpatient therapy
+- Magnetic resonance imaging (MRI)
+- Magnetic resonance angiogram (MRA)
+- Neurostimulation, including devices and implantation procedures for cranial, gastric, peripheral, spinal, or vagus nerve stimulation
+- Non-emergency/air ambulance services
+- Nuclear medicine studies including nuclear cardiology
+- Orthognathic surgery
+- Orthopedic and prosthetic devices over $1,000
+- Osteochondral grafting (allogenic)
+- Partial hospitalization
+- PET scans
+- Prostate implants, destruction, and removal
+- Psychological and neuropsychological testing exceeding 8 hours/calendar year
+- Reconstructive surgery
+- Rhinoplasty
+- Scar revisions
+- Sinuplasty
+- Sleep apnea evaluation:
+- Surgery
+- Sleep studies (in-lab) - attended or performed in a healthcare facility (home sleep studies do not require preauthorization)
+- Substance use disorder treatment
+- Surgical treatment of gender dysphoria
+- Transcatheter aortic and pulmonary valve repair or replacement
+- Transcatheter arrhythmia ablation
+- Transplants
+- UPPP Uvulopalatopharyngoplasty
+- Vein ablation

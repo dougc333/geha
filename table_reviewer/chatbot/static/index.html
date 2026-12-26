@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEHA Dental Chatbot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-columns:1.3fr 1fr;font:16px/1.5 Inter,Arial,sans-serif;color:#14213D;background:#F7F8FA}
+main,aside{display:flex;flex-direction:column;min-height:0}aside{border-left:1px solid #C3CBDA;background:#fff;overflow-y:auto;padding:16px 20px}
+header{padding:14px 20px;border-bottom:1px solid #C3CBDA;display:flex;justify-content:space-between;align-items:center}h1{font-size:18px;margin:0}h2{font-size:16px;margin:16px 0 8px}h2:first-child{margin-top:0}
+#chat{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}.m{max-width:85%;padding:10px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:#DFE4EE}.bot{align-self:flex-start;background:#fff;border:1px solid #C3CBDA}.bad{background:#F6CDBD;border-color:#D98E72}
+form{display:flex;gap:8px;padding:14px 20px;border-top:1px solid #C3CBDA}input{flex:1;font:inherit;padding:10px 12px;border:1px solid #7C879E;border-radius:8px}
+button{font:inherit;padding:8px 16px;border:1px solid #14213D;border-radius:8px;background:#fff;color:#14213D;cursor:pointer}form button{background:#14213D;color:#fff}button:disabled{opacity:.5}
+.step{border:1px solid #C3CBDA;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.step b{display:block}.note{white-space:pre-wrap;background:#FFF1D6;border-radius:8px;padding:8px 12px;font-size:14px}ul{margin:4px 0;padding-left:20px;font-size:14px}
+@media(max-width:800px){body{grid-template-columns:1fr;height:auto}main{height:80vh}aside{border-left:0;border-top:1px solid #C3CBDA}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>GEHA Dental Chatbot</h1><button id="new">New chat</button></header>
+  <div id="chat" aria-live="polite"></div>
+  <form id="form"><input id="text" aria-label="Your question" placeholder="Ask about GEHA dental" autocomplete="off"><button id="send">Send</button></form>
+</main>
+<aside>
+  <h2>Reviewed data in use</h2><div id="data">Checking…</div>
+  <h2>How it got the answer</h2><div id="steps">The tools used for each answer appear here.</div>
+</aside>
+<script>
+const $ = id => document.getElementById(id); let session = null;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+function say(cls, text) { $("chat").append(el("div", "m " + cls, text)); $("chat").scrollTop = $("chat").scrollHeight; }
+async function showData() {
+  const box = $("data"); 
+  try {
+    const res = await fetch("/api/status"), d = await res.json(); box.replaceChildren();
+    if (!res.ok) { box.append(el("div", "m bad", d.detail)); return; }
+    for (const [year, parts] of Object.entries(d.holds)) {
+      box.append(el("strong", "", year + " brochure")); const ul = el("ul");
+      for (const [what, n] of Object.entries(parts)) ul.append(el("li", "", what.replaceAll("_", " ") + ": " + n)); box.append(ul);
+    }
+    if (d.not_extracted_yet.length) box.append(el("div", "note", "Saved in the table reviewer but not extracted yet. Press Extract there to use:\n" + d.not_extracted_yet.slice(0, 6).join("\n") + (d.not_extracted_yet.length > 6 ? "\nand " + (d.not_extracted_yet.length - 6) + " more" : "")));
+  } catch (e) { box.replaceChildren(el("div", "m bad", "The server isn't answering.")); }
+}
+$("form").addEventListener("submit", async ev => {
+  ev.preventDefault(); const message = $("text").value.trim(); if (!message) return;
+  $("text").value = ""; say("me", message); $("send").disabled = true;
+  try {
+    const res = await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({session_id: session, message})});
+    if (!res.ok) throw new Error("the server answered " + res.status);
+    const d = await res.json(); session = d.session_id; say(d.error ? "bot bad" : "bot", d.reply);
+    $("steps").replaceChildren(...(d.steps.length ? d.steps.map(s => { const e = el("div", "step"); s.tool ? e.append(el("b", "", s.tool), s.asked) : e.append(s.answer); return e; }) : [el("div", "", "No tool was used.")]));
+    showData();
+  } catch (e) { say("bot bad", "Error: " + e.message); }
+  $("send").disabled = false; $("text").focus();
+});
+$("new").addEventListener("click", async () => { if (session) await fetch("/api/reset?session_id=" + session, {method: "POST"}); session = null; $("chat").replaceChildren(); $("steps").textContent = "The tools used for each answer appear here."; });
+showData(); $("text").focus();
+</script>
+</body>
+</html>
