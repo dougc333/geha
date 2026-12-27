@@ -180,8 +180,10 @@ npm --prefix src/ui run build
 In separate terminals, start the services from the project root. Temporal, Python and browser caches are local build/runtime dependencies and are not stored in Git.
 
 ```sh
-temporal server start-dev --ip 127.0.0.1 --port 7243 --ui-port 8243 --db-filename output/temporal.db
+./start_temporal.sh
 ```
+
+This is GEHA's own Temporal server: address `127.0.0.1:7253`, web page http://127.0.0.1:8253, history in `output/temporal.db`. The `united` project has a separate server on ports 7243 and 8243, so both can run at the same time.
 
 ```sh
 src/.venv/bin/python -B src/worker.py worker

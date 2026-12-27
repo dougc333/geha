@@ -8,7 +8,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output"
 PDF = ROOT / "pdf"
-ADDRESS = "127.0.0.1:7243"
+# GEHA has a Temporal server of its own (start_temporal.sh). Port 7243 belongs to the united project.
+ADDRESS = "127.0.0.1:7253"
 QUEUE = "sec-document-tools"
 
 SEC_SOURCES = {

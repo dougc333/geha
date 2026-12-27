@@ -34,7 +34,7 @@ class HelloWorkflow:
 async def main():
     # Create a client to the Temporal server
     config =  ClientConfig.load_client_connect_config()
-    config.setdefault("target_host", "localhost:7243")
+    config.setdefault("target_host", "localhost:7253")
     
     
     client = await Client.connect(**config)

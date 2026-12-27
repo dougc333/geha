@@ -295,7 +295,7 @@ function AppLinks() {
       <a href="/durableworkflow" aria-current={durableWorkflow ? 'page' : undefined}>Durable workflow (/durableworkflow)</a>
       <a href="/contextassy" aria-current={contextassy ? 'page' : undefined}>Context assembly (/contextassy)</a>
     </div>
-    <a href="http://127.0.0.1:8243/namespaces/default/workflows" target="_blank" rel="noreferrer">Temporal history</a>
+    <a href="http://127.0.0.1:8253/namespaces/default/workflows" target="_blank" rel="noreferrer">Temporal history</a>
   </nav>;
 }
 
