@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { apiJson, errorText } from '../http'
+import { READ_ONLY, apiJson, errorText } from '../http'
 import { LABEL_TEXT, card, errorBox, field, labelStyle, okBox, secondary } from '../ui'
 import type { Label } from '../ui'
 import { useAuth } from '../useAuth'
 import { useRoute } from '../useRoute'
+import { ApprovalBadge } from './ApprovalBadge'
 import { QueueCard } from './QueueCard'
 import { RunReview } from './RunReview'
 
@@ -155,7 +156,8 @@ export function PipelineTab() {
                 <tr key={item.sha256} className="border-b border-slate-100 align-top">
                   <td className="py-2 pr-3">
                     <span className={`break-all ${item.removed ? 'text-slate-500' : ''}`}>{item.title}</span>{' '}
-                    <span className={`rounded px-2 py-0.5 text-xs font-medium ${labelStyle(item.label)}`}>{item.label ? LABEL_TEXT[item.label] : 'Unlabeled'}</span>
+                    <span className={`rounded px-2 py-0.5 text-xs font-medium ${labelStyle(item.label)}`}>{item.label ? LABEL_TEXT[item.label] : 'Unlabeled'}</span>{' '}
+                    {READ_ONLY && !item.removed && <ApprovalBadge approved={item.step === 'approved'} />}
                     <span className={`block text-xs ${item.problem && !item.removed ? 'text-rose-700' : 'text-slate-500'}`}>
                       {item.family} · {status(item)}{item.started_by && ` · started by ${item.started_by}`}
                     </span>

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode, RefObject } from 'react'
-import { apiJson, errorText, fileUrl } from '../http'
+import { READ_ONLY, apiJson, errorText, fileUrl } from '../http'
 import { card, errorBox, field, primary, secondary } from '../ui'
 import { useRoute } from '../useRoute'
+import { ApprovalBadge } from './ApprovalBadge'
 
 type Verdict = 'good' | 'problem' | null
 type Doc = { id: string; title: string; family: string; chunks: number; reviewed: number; problems: number }
@@ -10,7 +11,7 @@ type Chunk = {
   id: string; pages: number[]; section: string; text: string; words: number; contents: boolean
   verdict: Verdict; note: string; reviewer: string | null
 }
-type Run = { id: string; title: string; chunks: Chunk[]; page_sizes: [number, number][]; sees_original: boolean; can_review: boolean; made: { created_at: string | null; current: boolean; file: string } }
+type Run = { id: string; title: string; chunks: Chunk[]; page_sizes: [number, number][]; sees_original: boolean; can_review: boolean; document_approved?: boolean; made: { created_at: string | null; current: boolean; file: string } }
 type Side = 'pdf' | 'chunks'
 
 const span = (pages: number[]) => (pages.length > 1 ? `Pages ${pages[0]}–${pages[pages.length - 1]}` : `Page ${pages[0] ?? '?'}`)
@@ -48,7 +49,7 @@ export function ChunkReviewTab() {
 function RunChunks({ id, onSaved }: { id: string; onSaved: () => Promise<void> }) {
   const [run, setRun] = useState<Run | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState(READ_ONLY)
   const [page, setPage] = useState(1)
   const pdf = useRef<HTMLDivElement>(null)
   const chunks = useRef<HTMLDivElement>(null)
@@ -124,9 +125,16 @@ function RunChunks({ id, onSaved }: { id: string; onSaved: () => Promise<void> }
         <strong className="font-semibold text-slate-900">Run {id.split('/').at(-1)}</strong>
         {run.made.created_at && `, made ${new Date(run.made.created_at).toLocaleString()}`}. <span className="text-xs">{run.made.file}</span>
       </p>
+      {READ_ONLY && (
+        <p className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <ApprovalBadge what="Document" approved={run.document_approved ?? false} />
+          <ApprovalBadge what="These chunks" approved={run.chunks.length > 0 && run.chunks.every((chunk) => chunk.verdict === 'good')} />
+          Approving is turned off on this website.
+        </p>
+      )}
       {!run.made.current && (
         <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          Older code made these chunks. It can split sections at page breaks and renumber lists. Press Docling chunk in the Pipeline tab to replace them.
+          Older code made these chunks. It can split sections at page breaks and renumber lists.{!READ_ONLY && ' Press Docling chunk in the Pipeline tab to replace them.'}
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2 text-sm">

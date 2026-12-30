@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { apiJson, errorText, fileUrl } from '../http'
+import { READ_ONLY, apiJson, errorText, fileUrl } from '../http'
 import { card, errorBox, field, okBox, primary, secondary } from '../ui'
 import type { Label } from '../ui'
 import { useAuth } from '../useAuth'
+import { ApprovalBadge } from './ApprovalBadge'
 import { DoclingTables, PageBoxes } from './PageBoxes'
 import type { Box, DoclingTable } from './PageBoxes'
 
@@ -326,6 +327,13 @@ function ApprovalButton({ name, approval, busy, allowed, blocked, note, onSet }:
       <span className="flex flex-wrap items-center gap-3">
         <span className="font-medium text-emerald-800">✓ Approved {name}: {approval.approved_by}, {new Date(approval.approved_at).toLocaleString()}</span>
         {allowed && <button type="button" className={secondary} disabled={busy} onClick={() => onSet(false)}>Unapprove {name}</button>}
+      </span>
+    )
+  if (READ_ONLY)
+    return (
+      <span className="flex flex-wrap items-center gap-3">
+        <ApprovalBadge what={name} approved={false} />
+        <button type="button" className={primary} disabled>Approve {name}</button>
       </span>
     )
   if (!allowed) return <span className="text-slate-600">Not approved: {name}</span>
