@@ -103,7 +103,6 @@ repo's PRs already do that ("Not run against a real model"); keep doing it.
 | Table RAG | `avoid_failed_rag/table_RAG/evaluate.py`, `evaluate_preference_rows.py` | |
 | Dental chatbot | `dspy_dental_chatbot/src/{compare_jev_dspy,compare_trajectories,compare_parsers,evaluate_policy_qa,agent_member,agent_member_browser}.py` | `dspy_dental_chatbot/runs/` |
 | Fraud agent | `hapi/fraud/ladder.py` (levels 1–5), `compare.py` (PR #69) | `ladder_results.md` |
-| Context compiler | `context_compiler/demo.py --episodes N` | recall + cost per call |
 
 Read a runner before reusing it. Check its metric definitions and whether its thresholds
 were set on the same data it reports on.
