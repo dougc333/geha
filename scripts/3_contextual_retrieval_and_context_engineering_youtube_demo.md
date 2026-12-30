@@ -2,7 +2,7 @@
 
 **Target length:** 12–15 minutes  
 **Primary application:** `contextual_retrieval_dashboard`  
-**Related demos:** `hybrid_docling_chunking`, `context_assembly_benchmarks`, and optional `context_compiler`  
+**Related demos:** `context_assembly_benchmarks`, and optional `context_compiler`  
 **Audience:** AI context engineers, RAG engineers, and solution architects  
 **Central message:** Retrieval quality depends on the entire context lifecycle: create structurally sound chunks, add document-level retrieval context without altering the evidence, verify cache behavior and generated annotations, and assemble complete evidence for generation.
 
@@ -60,17 +60,11 @@ Open:
 
 ### Prepare the local companion artifacts
 
-The hybrid-chunking and context-compiler demos do not require model calls for their checked-in examples.
+The context-compiler demo does not require model calls for its checked-in example.
 
 ```bash
 cd /Users/dc/geha
 source .venv/bin/activate
-
-# Show chunk-count results without calling Claude.
-python hybrid_docling_chunking/count_hybrid_chunks.py \
-  aws_data_workflow/runtime/documents/doc-673098c8003e/source.pdf \
-  --output-dir hybrid_docling_chunking/artifacts/kentucky-medicaid-pa-criteria \
-  --max-tokens 380 512 800
 
 # Optional agent-context comparison.
 python context_compiler/demo.py --episodes 20 --plot context_compiler/cost.png
@@ -151,7 +145,7 @@ contextual BM25 and contextual embeddings
 
 **On screen**
 
-- Briefly show `hybrid_docling_chunking/artifacts/kentucky-medicaid-pa-criteria/summary.json`, or a prepared table with the checked-in baseline.
+- Briefly show this table of saved results (measured October 20, 2026).
 
 | Token budget | Hybrid chunks | Chunks spanning pages | Median tokens |
 | ---: | ---: | ---: | ---: |
@@ -163,7 +157,7 @@ contextual BM25 and contextual embeddings
 
 > Before paying for contextual retrieval, measure the chunks. The companion Hybrid Docling experiment converts a document once, then compares multiple token budgets locally without making Claude, embedding, or AWS calls.
 >
-> In the checked-in Kentucky Medicaid example, the 290-page document produced 1,058 chunks at a 380-token budget and 885 chunks at an 800-token budget. Many chunks remained short because the document contains many tables and small structural elements.
+> In our saved Kentucky Medicaid example, the 290-page document produced 1,058 chunks at a 380-token budget and 885 chunks at an 800-token budget. Many chunks remained short because the document contains many tables and small structural elements.
 >
 > This matters because one final chunk means roughly one contextualization request. Chunking quality is therefore both a retrieval decision and a cost-control decision.
 
@@ -354,7 +348,6 @@ Evaluate assembly errors, generation drops, and unsupported claims
 - Return to the contextual chunk inspector.
 - Display the repository paths:
   - `contextual_retrieval_dashboard`
-  - `hybrid_docling_chunking`
   - `context_assembly_benchmarks`
   - `context_compiler`
 
@@ -415,9 +408,6 @@ Evaluate assembly errors, generation drops, and unsupported claims
 ```text
 Contextual Retrieval Workbench:
 contextual_retrieval_dashboard/
-
-Pre-contextualization chunk analysis:
-hybrid_docling_chunking/
 
 Post-retrieval context assembly benchmark:
 context_assembly_benchmarks/

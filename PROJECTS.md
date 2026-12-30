@@ -179,13 +179,6 @@ MCP bridge. It includes direct and LangChain FHIR agents, a pharmacy agent,
 claim analytics, a fraud investigation UI and a teacher-guided optimization
 experiment. It is a synthetic-data research lab, not one monolithic app.
 
-### [`hybrid_docling_chunking`](hybrid_docling_chunking/README.md)
-
-An isolated experiment measuring full-document Docling `HybridChunker` output
-before any contextual-retrieval model is called. It records chunk counts and
-JSONL artifacts without invoking an LLM, embedding service or AWS resource, so
-chunking changes can be evaluated without mutating ingestion runs.
-
 ### [`mcp_benefits_server`](mcp_benefits_server/README.md)
 
 A deterministic MCP server for dental plan data and coverage-policy search.
