@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import ConflictGuardrail from './ConflictGuardrail'
 
+// GitHub Pages serves the site from /geha/simulator/, so put the site's own path in front of /data/...
+const siteUrl = (path: string) => `${import.meta.env.BASE_URL}${path.slice(1)}`
+
 type TriState = 'yes' | 'no' | 'not_known'
 type Tab = 'sim' | 'cases' | 'proofs' | 'conflicts'
 
@@ -129,10 +132,10 @@ export default function App() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/data/rules.json').then((r) => r.json()),
-      fetch('/data/applicant_cases.json').then((r) => r.json()),
-      fetch('/data/dependent_cases.json').then((r) => r.json()),
-      fetch('/data/lean_meta.json').then((r) => r.json()),
+      fetch(siteUrl('/data/rules.json')).then((r) => r.json()),
+      fetch(siteUrl('/data/applicant_cases.json')).then((r) => r.json()),
+      fetch(siteUrl('/data/dependent_cases.json')).then((r) => r.json()),
+      fetch(siteUrl('/data/lean_meta.json')).then((r) => r.json()),
     ]).then(([r, a, d, m]) => {
       setRules(r)
       setAppCases(a)
@@ -453,7 +456,7 @@ export default function App() {
             {activeRule ? (
               <iframe
                 key={activeRule.pdf}
-                src={activeRule.pdf}
+                src={siteUrl(activeRule.pdf)}
                 title={`Brochure page ${activeRule.page} highlighting ${activeRule.id}`}
                 className="pdf-frame"
               />

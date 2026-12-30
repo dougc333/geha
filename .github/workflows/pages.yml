@@ -1,10 +1,15 @@
-# Publishes the static document ingestion site at https://dougc333.github.io/geha/document-ingestion/
-# A repo has one Pages site, so each app goes in its own folder of it.
+# Publishes geha's static sites on GitHub Pages: https://dougc333.github.io/geha/
+# A repo has one Pages site and each publish replaces all of it, so every site is built every time.
 name: GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["document_ingestion_workflow/ui/**", ".github/workflows/pages.yml"]
+    paths:
+      - "document_ingestion_workflow/ui/**"
+      - "table_reviewer/agent_ui/**"
+      - "lean_simulator/**"
+      - ".github/pages/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,24 +24,24 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}document-ingestion/
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: document_ingestion_workflow/ui
+          sparse-checkout: |
+            .github/pages
+            document_ingestion_workflow/ui
+            table_reviewer/agent_ui
+            lean_simulator
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: document_ingestion_workflow/ui/package-lock.json
-      - working-directory: document_ingestion_workflow/ui
-        env:
-          VITE_STATIC_DEMO: "true"
-        run: |
-          npm ci
-          npx tsc -b
-          npx vite build --base=/geha/document-ingestion/ --outDir "$GITHUB_WORKSPACE/_site/document-ingestion"
-          echo '<!doctype html><meta http-equiv="refresh" content="0; url=document-ingestion/"><a href="document-ingestion/">Document ingestion</a>' > "$GITHUB_WORKSPACE/_site/index.html"
+          cache-dependency-path: |
+            document_ingestion_workflow/ui/package-lock.json
+            table_reviewer/agent_ui/package-lock.json
+            lean_simulator/package-lock.json
+      - run: bash .github/pages/build.sh _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

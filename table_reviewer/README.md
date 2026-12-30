@@ -25,6 +25,6 @@ cd agent_ui
 npm run dev:vercel        # http://localhost:5177
 ```
 
-On Vercel, import the GitHub repository and set Root Directory to `table_reviewer/agent_ui`. The rest is in `vercel.json`.
+It is published on GitHub Pages at https://dougc333.github.io/geha/enrollment-agent/ by `.github/workflows/pages.yml`, when this folder changes on `main`.
 
 The State Machine tab in the chatbot app draws the enrollment rules. `chatbot/states.py` works the graph out from the code, so there is nothing to draw by hand.
