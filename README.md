@@ -19,7 +19,6 @@ Each subfolder has its own README with setup and results.
 | [`chunking_benchmarks_RAG`](chunking_benchmarks_RAG/README.md) | Table-aware coverage-policy RAG, billing-code lookup, 11 eval families | Routing + parent-document retrieval |
 | [`agentic_search`](agentic_search/README.md) | Chroma RAG with a CRAG/Self-RAG LangGraph loop and a ReAct variant | Evaluator-optimizer, ReAct |
 | [`agentic_search_corpus`](agentic_search_corpus/README.md) | The agentic search code over canonical dental page Markdown | BM25 / vector / hybrid + agentic answers |
-| [`e2e_bm25vector`](e2e_bm25vector/README.md) | Deployable Vercel app comparing BM25, vector and hybrid retrieval | Retrieval comparison |
 | [`dspy_dental_chatbot`](dspy_dental_chatbot/README.md) | FEDVIP enrollment state machine, DSPy/JEV normalizers, and cited dental policy Q&A | Deterministic workflow + DSPy programs |
 | [`mcp_benefits_server`](mcp_benefits_server/README.md) | MCP server for dental and coverage-policy tools with a promotion standard | Deterministic tools, tiered by deployment |
 | [`aws_rag`](aws_rag/README.md) | Serverless AWS RAG over 203 ML papers | Hybrid BM25/pgvector + RRF + rerank |
@@ -98,7 +97,6 @@ BM25, vector or hybrid retrieval. The chat UI and PDF viewer come from the
 - `aws_rag`: hybrid BM25 + pgvector, RRF and Bedrock reranking reach hit@5 0.95
   and MRR@10 0.88. Chat endpoint:
   https://pdh62b4ddxm6mw7aokdbtwream0nupph.lambda-url.us-west-2.on.aws/chat
-- `e2e_bm25vector`: Vercel + Neon app for side-by-side retrieval experiments.
 
 ## Chatbots and tools
 

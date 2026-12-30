@@ -60,7 +60,7 @@ Report by page class (text, scan, form, table, figure) and by question type (loo
 
 ## Implementation
 
-- Reuse `/Users/dc/geha/e2e_RAG/src/ragas_evaluator.py` (`RagasEvaluator`, `RagasSample`). It already accepts an injected `metric_runner`, so unit tests use a fake runner and need no model.
+- Reuse [`evals/ragas_evaluator.py`](../evals/ragas_evaluator.py) (`RagasEvaluator`, `RagasSample`). It already accepts an injected `metric_runner`, so unit tests use a fake runner and need no model.
 - Wrap it behind an `Evaluator` protocol in `search_sdk/eval.py` so `compare_pipelines` can report RAGAS metrics next to recall@k and MRR.
 - Pin `ragas==0.4.3` as the existing projects do. Note its `instructor` dependency requires OpenAI < 2, so isolate it in an `eval` extra or its own environment, not in the worker image.
 

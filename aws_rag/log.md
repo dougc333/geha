@@ -13,7 +13,7 @@ Before `aws_rag`, the RAG demo lived in `e2e_bm25vector`: a Vercel app with
 a FastAPI search API (BM25 in Python, OpenAI embeddings in pgvector, hybrid
 RRF, an LLM reranker and grounded answers) over a few pre-indexed PDFs in a
 Neon Postgres database. An architecture figure was drawn for it
-(`e2e_bm25vector/rag_architecture.svg`).
+(`e2e_bm25vector/rag_architecture.svg`, removed on 2026-12-30 and still in git history).
 
 ## 2. The chunker (S3 → SQS → Lambda)
 

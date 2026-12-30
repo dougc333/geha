@@ -7,7 +7,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evaluate_ragas import load_jsonl
 from ragas_evaluator import (
     RagasEvaluator,
     RagasSample,
@@ -59,13 +58,6 @@ class RagasEvaluatorTests(unittest.TestCase):
 
         self.assertEqual(saved["sample_count"], 1)
         self.assertEqual(saved["aggregate"]["faithfulness"], 1.0)
-
-    def test_load_jsonl_validates_required_fields(self):
-        with tempfile.TemporaryDirectory() as directory:
-            dataset = Path(directory) / "questions.jsonl"
-            dataset.write_text('{"user_input": "question"}\n', encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "reference"):
-                load_jsonl(dataset)
 
     def test_ragas_can_import_with_modern_langchain(self):
         _install_vertexai_import_compatibility()

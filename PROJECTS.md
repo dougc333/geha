@@ -150,20 +150,6 @@ duplicate chunks in the canonical corpus. It separates corpus analysis from UI
 serving and uses validated data files plus shared client state to make overlap
 and duplication inspectable.
 
-### [`e2e_RAG`](e2e_RAG/README.md)
-
-A local end-to-end RAG baseline covering PDF loading, chunking, Chroma
-retrieval, optional query expansion and reranking, answer generation and an
-offline Ragas evaluation command. It also includes a retrieval-comparison UI
-and an older Vercel application variant.
-
-### [`e2e_bm25vector`](e2e_bm25vector/README.md)
-
-A deployable Vercel/Neon retrieval experiment comparing true Okapi BM25,
-pgvector similarity and reciprocal-rank-fusion hybrid search. Optional stages
-add LLM reranking and cited generation, while the UI exposes latency and raw
-evidence for each stage.
-
 ### [`finetuning`](finetuning/README.md)
 
 A small demonstration of contrastively fine-tuning `BAAI/bge-base-en-v1.5` for
@@ -244,11 +230,6 @@ is supporting material rather than executable product code.
 - [`src/ingestion_mcp.py`](crawl_dir/src/ingestion_mcp.py): confirmation-gated
   MCP tools for previewing, downloading and ingesting manifest-pinned public
   documents.
-
-### `e2e_RAG`
-
-- [`vercel_app`](e2e_RAG/vercel_app/README.md): an earlier deployable web variant
-  retained alongside the local end-to-end baseline.
 
 ### `hapi`
 

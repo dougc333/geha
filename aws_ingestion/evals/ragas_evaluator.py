@@ -1,4 +1,4 @@
-"""Ragas evaluation adapter for the e2e RAG application.
+"""Ragas evaluation adapter for completed RAG answers.
 
 Evaluation is deliberately separate from the online answer path.  Running it
 uses evaluator-model and embedding API calls; ordinary CLI and Streamlit chat
@@ -92,7 +92,7 @@ class RagasEvaluator:
             )
         except ImportError as error:
             raise RuntimeError(
-                "Ragas is not installed. Install e2e_RAG/requirements.txt first."
+                "Ragas is not installed. Install aws_ingestion/evals/requirements.txt first."
             ) from error
 
         client = OpenAI()
