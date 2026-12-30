@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 STACK_NAME="${STACK_NAME:-geha-context-downloader}"
 REGION="${AWS_REGION:-us-west-2}"
-CATALOG="${GEHA_CATALOG:-/Users/dc/geha/collections/inventory-snapshot.json}"
+CATALOG="${GEHA_CATALOG:-$ROOT/../inventory-snapshot.json}"
 
 if [[ ! -f "$CATALOG" ]]; then
   echo "Catalog not found: $CATALOG" >&2

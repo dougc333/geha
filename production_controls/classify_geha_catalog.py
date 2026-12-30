@@ -2,7 +2,7 @@
 """Classify the GEHA live catalog for human review.
 
 This intentionally does not define storage/object-key paths. It creates a
-review inventory from collections/inventory-snapshot.json so the taxonomy can
+review inventory from production_controls/inventory-snapshot.json so the taxonomy can
 be validated before the S3 key schema is finalized.
 """
 
@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlparse
 
 
 ROOT = Path("/Users/dc/geha")
-SNAPSHOT = ROOT / "collections" / "inventory-snapshot.json"
+SNAPSHOT = ROOT / "production_controls" / "inventory-snapshot.json"
 OUT_DIR = ROOT / "production_controls"
 JSON_OUT = OUT_DIR / "geha-document-classification.json"
 CSV_OUT = OUT_DIR / "geha-document-classification.csv"

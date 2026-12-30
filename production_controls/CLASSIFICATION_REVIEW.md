@@ -5,7 +5,7 @@ This is a review taxonomy for the 141 assets in the live catalog snapshot. It is
 Source:
 
 - Root page: https://www.geha.com/en/resource-center/forms-and-documents
-- Snapshot: `/Users/dc/geha/collections/inventory-snapshot.json`
+- Snapshot: `/Users/dc/geha/production_controls/inventory-snapshot.json`
 - Snapshot time: 2026-11-06
 
 Generated files:

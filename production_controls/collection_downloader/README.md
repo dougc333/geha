@@ -2,7 +2,7 @@
 
 This is an AWS-ready React/API application for the 141-document GEHA catalog.
 It uses the existing catalog snapshot at
-`/Users/dc/geha/collections/inventory-snapshot.json` as the initial manifest.
+`/Users/dc/geha/production_controls/inventory-snapshot.json` as the initial manifest.
 
 ## Architecture
 
