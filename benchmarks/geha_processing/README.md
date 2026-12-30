@@ -24,8 +24,7 @@ provider adapters, and user interfaces; shared mechanics live here.
 
 The shared package is used by `advanced_rag`, `aws_rag`, `crawl_dir`,
 `chunking_benchmarks_RAG`, `bounding_box`,
-`contextual_retrieval_dashboard`, `finetuning`, `finetuning_LLM_LORA`, and
-`hybrid_docling_chunking`.
+`contextual_retrieval_dashboard`, `finetuning`, and `finetuning_LLM_LORA`.
 
 Run scripts with the repository root on `PYTHONPATH`. For example:
 
@@ -44,7 +43,3 @@ Project directories may retain Python only when it is an application boundary:
 a CLI entrypoint, Streamlit/UI adapter, Lambda or MCP handler, deployment glue,
 test, or a compatibility import. Reusable algorithms and services belong under
 `geha_processing`.
-
-The `legacy/` subtree contains centralized rollback copies from mechanical
-migrations. Nothing should import from it; active compatibility modules import
-the canonical packages above.

@@ -143,13 +143,6 @@ plans and premiums, while policy Q&A combines local retrieval, structured
 benefit data, DSPy generation, citations and safety checks. It also includes a
 retrieval-comparison workspace and evaluation suites.
 
-### [`duplicate_chunks`](duplicate_chunks/README.md)
-
-A React/Vite/TypeScript application for finding, measuring and reviewing
-duplicate chunks in the canonical corpus. It separates corpus analysis from UI
-serving and uses validated data files plus shared client state to make overlap
-and duplication inspectable.
-
 ### [`finetuning`](finetuning/README.md)
 
 A small demonstration of contrastively fine-tuning `BAAI/bge-base-en-v1.5` for
@@ -178,13 +171,6 @@ HAPI FHIR R4 server, PostgreSQL, deterministic Synthea records and a read-only
 MCP bridge. It includes direct and LangChain FHIR agents, a pharmacy agent,
 claim analytics, a fraud investigation UI and a teacher-guided optimization
 experiment. It is a synthetic-data research lab, not one monolithic app.
-
-### [`hybrid_docling_chunking`](hybrid_docling_chunking/README.md)
-
-An isolated experiment measuring full-document Docling `HybridChunker` output
-before any contextual-retrieval model is called. It records chunk counts and
-JSONL artifacts without invoking an LLM, embedding service or AWS resource, so
-chunking changes can be evaluated without mutating ingestion runs.
 
 ### [`mcp_benefits_server`](mcp_benefits_server/README.md)
 
