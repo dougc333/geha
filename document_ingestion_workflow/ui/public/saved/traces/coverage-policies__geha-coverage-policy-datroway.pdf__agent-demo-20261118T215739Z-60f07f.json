@@ -1,0 +1,544 @@
+{
+  "run_id": "agent-demo-20261118T215739Z-60f07f",
+  "source": "sqlite",
+  "events": [
+    {
+      "type": "agent_started",
+      "document": "coverage-policies/geha-coverage-policy-datroway.pdf",
+      "title": "Datroway",
+      "provider": "anthropic",
+      "vision_model": "claude-sonnet-5-5",
+      "seq": 1,
+      "at": "2026-11-18T21:57:39.760054+00:00"
+    },
+    {
+      "type": "tool_selected",
+      "tool": "download_public_pdf",
+      "reason": "Acquire the manifest-pinned public source document.",
+      "seq": 2,
+      "at": "2026-11-18T21:57:39.761692+00:00"
+    },
+    {
+      "type": "download_complete",
+      "relative_path": "coverage-policies/geha-coverage-policy-datroway.pdf",
+      "url": "https://www.geha.com/~/media93/Project/GEHA/GEHA/documents-files/coverage-policies/geha-coverage-policy-datroway.pdf",
+      "status": "already_verified",
+      "bytes": 2015335,
+      "sha256": "2fada993e5d40fa441ba6fa952befa658705cdba0d1756aec4d2734b0c6e6458",
+      "expected_sha256": "2fada993e5d40fa441ba6fa952befa658705cdba0d1756aec4d2734b0c6e6458",
+      "error": null,
+      "demo_only": true,
+      "destination": "/app/crawl_dir/raw/coverage-policies/geha-coverage-policy-datroway.pdf",
+      "seq": 3,
+      "at": "2026-11-18T21:57:39.766243+00:00"
+    },
+    {
+      "type": "tool_selected",
+      "tool": "ingest_scanned_pdf",
+      "reason": "The PDF may contain image-only pages requiring reconstruction.",
+      "seq": 4,
+      "at": "2026-11-18T21:57:39.768148+00:00"
+    },
+    {
+      "type": "screenshot_tools_considered",
+      "tools": [
+        {
+          "id": "pymupdf",
+          "name": "PyMuPDF page rasterizer",
+          "estimated_latency_ms": "50\u2013300",
+          "cost_usd_per_page": 0.0,
+          "strength": "Exact page-only pixels; no browser controls",
+          "available": true
+        },
+        {
+          "id": "playwright_chromium",
+          "name": "Playwright + Google Chrome",
+          "estimated_latency_ms": "1,000\u20134,000",
+          "cost_usd_per_page": 0.0,
+          "strength": "Captures Chrome PDF-viewer behavior",
+          "available": false
+        }
+      ],
+      "requirement": "authoritative page-only evidence",
+      "seq": 5,
+      "at": "2026-11-18T21:57:39.770696+00:00"
+    },
+    {
+      "type": "screenshot_tool_selected",
+      "tool": "pymupdf",
+      "reason": "Selected PyMuPDF because visual review requires exact page-only pixels; Chrome can add viewer margins or controls and has higher startup latency.",
+      "seq": 6,
+      "at": "2026-11-18T21:57:39.771825+00:00"
+    },
+    {
+      "type": "layout_tools_considered",
+      "tools": [
+        {
+          "id": "native_pdf_text_structure",
+          "name": "Native PDF text + structure",
+          "estimated_latency": "local parsing; no generation call",
+          "incremental_cost": "$0 model cost",
+          "strength": "Uses embedded PDF text plus deterministic table extraction",
+          "runs": "Docling native export (scanned_ingestion._native_page_exports); no model",
+          "available": false
+        },
+        {
+          "id": "whole_page_semantic_html",
+          "name": "Whole-page semantic HTML",
+          "estimated_latency": "HTML generation + bounded visual correction loop",
+          "incremental_cost": "vision generation/review/correction calls",
+          "strength": "Preserves complete page composition, charts, tables, and reading order",
+          "runs": "scanned_ingestion.py: generate/review/correct with the selected vision model",
+          "available": true
+        },
+        {
+          "id": "chart_figure_crop_html_correction",
+          "name": "Chart/figure crop HTML correction (figure_segmentation)",
+          "estimated_latency": "bounding boxes + up to 6 correction passes per visual",
+          "incremental_cost": "vision segmentation, generation, review, and correction calls",
+          "strength": "Auditable crop PNGs and per-figure attempts/errors before page assembly",
+          "runs": "figure_segmentation.py: the selected vision model finds figure boxes, writes HTML, reviews and corrects it; fallback when a figure report has no specs",
+          "available": false
+        },
+        {
+          "id": "bill_of_lading_named_cell_ocr",
+          "name": "Bill of Lading named-cell OCR",
+          "estimated_latency": "8 structured OCR calls + deterministic build",
+          "incremental_cost": "8 vision OCR calls; no layout-generation call",
+          "strength": "Literal named-cell records drive deterministic HTML assembly",
+          "program": "/app/PDF_processing/bill_lading/bill_of_lading_html_graph.py",
+          "runs": "bill_of_lading_workflow.py: named-cell OCR with claude-opus-5-5, effort=medium; segment text review with gpt-4.1-mini",
+          "available": false
+        },
+        {
+          "id": "authored_figure_spec_html",
+          "name": "Authored figure specs (no model)",
+          "estimated_latency": "local render + native-text verification",
+          "incremental_cost": "$0 model cost",
+          "strength": "Spec values/labels checked against PDF text; deterministic semantic HTML",
+          "runs": "figure_specs.py: annotations/<doc>/figure-specs/page-NNN.json; no model",
+          "available": false
+        }
+      ],
+      "observed_layout": "mixed_policy",
+      "seq": 7,
+      "at": "2026-11-18T21:57:39.772755+00:00"
+    },
+    {
+      "type": "layout_tool_selected",
+      "tool": "whole_page_semantic_html",
+      "reason": "The page is primarily policy content; whole-page context is more useful.",
+      "seq": 8,
+      "at": "2026-11-18T21:57:39.773725+00:00"
+    },
+    {
+      "type": "split_complete",
+      "page_count": 4,
+      "image_only_pages": [
+        1,
+        2,
+        3
+      ],
+      "visual_reconstruction_pages": [
+        1,
+        2,
+        3
+      ],
+      "split_cache_hit": false,
+      "split_cache_key": "2fada993e5d40fa441ba6fa952befa658705cdba0d1756aec4d2734b0c6e6458",
+      "run": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f",
+      "seq": 9,
+      "at": "2026-11-18T21:57:39.970815+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 1,
+      "tool": "pymupdf",
+      "latency_ms": 130.8,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/source.png",
+      "seq": 10,
+      "at": "2026-11-18T21:57:40.103234+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 1,
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/source.png",
+      "model": "claude-sonnet-5-5",
+      "strategy": "whole_page",
+      "seq": 11,
+      "at": "2026-11-18T21:57:40.105863+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 1,
+      "html_chars": 3516,
+      "seq": 12,
+      "at": "2026-11-18T21:57:50.244973+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 1,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/iteration-00.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 13,
+      "at": "2026-11-18T21:57:50.252276+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 1,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/iteration-00.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/iteration-00.png",
+      "latency_ms": 1025.5,
+      "cost_usd": 0.0,
+      "seq": 14,
+      "at": "2026-11-18T21:57:51.278947+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 1,
+      "mode": "vision",
+      "tool_id": "whole_page_semantic_html",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-001/source.pdf",
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/source.png",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-001/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/iteration-00.png",
+      "seq": 15,
+      "at": "2026-11-18T21:57:51.280404+00:00"
+    },
+    {
+      "type": "pause",
+      "seconds": 5.0,
+      "reason": "Inspect the initial extraction before correction.",
+      "seq": 16,
+      "at": "2026-11-18T21:57:51.281595+00:00"
+    },
+    {
+      "type": "review",
+      "page": 1,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 17,
+      "at": "2026-11-18T21:57:59.181929+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 1,
+      "mode": "vision",
+      "tool_id": "whole_page_semantic_html",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-001/source.pdf",
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/source.png",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-001/final.html",
+      "html_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-001/iteration-00.png",
+      "markdown_chars": 1841,
+      "iterations": 1,
+      "seq": 18,
+      "at": "2026-11-18T21:57:59.197057+00:00"
+    },
+    {
+      "type": "pause",
+      "seconds": 5.0,
+      "reason": "Inspect the corrected extraction before final assembly.",
+      "seq": 19,
+      "at": "2026-11-18T21:57:59.198766+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 2,
+      "tool": "pymupdf",
+      "latency_ms": 190.6,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/source.png",
+      "seq": 20,
+      "at": "2026-11-18T21:58:04.402654+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 2,
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/source.png",
+      "model": "claude-sonnet-5-5",
+      "strategy": "whole_page",
+      "seq": 21,
+      "at": "2026-11-18T21:58:04.406358+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 2,
+      "html_chars": 3428,
+      "seq": 22,
+      "at": "2026-11-18T21:58:12.204517+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 2,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-00.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 23,
+      "at": "2026-11-18T21:58:12.210193+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 2,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-00.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-00.png",
+      "latency_ms": 407.2,
+      "cost_usd": 0.0,
+      "seq": 24,
+      "at": "2026-11-18T21:58:12.619267+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 2,
+      "mode": "vision",
+      "tool_id": "whole_page_semantic_html",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-002/source.pdf",
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/source.png",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-002/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-00.png",
+      "seq": 25,
+      "at": "2026-11-18T21:58:12.621167+00:00"
+    },
+    {
+      "type": "review",
+      "page": 2,
+      "iteration": 0,
+      "verdict": "mismatch",
+      "errors": [
+        {
+          "category": "wrong_text",
+          "source_evidence": "S7681",
+          "html_evidence": "S7681",
+          "correction": "The source reads \"S7681\" in the rendered image; this matches the HTML, so no change is needed here."
+        },
+        {
+          "category": "wrong_text",
+          "source_evidence": "Clinical Pharmacology (Strong For); OR",
+          "html_evidence": "Clinical Pharmacology (Strong For); OR",
+          "correction": "The source text matches the HTML, so no change is needed here."
+        }
+      ],
+      "seq": 26,
+      "at": "2026-11-18T21:58:15.562302+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 2,
+      "iteration": 1,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-01.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-01.png",
+      "cost_usd": 0.0,
+      "seq": 27,
+      "at": "2026-11-18T21:58:29.320894+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 2,
+      "iteration": 1,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-01.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-01.png",
+      "latency_ms": 390.4,
+      "cost_usd": 0.0,
+      "seq": 28,
+      "at": "2026-11-18T21:58:29.716164+00:00"
+    },
+    {
+      "type": "review",
+      "page": 2,
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "seq": 29,
+      "at": "2026-11-18T21:58:32.993845+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 2,
+      "mode": "vision",
+      "tool_id": "whole_page_semantic_html",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-002/source.pdf",
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/source.png",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-002/final.html",
+      "html_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-002/iteration-01.png",
+      "markdown_chars": 2758,
+      "iterations": 2,
+      "seq": 30,
+      "at": "2026-11-18T21:58:33.004792+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 3,
+      "tool": "pymupdf",
+      "latency_ms": 180.6,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/source.png",
+      "seq": 31,
+      "at": "2026-11-18T21:58:33.189787+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 3,
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/source.png",
+      "model": "claude-sonnet-5-5",
+      "strategy": "whole_page",
+      "seq": 32,
+      "at": "2026-11-18T21:58:33.191041+00:00"
+    },
+    {
+      "type": "external_resources_sanitized",
+      "page": 3,
+      "stage": "initial_generation",
+      "report": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/initial-sanitization-report.json",
+      "seq": 33,
+      "at": "2026-11-18T21:58:41.061537+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 3,
+      "html_chars": 3062,
+      "seq": 34,
+      "at": "2026-11-18T21:58:41.064847+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 3,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/iteration-00.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 35,
+      "at": "2026-11-18T21:58:41.067046+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 3,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/iteration-00.html",
+      "output": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/iteration-00.png",
+      "latency_ms": 373.6,
+      "cost_usd": 0.0,
+      "seq": 36,
+      "at": "2026-11-18T21:58:41.441936+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 3,
+      "mode": "vision",
+      "tool_id": "whole_page_semantic_html",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-003/source.pdf",
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/source.png",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-003/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/iteration-00.png",
+      "seq": 37,
+      "at": "2026-11-18T21:58:41.443303+00:00"
+    },
+    {
+      "type": "review",
+      "page": 3,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 38,
+      "at": "2026-11-18T21:58:43.830796+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 3,
+      "mode": "vision",
+      "tool_id": "whole_page_semantic_html",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-003/source.pdf",
+      "source_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/source.png",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-003/final.html",
+      "html_png": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-003/iteration-00.png",
+      "markdown_chars": 2569,
+      "iterations": 1,
+      "seq": 39,
+      "at": "2026-11-18T21:58:43.839891+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 4,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/pages/page-004/final.html",
+      "html_chars": 4572,
+      "cost_usd": 0.0,
+      "seq": 40,
+      "at": "2026-11-18T21:59:42.422105+00:00"
+    },
+    {
+      "type": "native_page_ready",
+      "page": 4,
+      "mode": "native",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-004/source.pdf",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/page-004/final.html",
+      "html_chars": 4572,
+      "tool": "native_pdf_text_structure",
+      "tool_id": "native_pdf_text_structure",
+      "seq": 41,
+      "at": "2026-11-18T21:59:42.424790+00:00"
+    },
+    {
+      "type": "ingestion_complete",
+      "run": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f",
+      "qc_report": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f/qc-report.json",
+      "seq": 42,
+      "at": "2026-11-18T21:59:45.949575+00:00"
+    },
+    {
+      "type": "agent_finished",
+      "run": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-datroway/agent-demo-20261118T215739Z-60f07f",
+      "qc": {
+        "status": "needs_visual_review",
+        "source_sha256": "2fada993e5d40fa441ba6fa952befa658705cdba0d1756aec4d2734b0c6e6458",
+        "page_count": 4,
+        "chunk_count": 13,
+        "table_count": 2,
+        "structural_errors": [],
+        "structural_warnings": [
+          {
+            "chunk_id": "geha-coverage-policy-datroway-chunk-0001",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "geha-coverage-policy-datroway-chunk-0004",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "geha-coverage-policy-datroway-chunk-0012",
+            "issue": "context_too_short"
+          }
+        ],
+        "visual_verification": {
+          "status": "passed",
+          "required": true,
+          "passed_pages": 3,
+          "total_pages": 3
+        }
+      },
+      "seq": 43,
+      "at": "2026-11-18T21:59:45.952172+00:00"
+    }
+  ]
+}
