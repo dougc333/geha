@@ -1,5 +1,8 @@
 import { DemoComponent } from '../DemoContext'
 
+// The Collections app runs only on this computer, so its link is not shown on the public site.
+const onThisComputer = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+
 export class Header extends DemoComponent {
   render() {
     const { status, ready, startRun, documents, selectedDocument } = this.context
@@ -28,14 +31,16 @@ export class Header extends DemoComponent {
             {running ? 'Pipeline running…' : status === 'complete' ? 'Run again' : 'Start live run'}
             <span className="ml-2 inline-block transition group-hover:translate-x-0.5">→</span>
           </button>
-          <a
-            href="http://127.0.0.1:5178"
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-xl border border-cyan-300/25 bg-cyan-300/10 px-4 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/60 hover:bg-cyan-300/20"
-          >
-            Collections ↗
-          </a>
+          {onThisComputer && (
+            <a
+              href="http://127.0.0.1:5178"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-cyan-300/25 bg-cyan-300/10 px-4 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/60 hover:bg-cyan-300/20"
+            >
+              Collections ↗
+            </a>
+          )}
         </div>
       </header>
     )
