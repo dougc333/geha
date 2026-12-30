@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { apiJson, errorText, fileUrl } from '../http'
+import { READ_ONLY, apiJson, errorText, fileUrl } from '../http'
 import { card, errorBox, field, okBox, primary, secondary } from '../ui'
 import { useAuth } from '../useAuth'
+import { ApprovalBadge } from './ApprovalBadge'
 
 type BBox = [number, number, number, number]
 type Run = { text?: string; mark?: string; page?: string }
@@ -167,6 +168,11 @@ export function GuideTab() {
                 <span className="text-slate-600">
                   {detail.stale ? 'The PDF changed after this was made. Press Rebuild first.' : detail.approval ? 'An earlier approval no longer counts, because something changed.' : 'Covers all its tables and footnotes.'}
                 </span>
+              </>
+            ) : READ_ONLY ? (
+              <>
+                <ApprovalBadge what="This guide" approved={false} />
+                <button type="button" className={primary} disabled>Approve this guide</button>
               </>
             ) : <span className="text-slate-600">Not approved</span>}
           </div>

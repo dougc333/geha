@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { apiJson, errorText, fileUrl } from '../http'
+import { READ_ONLY, apiJson, errorText, fileUrl } from '../http'
 import { LABEL_TEXT, card, errorBox, okBox, primary, secondary } from '../ui'
 import type { Label } from '../ui'
+import { ApprovalBadge } from './ApprovalBadge'
 
 type Run = {
   id: string
@@ -19,7 +20,7 @@ export function RunReview({ id, onBack }: { id: string; onBack: () => void }) {
   const [run, setRun] = useState<Run | null>(null)
   const [at, setAt] = useState(0)
   const [page, setPage] = useState<Page | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState(READ_ONLY)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const query = `id=${encodeURIComponent(id)}`
@@ -91,6 +92,11 @@ export function RunReview({ id, onBack }: { id: string; onBack: () => void }) {
         <h2 className="min-w-0 flex-1 font-bold break-words">{run.title}</h2>
         <span className="text-sm text-slate-600">{run.label ? LABEL_TEXT[run.label] : 'Unlabeled'} · {approved} of {run.pages.length} pages approved</span>
       </div>
+      {READ_ONLY && (
+        <p className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+          <ApprovalBadge what="Document" approved={false} /> Approving is turned off on this website.
+        </p>
+      )}
       {run.cannot_approve && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{run.cannot_approve}</p>}
       {error && <p role="alert" className={errorBox}>{error}</p>}
       {done && <p role="status" className={okBox}>Approved and copied to reviewed/. Rebuild the index to include it.</p>}
@@ -104,7 +110,7 @@ export function RunReview({ id, onBack }: { id: string; onBack: () => void }) {
         {!run.cannot_approve && !done && (
           <span className="ml-auto flex gap-2">
             {!current.approved_by && <button type="button" className={allApproved ? secondary : primary} disabled={busy || !page} onClick={() => void approvePage()}>Approve page {number}</button>}
-            {allApproved && <button type="button" className={primary} disabled={busy || run.blockers.length > 0} onClick={() => void approveDocument()}>Approve document</button>}
+            {(allApproved || READ_ONLY) && <button type="button" className={primary} disabled={busy || run.blockers.length > 0} onClick={() => void approveDocument()}>Approve document</button>}
           </span>
         )}
       </div>

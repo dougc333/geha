@@ -44,9 +44,14 @@ export async function savedAnswer(address: string, method: string): Promise<unkn
       return { username: 'visitor', role: 'viewer', must_change_password: false, permissions: ['approved.read', 'runs.read'] } satisfies Me
     case '/api/pipeline/queue': return { jobs: [], learned_from: 0 }
     case '/api/harness/docling': return { running: false, progress: '', summary: '', error: '' }
-    case '/api/pipeline/run': return (await read<{ run: unknown }>(`run/${slug(id)}`)).run
+    // The buttons are shown greyed out, so the page looks like the app: see READ_ONLY in each tab.
+    case '/api/pipeline/run': return { ...(await read<{ run: object }>(`run/${slug(id)}`)).run, cannot_approve: '' }
     case '/api/pipeline/page': return (await read<{ pages: Record<string, unknown> }>(`run/${slug(id)}`)).pages[page]
-    case '/api/chunk-review/run': return read(`chunks/${slug(id)}`)
+    case '/api/chunk-review/run': {
+      const { documents } = await read<{ documents: { run: string | null; step: string }[] }>('pipeline')
+      const approved = documents.some((document) => document.run === id && document.step === 'approved')
+      return { ...(await read<object>(`chunks/${slug(id)}`)), can_review: true, document_approved: approved }
+    }
     case '/api/harness/document': return (await read<{ document: unknown }>(`harness/${id}`)).document
     case '/api/harness/page': return (await read<{ pages: Record<string, unknown> }>(`harness/${id}`)).pages[page]
     case '/api/guides/document': return read(`guide/${id}`)
