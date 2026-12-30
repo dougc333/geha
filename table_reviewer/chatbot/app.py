@@ -16,7 +16,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
-from chatbot import claims, context_length, data, enrollment, members, memory
+from chatbot import claims, context_length, data, enrollment, members, memory, states
 from chatbot.agent import _NAME, MODEL, Conversation, agent, today
 from chatbot.plan_year import years_in
 from chatbot.suggest import next_steps
@@ -28,6 +28,7 @@ data.connect().close()  # refuse to start without reviewed data
 
 app = FastAPI(title="GEHA Dental Chatbot")
 _SESSIONS: dict[str, dict[str, Any]] = {}  # kept in memory only
+RUN_CONFIG = None  # fixed_chats/record.py sets this to use fixed replies instead of the AI model
 MODES = {"simple": [agent], "multi": AGENTS}  # the first agent in each list takes the first message
 
 
@@ -92,7 +93,7 @@ async def _run(req: ChatRequest) -> AsyncIterator[dict[str, Any]]:
         enrollment.PRACTICE_RULES.set(req.practice_rules)
         steps = Steps(send)
         try:
-            result = await Runner.run(session["agent"], [*session["items"], {"role": "user", "content": req.message}], context=about, max_turns=15, hooks=steps)
+            result = await Runner.run(session["agent"], [*session["items"], {"role": "user", "content": req.message}], context=about, max_turns=15, hooks=steps, run_config=RUN_CONFIG)
             session["items"], session["agent"] = result.to_input_list(), result.last_agent  # the same specialist takes the next message
             session["asked"].append(req.message)
             send(type="reply", text=str(result.final_output), suggestions=next_steps(*steps.last, about, session["asked"], req.mode == "multi"))
@@ -133,6 +134,12 @@ def agents() -> dict[str, list[dict[str, Any]]]:
         "tools": [{"name": t.name, "description": t.description, "parameters": t.params_json_schema.get("properties", {})} for t in agent.tools],
         "handoffs": [other.name for other in agent.handoffs],
     } for agent in team for instructions in [INSTRUCTIONS[agent.name] if mode == "multi" else agent.instructions]] for mode, team in MODES.items()}
+
+
+@app.get("/api/states")
+def state_machines() -> list[dict[str, Any]]:
+    """The four enrollment tools as state machines, worked out from the code."""
+    return states.machines()
 
 
 @app.get("/api/claims")

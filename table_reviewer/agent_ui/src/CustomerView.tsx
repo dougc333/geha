@@ -1,6 +1,6 @@
 import { ArrowUp, SquarePen } from 'lucide-react';
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
-import type { Claim, Mode } from './api';
+import { type Claim, FIXED, type FixedChat, type Mode } from './api';
 import type { Turn } from './App';
 
 const PROMPTS = [
@@ -55,27 +55,52 @@ function Reply({ text }: { text: string }) {
   return <div className="space-y-3">{blocks}</div>;
 }
 
-export function CustomerView({ mode, claim, turns, running, practice, onSend, onNewChat }: {
-  mode: Mode; claim: Claim | null; turns: Turn[]; running: boolean; practice: boolean; onSend: (text: string) => void; onNewChat: () => void;
+export function CustomerView({ chats, chat: fixed, onChoose, mode, claim, turns, running, practice, onSend, onNewChat }: {
+  chats: FixedChat[]; chat: FixedChat | null; onChoose: (chat: FixedChat) => void; mode: Mode; claim: Claim | null; turns: Turn[]; running: boolean; practice: boolean; onSend: (text: string) => void; onNewChat: () => void;
 }) {
   const [text, setText] = useState('');
   const chat = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { chat.current?.scrollTo({ top: chat.current.scrollHeight }); }, [turns]);
-  useEffect(() => { if (!running) box.current?.focus(); }, [running]);
+  useEffect(() => { if (!FIXED && !running) box.current?.focus(); }, [running]);
+
+  const [paused, setPaused] = useState(false);
+  const said = turns.length;
+  const wanted = (FIXED && !running && fixed?.turns[said]?.message) || ''; // the member's next recorded message
+  const answered = said ? (fixed?.turns[said - 1].events.at(-1) as { text: string } | undefined)?.text.length ?? 0 : 0;
+  const sendNow = useRef(onSend);
+  sendNow.current = onSend;
+  useEffect(() => { // on the website: leave time to read the last reply, type the next message, send it
+    if (!FIXED) return;
+    setText(paused ? wanted : '');
+    if (!wanted || paused) return;
+    const read = said ? Math.min(1200 + answered * 12, 6000) : 300;
+    const letter = Math.min(35, 1400 / wanted.length);
+    const started = performance.now() + read;
+    const typing = setInterval(() => {
+      const shown = Math.floor((performance.now() - started) / letter);
+      if (shown > 0) setText(wanted.slice(0, shown));
+      if (shown < wanted.length + 400 / letter) return;
+      clearInterval(typing);
+      setText('');
+      sendNow.current(wanted);
+    }, 30);
+    return () => clearInterval(typing);
+  }, [fixed, said, wanted, answered, paused]);
+  const over = !!fixed && !running && turns.length === fixed.turns.length;
 
   const submit = (event?: FormEvent) => {
     event?.preventDefault();
-    if (running || !text.trim()) return;
+    if (running || !text.trim() || (FIXED && !paused)) return;
     onSend(text.trim());
-    setText('');
+    if (!FIXED) setText('');
   };
 
   const reply = turns[turns.length - 1]?.events.find((e) => e.type === 'reply');
-  const next = (!running && reply?.type === 'reply' && reply.suggestions) || [];
+  const next = (!FIXED && !running && reply?.type === 'reply' && reply.suggestions) || [];
 
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col rounded-xl bg-white shadow-xs">
+    <div className={`flex h-full min-w-0 flex-1 flex-col rounded-xl bg-white shadow-xs ${FIXED ? 'max-md:h-[80dvh] max-md:flex-none' : ''}`}>
       <header className="flex h-12 shrink-0 items-center rounded-t-xl bg-blue-600 px-4 text-white">
         <h2 className="text-lg font-semibold">Customer View</h2>
       </header>
@@ -95,7 +120,11 @@ export function CustomerView({ mode, claim, turns, running, practice, onSend, on
         </button>
       </div>
       <div ref={chat} className="flex-1 overflow-y-auto px-4 pt-3 pb-4" aria-live="polite">
-        {turns.length === 0 ? (
+        {FIXED && turns.length === 0 ? (
+          <div className="flex min-h-full flex-col justify-end">
+            {!fixed && <p className="text-2xl font-semibold">Choose a question below to watch the chat.</p>}
+          </div>
+        ) : turns.length === 0 ? (
           <div className="flex min-h-full flex-col justify-end">
             <p className="mb-3 text-2xl font-semibold">{mode === 'multi' ? "Hi! I'm your GEHA dental assistant." : "Hi! I'm your enrollment agent."} How can I help today?</p>
             {(mode === 'multi' ? [...PROMPTS, ...CLAIM_PROMPTS] : PROMPTS).map((prompt) => (
@@ -118,14 +147,24 @@ export function CustomerView({ mode, claim, turns, running, practice, onSend, on
           </div>
         )}
       </div>
+      {FIXED && (
+        <div className="flex flex-wrap items-center gap-2 px-4 pb-3" role="group" aria-label="Chats to watch">
+          {chats.map((c) => (
+            <button key={c.id} type="button" aria-pressed={c.id === fixed?.id} onClick={() => { setPaused(false); onChoose(c); }}
+              className={`rounded-full border px-3 py-1 text-left text-sm ${c.id === fixed?.id ? 'border-blue-600 bg-blue-600 text-white' : 'border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100'}`}>{c.title}</button>
+          ))}
+          {fixed && !over && <button type="button" className="px-1 text-sm text-blue-700 underline" onClick={() => setPaused(!paused)}>{paused ? 'Continue' : 'Pause'}</button>}
+          {over && <span role="note" className="text-sm text-gray-600">End of this chat.</span>}
+        </div>
+      )}
       <form className="m-3 mt-0 flex items-end gap-2 rounded-2xl border border-gray-200 p-2 pl-4 shadow-sm focus-within:border-blue-500" onSubmit={submit}>
         <textarea
-          ref={box} rows={1} value={text} placeholder="Message..." aria-label="Message"
+          ref={box} rows={1} value={text} readOnly={FIXED} placeholder={!FIXED ? 'Message...' : ''} aria-label="Message"
           className="field-sizing-content max-h-40 flex-1 resize-none py-1.5 outline-none"
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }}
         />
-        <button type="submit" aria-label="Send" disabled={running || !text.trim()} className="rounded-lg bg-blue-600 p-2 text-white disabled:bg-gray-300">
+        <button type="submit" aria-label="Send" disabled={running || !text.trim() || (FIXED && !paused)} className="rounded-lg bg-blue-600 p-2 text-white disabled:bg-gray-300">
           <ArrowUp className="h-5 w-5" />
         </button>
       </form>

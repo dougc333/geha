@@ -13,6 +13,11 @@ export type Member = {
 export type Status = { holds: Record<string, Record<string, number>>; not_extracted_yet: string[] };
 export type Context = { today?: string; years_stated: string[]; eligibility_facts: Record<string, string>; claim: Claim | null; member: Member | null; memories: string[] };
 
+/** One answer to a question in a state machine. The rest says how to recognize it in a tool call. */
+export type Answer = { to: string; label: string; param: string; is?: string; min?: number; max?: number; any?: boolean; event?: string; unsaid?: boolean };
+export type State = { id: string; outcome: string; text: string; answers: Answer[] };
+export type Machine = { tool: string; title: string; start: string; states: State[] };
+
 /** What the server sends, one per line, while the agent works on a message. */
 export type StreamEvent =
   | { type: 'start'; session_id: string; agent: string; context: Context }
@@ -25,6 +30,30 @@ export type StreamEvent =
   | { type: 'reply'; text: string; suggestions: string[] }
   | { type: 'error'; text: string };
 
+/** One chat with every request and reply set in advance, recorded by chatbot/fixed_chats/record.py. */
+export type FixedChat = { id: string; title: string; mode: Mode; member: string; turns: { message: string; events: StreamEvent[] }[] };
+type Recording = { agents: Record<Mode, Agent[]>; status: Status; states: Machine[]; claims: Claim[]; members: Member[]; chats: FixedChat[] };
+
+/** True on the website: it plays the recorded chats and has no chatbot server. */
+export const FIXED = import.meta.env.MODE === 'fixed';
+
+let recording: Promise<Recording> | undefined;
+const recorded = () => (recording ??= fetch('/fixed_chats.json').then((response) => {
+  if (!response.ok) throw new Error('The recorded chats could not be loaded.');
+  return response.json();
+}).catch((error) => { recording = undefined; throw error; }));
+
+export const getFixedChats = async () => (FIXED ? (await recorded()).chats : []);
+
+/** Gives a recorded turn's events one after another, at a pace that can be followed. */
+export async function playTurn(events: StreamEvent[], signal: AbortSignal, onEvent: (event: StreamEvent) => void) {
+  for (const event of events) {
+    if (event.type === 'tool_result' || event.type === 'reply') await new Promise((done) => setTimeout(done, 500));
+    if (signal.aborted) return;
+    onEvent(event);
+  }
+}
+
 async function get<T>(path: string, method = 'GET'): Promise<T> {
   const response = await fetch(path, { method });
   if (response.status === 404) throw new Error('The chatbot server is running older code. Restart it.');
@@ -36,15 +65,17 @@ async function get<T>(path: string, method = 'GET'): Promise<T> {
 }
 
 export const getAgents = async () => {
+  if (FIXED) return (await recorded()).agents;
   const modes = await get<Record<Mode, Agent[]>>('/api/agents');
   if (!modes.multi) throw new Error('The chatbot server is running older code. Restart it.');
   return modes;
 };
-export const getMemories = (memberId: string) => get<string[]>(`/api/memory/${memberId}`);
+export const getMemories = async (memberId: string) => (FIXED ? [] : get<string[]>(`/api/memory/${memberId}`));
 export const clearMemories = (memberId: string) => get<string[]>(`/api/memory/${memberId}`, 'DELETE');
-export const getMembers = () => get<Member[]>('/api/members');
-export const getClaims = () => get<Claim[]>('/api/claims');
-export const getStatus = () => get<Status>('/api/status');
+export const getMembers = async () => (FIXED ? (await recorded()).members : get<Member[]>('/api/members'));
+export const getClaims = async () => (FIXED ? (await recorded()).claims : get<Claim[]>('/api/claims'));
+export const getMachines = async () => (FIXED ? (await recorded()).states : get<Machine[]>('/api/states'));
+export const getStatus = async () => (FIXED ? (await recorded()).status : get<Status>('/api/status'));
 
 export async function sendMessage(
   body: { message: string; session_id: string | null; practice_rules: boolean; mode: Mode; member_id: string },

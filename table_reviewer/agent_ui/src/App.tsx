@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AgentView } from './AgentView';
-import { type Agent, type Claim, type Context, type Member, type Mode, type Status, type StreamEvent, clearMemories, getAgents, getClaims, getMembers, getMemories, getStatus, sendMessage } from './api';
+import { type Agent, type Claim, type Context, FIXED, type FixedChat, type Member, type Mode, type Status, type StreamEvent, clearMemories, getAgents, getClaims, getFixedChats, getMembers, getMemories, getStatus, playTurn, sendMessage } from './api';
 import { CustomerView } from './CustomerView';
 
 /** One message from the member and everything the agent did with it. */
@@ -22,12 +22,16 @@ export function App() {
   const [context, setContext] = useState<Context | null>(null);
   const [running, setRunning] = useState(false);
   const [practice, setPractice] = useState(false);
+  const [showStates, setShowStates] = useState(false); // the left side's tab
+  const [chats, setChats] = useState<FixedChat[]>([]); // the website's recorded chats
+  const [chat, setChat] = useState<FixedChat | null>(null); // the one being played
   const session = useRef<string | null>(null);
   const request = useRef<AbortController | null>(null);
 
   const refresh = useCallback(async () => {
     try {
-      const [nextAgents, nextStatus, nextClaims, nextMembers] = await Promise.all([getAgents(), getStatus(), getClaims(), getMembers()]);
+      const [nextAgents, nextStatus, nextClaims, nextMembers, nextChats] = await Promise.all([getAgents(), getStatus(), getClaims(), getMembers(), getFixedChats()]);
+      setChats(nextChats);
       setMembers(nextMembers);
       setClaims(nextClaims);
       setAgents(nextAgents);
@@ -66,6 +70,15 @@ export function App() {
     setContext(null);
     setActive('');
     setRunning(false);
+    setChat(null);
+    if (FIXED) setMemberId('');
+  };
+
+  const choose = (next: FixedChat) => {
+    newChat();
+    setMode(next.mode);
+    setMemberId(next.member);
+    setChat(next);
   };
 
   const send = async (text: string) => {
@@ -82,7 +95,8 @@ export function App() {
       setTurns((all) => [...all.slice(0, -1), { ...all[all.length - 1], events: [...all[all.length - 1].events, event] }]);
     };
     try {
-      await sendMessage({ message: text, session_id: session.current, practice_rules: practice, mode, member_id: memberId }, mine.signal, add);
+      if (chat) await playTurn(chat.turns[turns.length].events, mine.signal, add);
+      else await sendMessage({ message: text, session_id: session.current, practice_rules: practice, mode, member_id: memberId }, mine.signal, add);
     } catch (error) {
       add({ type: 'error', text: message(error) });
     }
@@ -93,13 +107,16 @@ export function App() {
   };
 
   return (
-    <main className="flex h-screen gap-2 bg-gray-100 p-2 text-zinc-900">
+    <div className={`flex flex-col bg-gray-100 text-zinc-900 ${FIXED ? 'md:h-screen' : 'h-screen'}`}>
+    {FIXED && <p className="px-4 pt-2 text-sm text-zinc-700">Demo with fixed chats: the requests and replies were written in advance, and no AI model runs. The lookups are real, from the 2025 GEHA dental brochure. Members and claims are made up. This is not a GEHA website.</p>}
+    <main className={`flex min-h-0 flex-1 gap-2 p-2 ${FIXED ? 'max-md:flex-col-reverse' : ''}`}>
       <AgentView
         agents={agents[mode]} active={active || agents[mode][0]?.name} mode={mode} claims={claims} members={members} memberId={memberId} memories={context?.memories ?? saved} onClearMemory={clearMemory} running={running} status={status} problem={problem} turns={turns} context={context} practice={practice}
         onMode={(next) => { setMode(next); newChat(); }} onSend={send} onMember={(id) => { setMemberId(id); newChat(); }}
-        onRetry={refresh} onPractice={(on) => { setPractice(on); newChat(); }}
+        onRetry={refresh} showStates={showStates} onShowStates={setShowStates} onPractice={(on) => { setPractice(on); newChat(); }}
       />
-      <CustomerView mode={mode} claim={context?.claim ?? null} turns={turns} running={running} practice={practice} onSend={send} onNewChat={newChat} />
+      <CustomerView chats={chats} chat={chat} onChoose={choose} mode={mode} claim={context?.claim ?? null} turns={turns} running={running} practice={practice} onSend={send} onNewChat={newChat} />
     </main>
+    </div>
   );
 }
