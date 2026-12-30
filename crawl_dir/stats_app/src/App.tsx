@@ -112,7 +112,7 @@ export default function App() {
       <main className="mx-auto grid max-w-7xl gap-5 px-4 py-6 text-slate-900 sm:px-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Corpus(crawl_dir) Analysis &amp; Table Workflow</h1>
+            <h1 className="text-2xl font-bold tracking-tight">GEHA Corpus(crawl_dir) Analysis &amp; Table Workflow</h1>
             <p className="mt-1 text-sm text-slate-600">
               Pareto/Zipf concentration, 5-tier whole-file deduplication &amp; shingling, directory/download review,
               JSON inspection, and LPT workflow scheduling for <code>crawl_dir/raw</code> + <code>crawl_dir/runs</code>.
