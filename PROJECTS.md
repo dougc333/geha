@@ -84,13 +84,6 @@ provides deterministic billing-code lookup and tracks eleven evaluation case
 families covering exact codes, indications, secondary conditions and combined
 application behavior.
 
-### [`collections`](collections/)
-
-A React/Vite dashboard with a small Python API for reconciling GEHA's live
-public-document catalog with manifests, downloaded PDFs, extraction runs and
-review/promotion state. It displays provenance, hashes, pipeline status and
-documents needing attention; the current interface is read-only.
-
 ### [`context_assembly_benchmarks`](context_assembly_benchmarks/README.md)
 
 A controlled benchmark for a specific RAG failure mode: retrieval finds the
