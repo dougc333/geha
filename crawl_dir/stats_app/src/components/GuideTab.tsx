@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { apiJson, errorText } from '../http'
+import { apiJson, errorText, fileUrl } from '../http'
 import { card, errorBox, field, okBox, primary, secondary } from '../ui'
 import { useAuth } from '../useAuth'
 
@@ -181,7 +181,7 @@ export function GuideTab() {
               {showBoxes && <><Key color={TABLE} name="table" /><Key color={NOTE} name="footnote, and cells that use one" /></>}
             </figcaption>
             <div className="relative">
-              <img key={`${id}${page.page}`} src={`/api/guides/image?id=${id}&page=${page.page}`} alt={`Source page ${page.page}`} className="block w-full border border-slate-200" />
+              <img key={`${id}${page.page}`} src={fileUrl(`/api/guides/image?id=${id}&page=${page.page}`)} alt={`Source page ${page.page}`} className="block w-full border border-slate-200" />
               {showBoxes && <Overlay page={page} chosen={mark} />}
             </div>
           </figure>

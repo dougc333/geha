@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { apiJson, errorText } from '../http'
+import { apiJson, errorText, fileUrl } from '../http'
 import { LABEL_TEXT, card, errorBox, okBox, primary, secondary } from '../ui'
 import type { Label } from '../ui'
 
@@ -113,7 +113,7 @@ export function RunReview({ id, onBack }: { id: string; onBack: () => void }) {
         <figure className="min-w-0">
           <figcaption className="mb-1 text-xs font-semibold text-slate-500">Source page</figcaption>
           {run.sees_original ? (
-            <img key={number} src={`/api/pipeline/image?${query}&page=${number}`} alt={`Source page ${number}`} className="w-full rounded-lg border border-slate-200" />
+            <img key={number} src={fileUrl(`/api/pipeline/image?${query}&page=${number}`)} alt={`Source page ${number}`} className="w-full rounded-lg border border-slate-200" />
           ) : (
             <p className="rounded-lg bg-slate-100 p-6 text-sm text-slate-600">Hidden: a page image can't be masked, and this document isn't public.</p>
           )}

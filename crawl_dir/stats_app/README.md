@@ -176,3 +176,18 @@ proxy and start it with `--behind-https`.
 
 Changes need the header `X-Crawl-App: 1`. `src/appdb/api.py` lists every route
 and the permission it needs.
+
+## The website
+
+https://dougc333.github.io/geha/corpus/ is a read-only copy on GitHub Pages. It has no server and no sign-in: it reads what the
+server answered when the copy was recorded, and both searches run in the browser on the same SQLite indexes. It leaves out accounts,
+labels, the audit log and everything that changes something. Only documents labeled public are in it.
+
+Record it again on the Mac that has the runs and the database, then open a pull request with the changes in `saved/`:
+
+```
+cd /Users/dc/geha
+.venv/bin/python -m crawl_dir.src.export_site
+```
+
+`.github/workflows/pages.yml` publishes it when `main` changes. It makes the page images from the PDFs in `raw/`, so they aren't in git.

@@ -8,6 +8,8 @@ on:
       - "document_ingestion_workflow/ui/**"
       - "table_reviewer/agent_ui/**"
       - "lean_simulator/**"
+      - "crawl_dir/stats_app/**"
+      - "crawl_dir/src/site_files.py"
       - ".github/pages/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -21,7 +23,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -33,6 +35,9 @@ jobs:
             document_ingestion_workflow/ui
             table_reviewer/agent_ui
             lean_simulator
+            crawl_dir/stats_app
+            crawl_dir/src
+            crawl_dir/raw
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -41,6 +46,11 @@ jobs:
             document_ingestion_workflow/ui/package-lock.json
             table_reviewer/agent_ui/package-lock.json
             lean_simulator/package-lock.json
+            crawl_dir/stats_app/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pymupdf==2.3 pillow==13.0.0
       - run: bash .github/pages/build.sh _site
       - uses: actions/upload-pages-artifact@v5
         with:

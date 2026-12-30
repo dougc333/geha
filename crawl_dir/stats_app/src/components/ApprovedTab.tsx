@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { apiJson, errorText } from '../http'
+import { apiJson, errorText, fileUrl } from '../http'
 import { LABEL_TEXT, card, errorBox, field, labelStyle, primary, secondary } from '../ui'
 import type { Label } from '../ui'
 import { useAuth } from '../useAuth'
@@ -44,7 +44,7 @@ function DocumentView({ id, onBack }: { id: string; onBack: () => void }) {
         <button type="button" className={secondary} onClick={onBack}>← All documents</button>
         {doc && <LabelBadge label={doc.label} />}
         {doc?.pdf && (
-          <a className={secondary} href={`/api/approved/pdf?id=${encodeURIComponent(id)}`}>Open PDF</a>
+          <a className={secondary} href={fileUrl(`/api/approved/pdf?id=${encodeURIComponent(id)}`)}>Open PDF</a>
         )}
         {doc && doc.label !== 'public' && !doc.revealed && can('pii.reveal') && (
           <button

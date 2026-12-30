@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode, RefObject } from 'react'
-import { apiJson, errorText } from '../http'
+import { apiJson, errorText, fileUrl } from '../http'
 import { card, errorBox, field, primary, secondary } from '../ui'
 import { useRoute } from '../useRoute'
 
@@ -161,7 +161,7 @@ function RunChunks({ id, onSaved }: { id: string; onSaved: () => Promise<void> }
               <figcaption className="px-1 py-1 text-xs text-slate-500">Page {index + 1}</figcaption>
               {run.sees_original ? (
                 <img
-                  loading="lazy" alt={`Page ${index + 1}`} src={`/api/chunk-review/image?id=${encodeURIComponent(id)}&page=${index + 1}`}
+                  loading="lazy" alt={`Page ${index + 1}`} src={fileUrl(`/api/chunk-review/image?id=${encodeURIComponent(id)}&page=${index + 1}`)}
                   style={{ aspectRatio: `${width} / ${height}` }} className="block w-full border border-slate-200 bg-white"
                 />
               ) : <p className="p-4 text-sm text-slate-600">The page image can't be masked. Only an admin can see it.</p>}

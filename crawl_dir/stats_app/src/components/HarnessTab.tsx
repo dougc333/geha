@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { apiJson, errorText } from '../http'
+import { apiJson, errorText, fileUrl } from '../http'
 import { card, errorBox, field, okBox, primary, secondary } from '../ui'
 import type { Label } from '../ui'
 import { useAuth } from '../useAuth'
@@ -170,7 +170,7 @@ export function HarnessTab() {
   const approvedCount = (what: What) => docs.filter((doc) => doc.approved.includes(what)).length
   const boxPages = detail?.box_pages[layer] ?? 0
   const shownSpec = layer === 'boxes' ? page?.spec : page?.docling
-  const image = <img key={`${id}${at}`} src={`/api/harness/image?id=${id}&page=${at}`} alt={`Source page ${at}`} className="block w-full border border-slate-200" />
+  const image = <img key={`${id}${at}`} src={fileUrl(`/api/harness/image?id=${id}&page=${at}`)} alt={`Source page ${at}`} className="block w-full border border-slate-200" />
   const changed = Boolean(page && record?.html && record.html.sha256 !== page.sha256)
 
   return (
