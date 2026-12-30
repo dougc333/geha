@@ -1,6 +1,6 @@
 import { ArrowRightLeft, BookText, Bot, Brain, ChevronDown, ChevronRight, Database, FileText, Ruler, User, MessageSquareMore, Wrench } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import type { Agent, Claim, Context, Member, Mode, Status, StreamEvent } from './api';
+import { type Agent, type Claim, type Context, FIXED, type Member, type Mode, type Status, type StreamEvent } from './api';
 import type { Turn } from './App';
 
 const CARD = 'rounded-lg border border-gray-200 bg-white shadow-xs';
@@ -47,13 +47,13 @@ function Members({ members, memberId, current, onMember }: { members: Member[]; 
   const shown = current ?? members.find((m) => m.member_id === memberId);
   return (
     <div className={`${CARD} space-y-3 p-3 text-sm`}>
-      <label className="flex flex-wrap items-center gap-2">Chat as
+      {FIXED ? <p className="text-zinc-600">{shown ? 'A made-up person.' : 'No member chosen for this chat.'}</p> : <label className="flex flex-wrap items-center gap-2">Chat as
         <select className="rounded-md border border-gray-300 bg-white px-2 py-1" value={memberId} onChange={(e) => onMember(e.target.value)}>
           <option value="">No one (the agent asks)</option>
           {members.map((m) => <option key={m.member_id} value={m.member_id}>{m.name}, {m.option} Option</option>)}
         </select>
         <span className="text-xs text-zinc-600">Made-up people. Changing this starts a new chat.</span>
-      </label>
+      </label>}
       {shown && (
         <div>
           <h3 className="font-semibold">{shown.name} ({shown.member_id})</h3>
@@ -74,12 +74,12 @@ function Members({ members, memberId, current, onMember }: { members: Member[]; 
 function Claims({ claims, current, running, onSend }: { claims: Claim[]; current: Claim | null; running: boolean; onSend: (text: string) => void }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-zinc-600">{claims.length ? 'Made-up claims for testing. Click one to ask about it.' : 'This member has no claims.'}</p>
+      <p className="text-sm text-zinc-600">{claims.length ? `Made-up claims for testing.${FIXED ? '' : ' Click one to ask about it.'}` : 'This member has no claims.'}</p>
       <ul className={claims.length ? `${CARD} divide-y divide-gray-200` : 'hidden'}>
         {claims.map((claim) => (
           <li key={claim.claim_id}>
-            <button type="button" disabled={running} onClick={() => onSend(`What happened with my claim ${claim.claim_id}?`)}
-              className={`flex w-full items-baseline gap-3 px-3 py-2 text-left text-sm hover:bg-gray-50 disabled:opacity-60 ${claim.claim_id === current?.claim_id ? 'bg-blue-50' : ''}`}>
+            <button type="button" disabled={FIXED || running} onClick={() => onSend(`What happened with my claim ${claim.claim_id}?`)}
+              className={`flex w-full items-baseline gap-3 px-3 py-2 text-left text-sm hover:bg-gray-50 ${FIXED ? '' : 'disabled:opacity-60'} ${claim.claim_id === current?.claim_id ? 'bg-blue-50' : ''}`}>
               <span className="font-mono">{claim.claim_id}</span><span>{claim.title}</span><span className="ml-auto text-xs whitespace-nowrap text-zinc-600">{claim.status}</span>
             </button>
           </li>
@@ -131,9 +131,9 @@ function ContextLengths({ agents, turns }: { agents: Agent[]; turns: Turn[] }) {
       </div>
       <div className="max-h-64 overflow-y-auto border-t border-gray-200 pt-2">
         <table className="w-full text-left tabular-nums">
-          <thead className="text-xs text-zinc-600"><tr><th className="py-1 font-normal">Question</th><th className="font-normal">Agent</th><th className="text-right font-normal">Estimate</th><th className="text-right font-normal">Model's count</th></tr></thead>
+          <thead className="text-xs text-zinc-600"><tr><th className="py-1 font-normal">Question</th><th className="font-normal">Agent</th><th className="text-right font-normal">Estimate</th>{!FIXED && <th className="text-right font-normal">Model's count</th>}</tr></thead>
           <tbody>{calls.map((c, i) => (
-            <tr key={i} className="border-t border-gray-100"><td className="py-1">{c.turn}</td><td>{c.agent}</td><td className="text-right">{c.length.total.toLocaleString()}</td><td className="text-right">{c.counted?.toLocaleString() ?? '…'}</td></tr>
+            <tr key={i} className="border-t border-gray-100"><td className="py-1">{c.turn}</td><td>{c.agent}</td><td className="text-right">{c.length.total.toLocaleString()}</td>{!FIXED && <td className="text-right">{c.counted?.toLocaleString() ?? '…'}</td>}</tr>
           ))}</tbody>
         </table>
       </div>
@@ -146,7 +146,7 @@ function Memories({ memories, member, running, onClear }: { memories: string[]; 
     <div className={`${CARD} p-3 text-sm`}>
       <p className="text-zinc-600">{member ? `Kept for ${member.name} from one chat to the next.` : 'No member chosen, so anything saved lasts for this chat only.'}</p>
       {memories.length ? <ul className="mt-2 list-disc space-y-1 pl-5">{memories.map((fact) => <li key={fact} className="wrap-anywhere">{fact}</li>)}</ul> : <p className="mt-2">Nothing saved yet.</p>}
-      {member && memories.length > 0 && (
+      {!FIXED && member && memories.length > 0 && (
         <button type="button" disabled={running} className="mt-3 text-blue-700 underline disabled:opacity-60" onClick={() => onClear(member.member_id)}>Clear these memories and start a new chat</button>
       )}
     </div>
@@ -261,12 +261,12 @@ function ReviewedData({ status, practice, onPractice }: { status: Status; practi
           <ul className="list-disc pl-5">{status.not_extracted_yet.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
       )}
-      <label className="flex items-start gap-2 border-t border-gray-200 pt-3">
+      {!FIXED && <label className="flex items-start gap-2 border-t border-gray-200 pt-3">
         <input type="checkbox" className="mt-1" checked={practice} onChange={(e) => onPractice(e.target.checked)} />
         <span>Practice with unreviewed 2027 rules
           <span className="block text-xs text-zinc-500">For debugging only. Nobody has approved these rules. Changing this starts a new chat.</span>
         </span>
-      </label>
+      </label>}
     </div>
   );
 }
@@ -279,7 +279,7 @@ export function AgentView({ agents, active, mode, claims, members, memberId, mem
   const output = useRef<HTMLDivElement>(null);
   useEffect(() => { output.current?.scrollTo({ top: output.current.scrollHeight }); }, [turns]);
   return (
-    <div className="flex h-full w-3/5 min-w-0 flex-col rounded-xl bg-white shadow-xs">
+    <div className={`flex h-full w-3/5 min-w-0 flex-col rounded-xl bg-white shadow-xs ${FIXED ? 'max-md:h-auto max-md:w-full' : ''}`}>
       <header className="flex h-12 shrink-0 items-center gap-3 rounded-t-xl bg-blue-600 px-4 text-white">
         <Bot className="h-5 w-5" />
         <h1 className="text-lg font-semibold">Agent View</h1>

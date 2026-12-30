@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5176 --strictPort",
-    "build": "tsc && vite build"
+    "build": "tsc && vite build",
+    "dev:vercel": "vite --port 5177 --strictPort --mode fixed",
+    "build:vercel": "tsc && vite build --mode fixed"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

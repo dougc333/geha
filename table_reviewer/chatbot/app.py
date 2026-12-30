@@ -28,6 +28,7 @@ data.connect().close()  # refuse to start without reviewed data
 
 app = FastAPI(title="GEHA Dental Chatbot")
 _SESSIONS: dict[str, dict[str, Any]] = {}  # kept in memory only
+RUN_CONFIG = None  # fixed_chats/record.py sets this to use fixed replies instead of the AI model
 MODES = {"simple": [agent], "multi": AGENTS}  # the first agent in each list takes the first message
 
 
@@ -92,7 +93,7 @@ async def _run(req: ChatRequest) -> AsyncIterator[dict[str, Any]]:
         enrollment.PRACTICE_RULES.set(req.practice_rules)
         steps = Steps(send)
         try:
-            result = await Runner.run(session["agent"], [*session["items"], {"role": "user", "content": req.message}], context=about, max_turns=15, hooks=steps)
+            result = await Runner.run(session["agent"], [*session["items"], {"role": "user", "content": req.message}], context=about, max_turns=15, hooks=steps, run_config=RUN_CONFIG)
             session["items"], session["agent"] = result.to_input_list(), result.last_agent  # the same specialist takes the next message
             session["asked"].append(req.message)
             send(type="reply", text=str(result.final_output), suggestions=next_steps(*steps.last, about, session["asked"], req.mode == "multi"))

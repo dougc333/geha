@@ -1,0 +1,482 @@
+[
+ {
+  "id": "enroll",
+  "title": "Can I enroll?",
+  "mode": "simple",
+  "member": "",
+  "turns": [
+   {
+    "request": "Can I enroll in GEHA dental?",
+    "steps": [
+     [
+      "check_eligibility",
+      {
+       "group": "not_known"
+      }
+     ]
+    ],
+    "reply": "Which of these describes you? More than one may fit.\n1. A current federal or Postal employee\n2. A temporary, intermittent or seasonal federal or Postal employee\n3. A federal retiree with an annuity\n4. Receiving an annuity as the survivor of a federal or Postal employee or retiree\n5. Receiving monthly OWCP workers' compensation\n6. Retired from the uniformed services, National Guard or Reserve\n7. A family member of someone retired from the uniformed services\n8. None of these"
+   },
+   {
+    "request": "I'm a current federal employee",
+    "steps": [
+     [
+      "check_eligibility",
+      {
+       "group": "employee"
+      }
+     ]
+    ],
+    "reply": "Are you eligible for FEHB, PSHB or a Health Insurance Marketplace plan? You don't have to be enrolled in one."
+   },
+   {
+    "request": "Yes, I'm eligible for FEHB",
+    "steps": [
+     [
+      "check_eligibility",
+      {
+       "group": "employee",
+       "eligible_for_health_plan": "yes"
+      }
+     ]
+    ],
+    "reply": "Yes, you are in a group that may enroll in FEDVIP dental, unless your position is excluded by law or regulation. Your agency can confirm that. You don't have to be enrolled in FEHB.\n\nThis is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 7]. Being eligible doesn't mean you can enroll at any time."
+   },
+   {
+    "request": "Can I enroll now?",
+    "steps": [
+     [
+      "check_eligibility",
+      {
+       "group": "employee",
+       "eligible_for_health_plan": "yes"
+      }
+     ],
+     [
+      "check_enrollment",
+      {}
+     ]
+    ],
+    "reply": "Are you already in a FEDVIP dental plan, either enrolled yourself or covered as someone's family member? A FEDVIP vision plan doesn't count."
+   },
+   {
+    "request": "No, I have no dental plan",
+    "steps": [
+     [
+      "check_enrollment",
+      {
+       "current_dental": "none"
+      }
+     ]
+    ],
+    "reply": "Has anything changed recently, such as a new federal job, a return after a break in service, a marriage, or losing other dental coverage? If so, on what date?"
+   },
+   {
+    "request": "I got married on November 20, 2026",
+    "steps": [
+     [
+      "check_enrollment",
+      {
+       "current_dental": "none",
+       "reason": "life_event",
+       "event": "got married",
+       "event_date": "2026-11-20"
+      }
+     ]
+    ],
+    "reply": "Yes. Your marriage lets you enroll from November 20, 2026 through January 19, 2027.\n\nCoverage starts the first day of the pay period after the one in which BENEFEDS receives your enrollment. Enroll at www.BENEFEDS.gov or 1-877-888-3337.\n\nThis is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 10] [2025-geha-dental-plan-brochure.pdf, p. 11]."
+   }
+  ]
+ },
+ {
+  "id": "daughter",
+  "title": "Can I cover my daughter?",
+  "mode": "simple",
+  "member": "",
+  "turns": [
+   {
+    "request": "Can I cover my 21-year-old daughter?",
+    "steps": [
+     [
+      "check_family_member",
+      {
+       "relationship": "child",
+       "age": 21
+      }
+     ]
+    ],
+    "reply": "It depends on how you qualify. Are you eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer?"
+   },
+   {
+    "request": "I'm a federal employee",
+    "steps": [
+     [
+      "check_family_member",
+      {
+       "relationship": "child",
+       "age": 21,
+       "member_is_tricare": "no"
+      }
+     ]
+    ],
+    "reply": "Is your daughter married?"
+   },
+   {
+    "request": "No, she isn't married",
+    "steps": [
+     [
+      "check_family_member",
+      {
+       "relationship": "child",
+       "age": 21,
+       "member_is_tricare": "no",
+       "married": "no"
+      }
+     ]
+    ],
+    "reply": "Yes, you can cover her. She is unmarried and under 22. She must also be your dependent, and she can't already be in another FEDVIP dental plan.\n\nYou need a Self Plus One or a Self and Family enrollment. The brochure doesn't say whether coverage ends on her 22nd birthday or later.\n\nThis is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 8] [2025-geha-dental-plan-brochure.pdf, p. 9]."
+   },
+   {
+    "request": "What does Self Plus One cost?",
+    "steps": [
+     [
+      "lookup_dental_premium",
+      {
+       "enrollment_type": "Self Plus One"
+      }
+     ]
+    ],
+    "reply": "What is your 5-digit home ZIP code? The price depends on where you live."
+   },
+   {
+    "request": "94089",
+    "steps": [
+     [
+      "lookup_dental_premium",
+      {
+       "zip_code": "94089",
+       "enrollment_type": "Self Plus One"
+      }
+     ]
+    ],
+    "reply": "These are the 2025 prices for Self Plus One. ZIP code 94089 is in rating area 5 [2025-geha-dental-plan-brochure.pdf, p. 55].\n\n| Option | Bi-weekly | Monthly |\n|---|---|---|\n| High | $53.34 | $115.57 |\n| Standard | $29.98 | $64.96 |\n\n[2025-geha-dental-plan-brochure.pdf, p. 56]"
+   }
+  ]
+ },
+ {
+  "id": "cancel",
+  "title": "Can I cancel?",
+  "mode": "simple",
+  "member": "",
+  "turns": [
+   {
+    "request": "Can I cancel my dental plan?",
+    "steps": [
+     [
+      "check_cancel",
+      {}
+     ]
+    ],
+    "reply": "Yes, during the annual open season. BENEFEDS can give you this year's dates: www.BENEFEDS.gov or 1-877-888-3337.\n\nAt any other time you can cancel only if you go on active duty without pay, transfer to a federal job with paid dental or vision, or become eligible for VA dental or vision. Does one of these apply to you?\n\nThis is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 9] [2025-geha-dental-plan-brochure.pdf, p. 11]."
+   },
+   {
+    "request": "I became eligible for VA dental",
+    "steps": [
+     [
+      "check_cancel",
+      {
+       "reason": "new_va_eligibility"
+      }
+     ]
+    ],
+    "reply": "Do you pay your premiums before or after tax? Employees automatically pay before tax. Annuitants and TRICARE enrollees pay after tax. BENEFEDS can confirm: 1-877-888-3337."
+   },
+   {
+    "request": "After tax",
+    "steps": [
+     [
+      "check_cancel",
+      {
+       "reason": "new_va_eligibility",
+       "pays_premiums": "post_tax"
+      }
+     ]
+    ],
+    "reply": "What date did you or your family member get the notice of VA dental or vision eligibility?"
+   },
+   {
+    "request": "December 1, 2026",
+    "steps": [
+     [
+      "check_cancel",
+      {
+       "reason": "new_va_eligibility",
+       "pays_premiums": "post_tax",
+       "event_date": "2026-12-01"
+      }
+     ]
+    ],
+    "reply": "Yes, you can cancel until January 30, 2027. Your VA paperwork must also reach OPM at benefedsportal@opm.gov by then.\n\nCancel at www.BENEFEDS.gov or 1-877-888-3337. Your family members' coverage ends too, and there is no 31-day extension. The brochure doesn't say on what date coverage ends or whether premiums are refunded. BENEFEDS can confirm.\n\nThis is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 11] [2025-geha-dental-plan-brochure.pdf, p. 12]."
+   }
+  ]
+ },
+ {
+  "id": "costs",
+  "title": "What does it cost?",
+  "mode": "simple",
+  "member": "",
+  "turns": [
+   {
+    "request": "What does a crown cost?",
+    "steps": [
+     [
+      "lookup_dental_procedure",
+      {
+       "service": "crown"
+      }
+     ]
+    ],
+    "reply": "This is what you pay for a crown in 2025, as a share of the plan allowance.\n\n| Option | In-network | Out-of-network |\n|---|---|---|\n| High | 50% | 50%, plus any amount billed above the allowance |\n| Standard | 65% | 70% after the deductible, plus any amount billed above the allowance |\n\nCrowns are paid only when needed to restore a tooth with extensive decay or a significant fracture, and there must be evidence that a filling can't restore it. [2025-geha-dental-plan-brochure.pdf, p. 28]"
+   },
+   {
+    "request": "What does the plan cost?",
+    "steps": [
+     [
+      "lookup_dental_premium",
+      {}
+     ]
+    ],
+    "reply": "What is your 5-digit home ZIP code? The price depends on where you live. If you live outside the United States, tell me that instead."
+   },
+   {
+    "request": "94089",
+    "steps": [
+     [
+      "lookup_dental_premium",
+      {
+       "zip_code": "94089"
+      }
+     ]
+    ],
+    "reply": "These are the 2025 prices. ZIP code 94089 is in rating area 5 [2025-geha-dental-plan-brochure.pdf, p. 55].\n\n| Enrollment type | High, bi-weekly | High, monthly | Standard, bi-weekly | Standard, monthly |\n|---|---|---|---|---|\n| Self Only | $26.67 | $57.79 | $14.99 | $32.48 |\n| Self Plus One | $53.34 | $115.57 | $29.98 | $64.96 |\n| Self and Family | $79.95 | $173.23 | $44.98 | $97.46 |\n\n[2025-geha-dental-plan-brochure.pdf, p. 56]"
+   }
+  ]
+ },
+ {
+  "id": "maximum",
+  "title": "How much of my yearly maximum is left?",
+  "mode": "multi",
+  "member": "SIM-007",
+  "turns": [
+   {
+    "request": "How much of my yearly maximum is left?",
+    "steps": [
+     [
+      "transfer_to_benefits_agent",
+      {}
+     ],
+     [
+      "get_member",
+      {}
+     ]
+    ],
+    "reply": "You have $1,650.00 left of your $2,500.00 yearly maximum for in-network services. You have used $850.00.\n\nThis is a simulated member record, as of 2025-09-15. The limit is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 18]."
+   },
+   {
+    "request": "What would a crown cost me?",
+    "steps": [
+     [
+      "lookup_dental_procedure",
+      {
+       "service": "crown"
+      }
+     ]
+    ],
+    "reply": "On your Standard Option in 2025, you pay 65% of the plan allowance in-network. Out-of-network you pay 70% after the deductible, plus any amount billed above the allowance.\n\nCrowns are paid only when needed to restore a tooth with extensive decay or a significant fracture, and there must be evidence that a filling can't restore it. [2025-geha-dental-plan-brochure.pdf, p. 28]"
+   },
+   {
+    "request": "What does my plan cost?",
+    "steps": [
+     [
+      "lookup_dental_premium",
+      {
+       "zip_code": "94089",
+       "option": "Standard",
+       "enrollment_type": "Self Only"
+      }
+     ]
+    ],
+    "reply": "Your Standard Option, Self Only plan costs $14.99 bi-weekly or $32.48 monthly in 2025. Your ZIP code, 94089, is in rating area 5 [2025-geha-dental-plan-brochure.pdf, p. 55] [2025-geha-dental-plan-brochure.pdf, p. 56]."
+   }
+  ]
+ },
+ {
+  "id": "denied",
+  "title": "Why was my claim denied?",
+  "mode": "multi",
+  "member": "",
+  "turns": [
+   {
+    "request": "Why was my claim denied?",
+    "steps": [
+     [
+      "transfer_to_claim_status_agent",
+      {}
+     ],
+     [
+      "list_claims",
+      {}
+     ]
+    ],
+    "reply": "Which claim do you mean? These are all simulated claims.\nCLM-1001: In-network tooth extraction, paid. 2025-03-04\nCLM-1002: The same extraction, out-of-network. 2025-04-08\nCLM-1003: Tooth number missing. 2025-10-07\nCLM-1004: Filed too late. 2024-03-12\nCLM-1005: Yearly maximum reached. 2025-11-04\nCLM-1006: Denied, appealed, in outside review. 2025-05-06"
+   },
+   {
+    "request": "CLM-1004",
+    "steps": [
+     [
+      "get_claim",
+      {
+       "claim_id": "CLM-1004"
+      }
+     ]
+    ],
+    "reply": "This simulated claim was denied because it was filed too late. The service was in March 2024, so the claim was due by December 31, 2025. GEHA received it on January 15, 2026.\n\nThe plan paid $0.00 and you owe $150.00. You can appeal in writing by 2026-07-30. Late filing is excused only if the Government's administrative operations or legal incapacity prevented it [2025-geha-dental-plan-brochure.pdf, p. 43]."
+   },
+   {
+    "request": "How do I appeal?",
+    "steps": [
+     [
+      "transfer_to_benefits_agent",
+      {}
+     ],
+     [
+      "search_brochure",
+      {
+       "query": "appeal denied claim"
+      }
+     ],
+     [
+      "read_brochure_page",
+      {
+       "page": 43
+      }
+     ]
+    ],
+    "reply": "Write to GEHA within 6 months from the date of the decision. For this simulated claim, that is by 2026-07-30.\n\nSend your appeal one of these ways:\nEmail: GEHADentalAppeals@geha.com\nFax: 866-963-0156\nMail: G.E.H.A Post Service Appeals, P. O. Box 21324, Eagan, MN 55121\n\nSay why you believe the decision was wrong, based on specific benefit provisions in the brochure. Include copies of documents that support your claim, such as dentist's letters, X-ray images and explanation of benefits forms.\n\nGEHA has 30 days from the date it receives your request to pay, keep the denial or ask for more information. This is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 43]."
+   }
+  ]
+ },
+ {
+  "id": "tooth",
+  "title": "What happened with claim CLM-1003?",
+  "mode": "multi",
+  "member": "SIM-003",
+  "turns": [
+   {
+    "request": "What happened with my claim CLM-1003?",
+    "steps": [
+     [
+      "transfer_to_claim_status_agent",
+      {}
+     ],
+     [
+      "get_claim",
+      {
+       "claim_id": "CLM-1003"
+      }
+     ]
+    ],
+    "reply": "This simulated claim is waiting for more information. The bill for your extraction on 2025-10-07 didn't give the tooth number, so GEHA hasn't decided it yet [2025-geha-dental-plan-brochure.pdf, p. 16].\n\nAsk your dentist for an itemized bill that shows the tooth number, and send it to GEHA by 2026-12-31 [2025-geha-dental-plan-brochure.pdf, p. 43]."
+   },
+   {
+    "request": "What must my bill show?",
+    "steps": [
+     [
+      "transfer_to_benefits_agent",
+      {}
+     ],
+     [
+      "search_brochure",
+      {
+       "query": "itemized bill must show"
+      }
+     ],
+     [
+      "read_brochure_page",
+      {
+       "page": 42
+      }
+     ]
+    ],
+    "reply": "Your itemized bill should show:\n- Name of the patient and relationship to the member\n- Member identification number\n- Name, degree and address of the provider\n- Dates of the services\n- Description of each service\n- Tooth number and tooth surface, when they apply\n- CDT procedure codes, when they apply\n- Charge for each service\n\nCanceled checks, cash register receipts and balance due statements don't count as itemized bills. This is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 42]."
+   }
+  ]
+ },
+ {
+  "id": "memory",
+  "title": "Remember this for me",
+  "mode": "multi",
+  "member": "SIM-007",
+  "turns": [
+   {
+    "request": "Remember that I want to cover my stepson Jamie, who is 19 and lives with me.",
+    "steps": [
+     [
+      "remember",
+      {
+       "fact": "The member wants to cover their stepson Jamie, who is 19 and lives with them."
+      }
+     ]
+    ],
+    "reply": "I'll remember that you want to cover your stepson Jamie, who is 19 and lives with you."
+   },
+   {
+    "request": "Can I cover him?",
+    "steps": [
+     [
+      "transfer_to_enrollment_agent",
+      {}
+     ],
+     [
+      "check_family_member",
+      {
+       "relationship": "stepchild",
+       "member_is_tricare": "no",
+       "age": 19,
+       "lives_with_member": "yes"
+      }
+     ]
+    ],
+    "reply": "Is Jamie married?"
+   },
+   {
+    "request": "No, he isn't married",
+    "steps": [
+     [
+      "check_family_member",
+      {
+       "relationship": "stepchild",
+       "member_is_tricare": "no",
+       "age": 19,
+       "lives_with_member": "yes",
+       "married": "no"
+      }
+     ]
+    ],
+    "reply": "Yes, you can cover Jamie. He is an unmarried stepchild under 22 who lives with you. He must also be your dependent, and he can't already be in another FEDVIP dental plan.\n\nYou need a Self Plus One or a Self and Family enrollment. This is from the 2025 brochure [2025-geha-dental-plan-brochure.pdf, p. 8] [2025-geha-dental-plan-brochure.pdf, p. 9]."
+   },
+   {
+    "request": "Which family member did I say I want to cover?",
+    "steps": [
+     [
+      "recall",
+      {
+       "query": "family member to cover"
+      }
+     ]
+    ],
+    "reply": "You said you want to cover your stepson Jamie."
+   }
+  ]
+ }
+]
