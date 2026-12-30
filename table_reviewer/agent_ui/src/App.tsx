@@ -22,6 +22,7 @@ export function App() {
   const [context, setContext] = useState<Context | null>(null);
   const [running, setRunning] = useState(false);
   const [practice, setPractice] = useState(false);
+  const [showStates, setShowStates] = useState(false); // the left side's tab
   const [chats, setChats] = useState<FixedChat[]>([]); // the website's recorded chats
   const [chat, setChat] = useState<FixedChat | null>(null); // the one being played
   const session = useRef<string | null>(null);
@@ -112,7 +113,7 @@ export function App() {
       <AgentView
         agents={agents[mode]} active={active || agents[mode][0]?.name} mode={mode} claims={claims} members={members} memberId={memberId} memories={context?.memories ?? saved} onClearMemory={clearMemory} running={running} status={status} problem={problem} turns={turns} context={context} practice={practice}
         onMode={(next) => { setMode(next); newChat(); }} onSend={send} onMember={(id) => { setMemberId(id); newChat(); }}
-        onRetry={refresh} onPractice={(on) => { setPractice(on); newChat(); }}
+        onRetry={refresh} showStates={showStates} onShowStates={setShowStates} onPractice={(on) => { setPractice(on); newChat(); }}
       />
       <CustomerView chats={chats} chat={chat} onChoose={choose} mode={mode} claim={context?.claim ?? null} turns={turns} running={running} practice={practice} onSend={send} onNewChat={newChat} />
     </main>

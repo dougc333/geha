@@ -18,7 +18,7 @@ from datetime import date
 from pathlib import Path
 from unittest import mock
 
-from chatbot import claims, data, enrollment, lookups, members, memory, suggest
+from chatbot import claims, data, enrollment, lookups, members, memory, states, suggest
 from chatbot.plan_year import choose_year, years_in
 from chatbot.suggest import next_steps
 from chatbot.tests.cases_enrolling import C as TREE
@@ -431,6 +431,23 @@ class TestLookups(unittest.TestCase):
             return conn.execute(sql).fetchall()
         finally:
             conn.close()
+
+
+class TestStates(unittest.TestCase):
+    """The graph in the debugging app: states.machines() itself fails if a tool asks a question it doesn't list."""
+
+    def test_every_state_is_reached_and_ends(self):
+        for m in states.machines():
+            with self.subTest(m["title"]):
+                by_id, seen, waiting = {s["id"]: s for s in m["states"]}, set(), [m["start"]]
+                while waiting:
+                    if (at := waiting.pop()) not in seen:
+                        seen.add(at)
+                        waiting += [a["to"] for a in by_id[at]["answers"]]
+                self.assertEqual(seen, set(by_id))
+                for s in m["states"]:
+                    self.assertEqual(bool(s["answers"]), s["outcome"] == "ASK", s["text"])
+                    self.assertNotIn("2026", s["text"])  # the date used to try the tools must not show
 
 
 if __name__ == "__main__":

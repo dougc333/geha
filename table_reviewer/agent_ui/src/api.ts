@@ -13,6 +13,11 @@ export type Member = {
 export type Status = { holds: Record<string, Record<string, number>>; not_extracted_yet: string[] };
 export type Context = { today?: string; years_stated: string[]; eligibility_facts: Record<string, string>; claim: Claim | null; member: Member | null; memories: string[] };
 
+/** One answer to a question in a state machine. The rest says how to recognize it in a tool call. */
+export type Answer = { to: string; label: string; param: string; is?: string; min?: number; max?: number; any?: boolean; event?: string; unsaid?: boolean };
+export type State = { id: string; outcome: string; text: string; answers: Answer[] };
+export type Machine = { tool: string; title: string; start: string; states: State[] };
+
 /** What the server sends, one per line, while the agent works on a message. */
 export type StreamEvent =
   | { type: 'start'; session_id: string; agent: string; context: Context }
@@ -27,7 +32,7 @@ export type StreamEvent =
 
 /** One chat with every request and reply set in advance, recorded by chatbot/fixed_chats/record.py. */
 export type FixedChat = { id: string; title: string; mode: Mode; member: string; turns: { message: string; events: StreamEvent[] }[] };
-type Recording = { agents: Record<Mode, Agent[]>; status: Status; claims: Claim[]; members: Member[]; chats: FixedChat[] };
+type Recording = { agents: Record<Mode, Agent[]>; status: Status; states: Machine[]; claims: Claim[]; members: Member[]; chats: FixedChat[] };
 
 /** True on the website: it plays the recorded chats and has no chatbot server. */
 export const FIXED = import.meta.env.MODE === 'fixed';
@@ -69,6 +74,7 @@ export const getMemories = async (memberId: string) => (FIXED ? [] : get<string[
 export const clearMemories = (memberId: string) => get<string[]>(`/api/memory/${memberId}`, 'DELETE');
 export const getMembers = async () => (FIXED ? (await recorded()).members : get<Member[]>('/api/members'));
 export const getClaims = async () => (FIXED ? (await recorded()).claims : get<Claim[]>('/api/claims'));
+export const getMachines = async () => (FIXED ? (await recorded()).states : get<Machine[]>('/api/states'));
 export const getStatus = async () => (FIXED ? (await recorded()).status : get<Status>('/api/status'));
 
 export async function sendMessage(

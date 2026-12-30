@@ -1,7 +1,9 @@
 import { ArrowRightLeft, BookText, Bot, Brain, ChevronDown, ChevronRight, Database, FileText, Ruler, User, MessageSquareMore, Wrench } from 'lucide-react';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import { type Agent, type Claim, type Context, FIXED, type Member, type Mode, type Status, type StreamEvent } from './api';
 import type { Turn } from './App';
+
+const StateMachine = lazy(() => import('./StateMachine'));
 
 const CARD = 'rounded-lg border border-gray-200 bg-white shadow-xs';
 
@@ -271,26 +273,34 @@ function ReviewedData({ status, practice, onPractice }: { status: Status; practi
   );
 }
 
-export function AgentView({ agents, active, mode, claims, members, memberId, memories, onClearMemory, running, onMode, onSend, onMember, status, problem, turns, context, practice, onRetry, onPractice }: {
+export function AgentView({ agents, active, mode, claims, members, memberId, memories, onClearMemory, running, onMode, onSend, onMember, status, problem, turns, context, practice, onRetry, onPractice, showStates, onShowStates }: {
+  showStates: boolean; onShowStates: (on: boolean) => void;
   agents: Agent[]; active?: string; mode: Mode; claims: Claim[]; members: Member[]; memberId: string; memories: string[]; onClearMemory: (id: string) => void; running: boolean; onMember: (id: string) => void; onMode: (mode: Mode) => void; onSend: (text: string) => void;
   status: Status | null; problem: string; turns: Turn[]; context: Context | null; practice: boolean;
   onRetry: () => void; onPractice: (on: boolean) => void;
 }) {
   const output = useRef<HTMLDivElement>(null);
-  useEffect(() => { output.current?.scrollTo({ top: output.current.scrollHeight }); }, [turns]);
+  useEffect(() => { output.current?.scrollTo({ top: output.current.scrollHeight }); }, [turns, showStates]);
   return (
     <div className={`flex h-full w-3/5 min-w-0 flex-col rounded-xl bg-white shadow-xs ${FIXED ? 'max-md:h-auto max-md:w-full' : ''}`}>
       <header className="flex h-12 shrink-0 items-center gap-3 rounded-t-xl bg-blue-600 px-4 text-white">
-        <Bot className="h-5 w-5" />
-        <h1 className="text-lg font-semibold">Agent View</h1>
+        <Bot className="h-5 w-5 max-md:hidden" />
+        <h1 className="sr-only">GEHA dental chatbot</h1>
+        <div className="flex h-full gap-4" role="tablist" aria-label="What to show">
+          {([[false, 'Agent View'], [true, 'State Machine']] as const).map(([states, label]) => (
+            <button key={label} type="button" role="tab" aria-selected={showStates === states} onClick={() => onShowStates(states)}
+              className={`border-b-4 pt-1 text-lg font-semibold whitespace-nowrap max-md:text-sm ${showStates === states ? 'border-white' : 'border-transparent text-blue-100 hover:text-white'}`}>{label}</button>
+          ))}
+        </div>
         <div className="ml-auto flex rounded-lg bg-white/15 p-0.5 text-sm" role="group" aria-label="Mode">
           {([['simple', 'Simple'], ['multi', 'Multi-agent']] as const).map(([value, label]) => (
             <button key={value} type="button" aria-pressed={mode === value} onClick={() => value !== mode && onMode(value)}
-              className={`rounded-md px-3 py-1 ${mode === value ? 'bg-white font-semibold text-blue-700' : 'text-white hover:bg-white/10'}`}>{label}</button>
+              className={`rounded-md px-3 py-1 whitespace-nowrap max-md:px-1.5 max-md:text-xs ${mode === value ? 'bg-white font-semibold text-blue-700' : 'text-white hover:bg-white/10'}`}>{label}</button>
           ))}
         </div>
       </header>
-      <div className="flex-1 overflow-y-auto bg-gray-50/50 p-6">
+      {showStates && <Suspense fallback={<p className="p-6 text-sm text-zinc-600">Loading the graph…</p>}><StateMachine turns={turns} practice={practice} /></Suspense>}
+      <div className={`flex-1 overflow-y-auto bg-gray-50/50 p-6 ${showStates ? 'hidden' : ''}`}>
         {problem && (
           <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
             {problem} <button type="button" className="underline" onClick={onRetry}>Retry</button>

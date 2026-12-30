@@ -93,7 +93,7 @@ async def main() -> int:
         return 1
     agents = {mode: [{**a, "model": "none, fixed replies"} for a in team] for mode, team in app.agents().items()}
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps({"agents": agents, "status": app.status(), "claims": app.simulated_claims(), "members": app.simulated_members(), "chats": recorded}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps({"agents": agents, "status": app.status(), "states": app.state_machines(), "claims": app.simulated_claims(), "members": app.simulated_members(), "chats": recorded}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"\n{len(recorded)} chats written to {OUT}")
     return 0
 

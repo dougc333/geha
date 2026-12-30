@@ -1067,6 +1067,1892 @@
    "2025, p. 8: Section 1 Eligibility (cont.)"
   ]
  },
+ "states": [
+  {
+   "tool": "check_eligibility",
+   "title": "Who can enroll",
+   "start": "b3181cabd2",
+   "states": [
+    {
+     "id": "917072b92e",
+     "outcome": "YES",
+     "text": "In an eligible group. They don't have to be enrolled in FEHB, PSHB or a Marketplace plan. This holds unless their position is excluded by law or regulation. The brochure doesn't list the excluded positions; their agency can confirm.",
+     "answers": []
+    },
+    {
+     "id": "a32e6cab02",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. Employees must be eligible for FEHB, PSHB or a Marketplace plan.",
+     "answers": []
+    },
+    {
+     "id": "9e832ecb45",
+     "outcome": "CAN'T TELL",
+     "text": "It depends on whether they are eligible for FEHB, PSHB or a Marketplace plan. If they are, they are in an eligible group. If not, they aren't, as an employee.",
+     "answers": []
+    },
+    {
+     "id": "6e58924737",
+     "outcome": "ASK",
+     "text": "Are you eligible for FEHB, PSHB or a Health Insurance Marketplace plan? You don't have to be enrolled in one.",
+     "answers": [
+      {
+       "to": "917072b92e",
+       "label": "Yes",
+       "param": "eligible_for_health_plan",
+       "is": "yes"
+      },
+      {
+       "to": "a32e6cab02",
+       "label": "No",
+       "param": "eligible_for_health_plan",
+       "is": "no"
+      },
+      {
+       "to": "9e832ecb45",
+       "label": "Doesn't know",
+       "param": "eligible_for_health_plan",
+       "is": "member_unsure"
+      }
+     ]
+    },
+    {
+     "id": "1749afa56d",
+     "outcome": "YES",
+     "text": "In an eligible group. Their agency has decided they qualify.",
+     "answers": []
+    },
+    {
+     "id": "deedc88506",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. The agency decides, and it says they don't qualify.",
+     "answers": []
+    },
+    {
+     "id": "e1f58e2447",
+     "outcome": "CAN'T TELL",
+     "text": "It depends on what their employing agency decided. The agency must determine whether they qualify and notify them, so they should ask it.",
+     "answers": []
+    },
+    {
+     "id": "166a61b355",
+     "outcome": "ASK",
+     "text": "Has your agency told you that you're eligible for FEDVIP? If they don't know, tell them the agency decides, and to ask their agency.",
+     "answers": [
+      {
+       "to": "1749afa56d",
+       "label": "Yes",
+       "param": "agency_says_eligible",
+       "is": "yes"
+      },
+      {
+       "to": "deedc88506",
+       "label": "No",
+       "param": "agency_says_eligible",
+       "is": "no"
+      },
+      {
+       "to": "e1f58e2447",
+       "label": "Doesn't know",
+       "param": "agency_says_eligible",
+       "is": "member_unsure"
+      }
+     ]
+    },
+    {
+     "id": "e60eb80fdd",
+     "outcome": "YES",
+     "text": "In an eligible group. If they were already enrolled as an employee, that enrollment continues into retirement.",
+     "answers": []
+    },
+    {
+     "id": "155f338b57",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. Deferred annuitants are on the not-eligible list.",
+     "answers": []
+    },
+    {
+     "id": "16adc3bdb8",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. MRA + 10 retirees who postpone their annuity can enroll again when it begins.",
+     "answers": []
+    },
+    {
+     "id": "e5864e1160",
+     "outcome": "YES",
+     "text": "In an eligible group. Their postponed annuity has begun.",
+     "answers": []
+    },
+    {
+     "id": "784e8fd915",
+     "outcome": "CAN'T TELL",
+     "text": "It depends on the kind of annuity. Immediate and disability annuities qualify, and so does a postponed MRA + 10 annuity once it begins. A deferred annuity doesn't.",
+     "answers": []
+    },
+    {
+     "id": "886ac7b1dc",
+     "outcome": "ASK",
+     "text": "Which kind of annuity do you have: immediate, disability, deferred, or an MRA + 10 annuity you postponed? If postponed, has it begun?",
+     "answers": [
+      {
+       "to": "e60eb80fdd",
+       "label": "Immediate",
+       "param": "annuity_type",
+       "is": "immediate"
+      },
+      {
+       "to": "e60eb80fdd",
+       "label": "Disability",
+       "param": "annuity_type",
+       "is": "disability"
+      },
+      {
+       "to": "155f338b57",
+       "label": "Deferred",
+       "param": "annuity_type",
+       "is": "deferred"
+      },
+      {
+       "to": "16adc3bdb8",
+       "label": "Postponed not started",
+       "param": "annuity_type",
+       "is": "postponed_not_started"
+      },
+      {
+       "to": "e5864e1160",
+       "label": "Postponed started",
+       "param": "annuity_type",
+       "is": "postponed_started"
+      },
+      {
+       "to": "784e8fd915",
+       "label": "Doesn't know",
+       "param": "annuity_type",
+       "is": "member_unsure"
+      }
+     ]
+    },
+    {
+     "id": "deb98e8841",
+     "outcome": "YES",
+     "text": "In an eligible group.",
+     "answers": []
+    },
+    {
+     "id": "be270b4f80",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. Survivors must be receiving an annuity.",
+     "answers": []
+    },
+    {
+     "id": "0fc853d5b5",
+     "outcome": "CAN'T TELL",
+     "text": "It depends on whether they are receiving a survivor annuity. If they are, they are in an eligible group.",
+     "answers": []
+    },
+    {
+     "id": "2ef5c43201",
+     "outcome": "ASK",
+     "text": "Are you receiving a survivor annuity?",
+     "answers": [
+      {
+       "to": "deb98e8841",
+       "label": "Yes",
+       "param": "receiving_annuity",
+       "is": "yes"
+      },
+      {
+       "to": "be270b4f80",
+       "label": "No",
+       "param": "receiving_annuity",
+       "is": "no"
+      },
+      {
+       "to": "0fc853d5b5",
+       "label": "Doesn't know",
+       "param": "receiving_annuity",
+       "is": "member_unsure"
+      }
+     ]
+    },
+    {
+     "id": "38b20122f7",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. The Secretary of Labor must have determined that they can't return to duty.",
+     "answers": []
+    },
+    {
+     "id": "3138970e2a",
+     "outcome": "CAN'T TELL",
+     "text": "It depends on whether the Secretary of Labor has determined that they can't return to duty. If so, they are in an eligible group.",
+     "answers": []
+    },
+    {
+     "id": "01ed12f465",
+     "outcome": "ASK",
+     "text": "Are you receiving monthly OWCP compensation, and has the Department of Labor determined that you can't return to duty?",
+     "answers": [
+      {
+       "to": "deb98e8841",
+       "label": "Yes",
+       "param": "unable_to_return_to_duty",
+       "is": "yes"
+      },
+      {
+       "to": "38b20122f7",
+       "label": "No",
+       "param": "unable_to_return_to_duty",
+       "is": "no"
+      },
+      {
+       "to": "3138970e2a",
+       "label": "Doesn't know",
+       "param": "unable_to_return_to_duty",
+       "is": "member_unsure"
+      }
+     ]
+    },
+    {
+     "id": "b11d8f283f",
+     "outcome": "NO",
+     "text": "They can't enroll separately while the sponsor is the enrollee, but they can be covered on the sponsor's enrollment. Use check_family_member.",
+     "answers": []
+    },
+    {
+     "id": "647bbf874d",
+     "outcome": "YES",
+     "text": "In an eligible group. Because the sponsor isn't enrolled, a family member may self-certify and enroll the family. The brochure doesn't say how, or whether a minor can.",
+     "answers": []
+    },
+    {
+     "id": "cc74398d9f",
+     "outcome": "CAN'T TELL",
+     "text": "It depends on whether the sponsor is enrolled in FEDVIP dental. If so, they can be covered on that enrollment. If not, a family member may self-certify and enroll the family.",
+     "answers": []
+    },
+    {
+     "id": "ffa1e444a3",
+     "outcome": "ASK",
+     "text": "Is the service member (the sponsor) enrolled in FEDVIP dental?",
+     "answers": [
+      {
+       "to": "b11d8f283f",
+       "label": "Yes",
+       "param": "sponsor_enrolled",
+       "is": "yes"
+      },
+      {
+       "to": "647bbf874d",
+       "label": "No",
+       "param": "sponsor_enrolled",
+       "is": "no"
+      },
+      {
+       "to": "cc74398d9f",
+       "label": "Doesn't know",
+       "param": "sponsor_enrolled",
+       "is": "member_unsure"
+      }
+     ]
+    },
+    {
+     "id": "98f50c183b",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. Active duty members get dental through TRICARE.",
+     "answers": []
+    },
+    {
+     "id": "5e0d074325",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. The brochure lists active duty family members for FEDVIP vision only, and points them to the TRICARE Dental Plan.",
+     "answers": []
+    },
+    {
+     "id": "e2993e80f9",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. Former spouses are on the not-eligible list. A TRICARE member's former spouse may enroll in a FEDVIP vision plan.",
+     "answers": []
+    },
+    {
+     "id": "dd4c809078",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. People on Temporary Continuation of Coverage are on the not-eligible list.",
+     "answers": []
+    },
+    {
+     "id": "4a8533fac7",
+     "outcome": "NOT IN BROCHURE",
+     "text": "The not-eligible list leaves out people who are also an eligible family member, but it doesn't say how they enroll.",
+     "answers": []
+    },
+    {
+     "id": "4de4c95390",
+     "outcome": "NO",
+     "text": "Not eligible to enroll in FEDVIP dental. Anyone receiving an insurable interest annuity who isn't also an eligible family member is on the not-eligible list.",
+     "answers": []
+    },
+    {
+     "id": "6a11ffeda4",
+     "outcome": "CAN'T TELL",
+     "text": "It depends on whether they are also an eligible family member. If they aren't, they can't enroll.",
+     "answers": []
+    },
+    {
+     "id": "47e9d1cb7c",
+     "outcome": "ASK",
+     "text": "Are you also an eligible family member of a federal employee or annuitant?",
+     "answers": [
+      {
+       "to": "4a8533fac7",
+       "label": "Yes",
+       "param": "also_eligible_family_member",
+       "is": "yes"
+      },
+      {
+       "to": "4de4c95390",
+       "label": "No",
+       "param": "also_eligible_family_member",
+       "is": "no"
+      },
+      {
+       "to": "6a11ffeda4",
+       "label": "Doesn't know",
+       "param": "also_eligible_family_member",
+       "is": "member_unsure"
+      }
+     ]
+    },
+    {
+     "id": "d6c57bdd6a",
+     "outcome": "NO",
+     "text": "The 2025 brochure lets only these seven groups enroll [2025-geha-dental-plan-brochure.pdf, p. 7].",
+     "answers": []
+    },
+    {
+     "id": "b3181cabd2",
+     "outcome": "ASK",
+     "text": "Which of these describes you? More than one may fit.",
+     "answers": [
+      {
+       "to": "6e58924737",
+       "label": "Employee",
+       "param": "group",
+       "is": "employee"
+      },
+      {
+       "to": "166a61b355",
+       "label": "Temporary or seasonal employee",
+       "param": "group",
+       "is": "temporary_or_seasonal_employee"
+      },
+      {
+       "to": "886ac7b1dc",
+       "label": "Annuitant",
+       "param": "group",
+       "is": "annuitant"
+      },
+      {
+       "to": "2ef5c43201",
+       "label": "Survivor annuitant",
+       "param": "group",
+       "is": "survivor_annuitant"
+      },
+      {
+       "to": "01ed12f465",
+       "label": "Receiving OWCP compensation",
+       "param": "group",
+       "is": "compensationer"
+      },
+      {
+       "to": "deb98e8841",
+       "label": "Retired uniformed services",
+       "param": "group",
+       "is": "retired_uniformed_services"
+      },
+      {
+       "to": "ffa1e444a3",
+       "label": "Family of retired uniformed services",
+       "param": "group",
+       "is": "family_of_retired_uniformed_services"
+      },
+      {
+       "to": "98f50c183b",
+       "label": "Active duty",
+       "param": "group",
+       "is": "active_duty"
+      },
+      {
+       "to": "5e0d074325",
+       "label": "Family of active duty",
+       "param": "group",
+       "is": "family_of_active_duty"
+      },
+      {
+       "to": "e2993e80f9",
+       "label": "Former spouse",
+       "param": "group",
+       "is": "former_spouse"
+      },
+      {
+       "to": "dd4c809078",
+       "label": "On Temporary Continuation of Coverage",
+       "param": "group",
+       "is": "tcc_enrollee"
+      },
+      {
+       "to": "47e9d1cb7c",
+       "label": "Insurable interest annuitant",
+       "param": "group",
+       "is": "insurable_interest_annuitant"
+      },
+      {
+       "to": "d6c57bdd6a",
+       "label": "None of these",
+       "param": "group",
+       "is": "none_of_these"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "check_enrollment",
+   "title": "Enrolling now",
+   "start": "876d53ade4",
+   "states": [
+    {
+     "id": "ea3ddd3431",
+     "outcome": "YES",
+     "text": "They are newly eligible as a new employee. The last day to enroll is 60 days after. The brochure doesn't say when coverage starts; BENEFEDS can confirm.",
+     "answers": []
+    },
+    {
+     "id": "f908c87b80",
+     "outcome": "ASK",
+     "text": "What date did you become eligible (for example, your start date)?",
+     "answers": [
+      {
+       "to": "ea3ddd3431",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "99ca112c26",
+     "outcome": "YES",
+     "text": "They are newly eligible as an employee who transferred to a covered position. The last day to enroll is 60 days after. The brochure doesn't say when coverage starts; BENEFEDS can confirm.",
+     "answers": []
+    },
+    {
+     "id": "f0352a53ce",
+     "outcome": "ASK",
+     "text": "What date did you become eligible (for example, your start date)?",
+     "answers": [
+      {
+       "to": "99ca112c26",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "ae4138a122",
+     "outcome": "YES",
+     "text": "They are newly eligible as a survivor annuitant. The last day to enroll is 60 days after. The brochure doesn't say when coverage starts; BENEFEDS can confirm.",
+     "answers": []
+    },
+    {
+     "id": "f644f1e905",
+     "outcome": "ASK",
+     "text": "What date did you become eligible (for example, your start date)?",
+     "answers": [
+      {
+       "to": "ae4138a122",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "f3b15e1a5a",
+     "outcome": "NO",
+     "text": "The break in service must be at least 31.",
+     "answers": []
+    },
+    {
+     "id": "4778c735f9",
+     "outcome": "YES",
+     "text": "They are newly eligible as an employee returning after a break in service. The last day to enroll is 60 days after. The brochure doesn't say when coverage starts; BENEFEDS can confirm.",
+     "answers": []
+    },
+    {
+     "id": "f09b6684fb",
+     "outcome": "ASK",
+     "text": "What date did you become eligible (for example, your start date)?",
+     "answers": [
+      {
+       "to": "4778c735f9",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "390d88cfed",
+     "outcome": "ASK",
+     "text": "How many days was your break in service?",
+     "answers": [
+      {
+       "to": "f3b15e1a5a",
+       "label": "Under 31",
+       "param": "break_days",
+       "min": 1,
+       "max": 30
+      },
+      {
+       "to": "f09b6684fb",
+       "label": "31 or more",
+       "param": "break_days",
+       "min": 31,
+       "max": 100000
+      }
+     ]
+    },
+    {
+     "id": "62e1e73118",
+     "outcome": "YES",
+     "text": "They are newly eligible as a TRICARE-eligible individual. The last day to enroll is 60 days after. The brochure doesn't say when coverage starts; BENEFEDS can confirm.",
+     "answers": []
+    },
+    {
+     "id": "379097f491",
+     "outcome": "ASK",
+     "text": "What date did you become eligible (for example, your start date)?",
+     "answers": [
+      {
+       "to": "62e1e73118",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "1404f88855",
+     "outcome": "NOT IN BROCHURE",
+     "text": "They may enroll again now that the annuity has begun, but the brochure gives no deadline or start date.",
+     "answers": []
+    },
+    {
+     "id": "db687f2fca",
+     "outcome": "YES",
+     "text": "\"Marriage\" allows a new enrollment. The first day to enroll is the day itself. The last day to enroll is 60 days after. Coverage starts the first day of the pay period after the one in which BENEFEDS receives it.",
+     "answers": []
+    },
+    {
+     "id": "b8f6d792fb",
+     "outcome": "ASK",
+     "text": "What date did it happen, or will it happen? (Marriage)",
+     "answers": [
+      {
+       "to": "db687f2fca",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "331721e53d",
+     "outcome": "NO",
+     "text": "\"Acquiring an eligible family member (non-spouse)\" doesn't allow a new enrollment.",
+     "answers": []
+    },
+    {
+     "id": "5624d9dbf1",
+     "outcome": "NO",
+     "text": "\"Losing a covered family member\" doesn't allow a new enrollment.",
+     "answers": []
+    },
+    {
+     "id": "964b402107",
+     "outcome": "YES",
+     "text": "\"Losing other dental/vision coverage (eligible or covered person)\" allows a new enrollment. The first day to enroll is 31 days before. The last day to enroll is 60 days after. Coverage starts the first day of the pay period after the one in which BENEFEDS receives it.",
+     "answers": []
+    },
+    {
+     "id": "6964946eb9",
+     "outcome": "ASK",
+     "text": "What date did it happen, or will it happen? (Losing other dental/vision coverage (eligible or covered person))",
+     "answers": [
+      {
+       "to": "964b402107",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "c716993094",
+     "outcome": "NO",
+     "text": "\"Moving out of regional plan's service area\" doesn't allow a new enrollment.",
+     "answers": []
+    },
+    {
+     "id": "42c83826e2",
+     "outcome": "NO",
+     "text": "\"Going on active military duty, non-pay status (enrollee or spouse)\" doesn't allow a new enrollment.",
+     "answers": []
+    },
+    {
+     "id": "6a239096de",
+     "outcome": "YES",
+     "text": "\"Returning to pay status from active military duty (enrollee or spouse)\" allows a new enrollment. The first day to enroll is the day itself. The last day to enroll is 60 days after. Coverage starts the first day of the pay period after the one in which BENEFEDS receives it.",
+     "answers": []
+    },
+    {
+     "id": "b01cea99d6",
+     "outcome": "ASK",
+     "text": "What date did it happen, or will it happen? (Returning to pay status from active military duty (enrollee or spouse))",
+     "answers": [
+      {
+       "to": "6a239096de",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "da8e67410d",
+     "outcome": "YES",
+     "text": "\"Returning to pay status from Leave without pay\" allows a new enrollment. The first day to enroll is the day itself. The last day to enroll is 60 days after. Coverage starts the first day of the pay period after the one in which BENEFEDS receives it.",
+     "answers": []
+    },
+    {
+     "id": "dda54cbdfb",
+     "outcome": "ASK",
+     "text": "What date did it happen, or will it happen? (Returning to pay status from Leave without pay)",
+     "answers": [
+      {
+       "to": "da8e67410d",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "d8f1484a85",
+     "outcome": "NO",
+     "text": "Returning from unpaid leave only allows enrolling if the enrollment was cancelled during the leave.",
+     "answers": []
+    },
+    {
+     "id": "03a379d767",
+     "outcome": "ASK",
+     "text": "Were you enrolled in dental before, and was it cancelled during your unpaid leave?",
+     "answers": [
+      {
+       "to": "dda54cbdfb",
+       "label": "Yes",
+       "param": "cancelled_during_leave",
+       "is": "yes"
+      },
+      {
+       "to": "d8f1484a85",
+       "label": "No",
+       "param": "cancelled_during_leave",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "4c7217d29d",
+     "outcome": "YES",
+     "text": "\"Annuity/ compensation restored\" allows a new enrollment. The first day to enroll is the day itself. The last day to enroll is 60 days after. Coverage starts the first day of the pay period after the one in which BENEFEDS receives it.",
+     "answers": []
+    },
+    {
+     "id": "98f553a10c",
+     "outcome": "ASK",
+     "text": "What date did it happen, or will it happen? (Annuity/ compensation restored)",
+     "answers": [
+      {
+       "to": "4c7217d29d",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "39f14c88d8",
+     "outcome": "NO",
+     "text": "\"Transferring to an eligible position\" doesn't allow a new enrollment.",
+     "answers": []
+    },
+    {
+     "id": "e619b17c6a",
+     "outcome": "ASK",
+     "text": "Which event was it? The brochure lists only: Marriage; Acquiring an eligible family member (non-spouse); Losing a covered family member; Losing other dental/vision coverage (eligible or covered person); Moving out of regional plan's service area; Going on active military duty, non-pay status (enrollee or spouse); Returning to pay status from active military duty (enrollee or spouse); Returning to pay status from Leave without pay; Annuity/ compensation restored; Transferring to an eligible position. If none fits, it isn't a qualifying life event.",
+     "answers": [
+      {
+       "to": "b8f6d792fb",
+       "label": "Marriage",
+       "param": "event",
+       "event": "Marriage"
+      },
+      {
+       "to": "331721e53d",
+       "label": "Acquiring an eligible family member (non-spouse)",
+       "param": "event",
+       "event": "Acquiring an eligible family member (non-spouse)"
+      },
+      {
+       "to": "5624d9dbf1",
+       "label": "Losing a covered family member",
+       "param": "event",
+       "event": "Losing a covered family member"
+      },
+      {
+       "to": "6964946eb9",
+       "label": "Losing other dental/vision coverage (eligible or covered person)",
+       "param": "event",
+       "event": "Losing other dental/vision coverage (eligible or covered person)"
+      },
+      {
+       "to": "c716993094",
+       "label": "Moving out of regional plan's service area",
+       "param": "event",
+       "event": "Moving out of regional plan's service area"
+      },
+      {
+       "to": "42c83826e2",
+       "label": "Going on active military duty, non-pay status (enrollee or spouse)",
+       "param": "event",
+       "event": "Going on active military duty, non-pay status (enrollee or spouse)"
+      },
+      {
+       "to": "b01cea99d6",
+       "label": "Returning to pay status from active military duty (enrollee or spouse)",
+       "param": "event",
+       "event": "Returning to pay status from active military duty (enrollee or spouse)"
+      },
+      {
+       "to": "03a379d767",
+       "label": "Returning to pay status from Leave without pay",
+       "param": "event",
+       "event": "Returning to pay status from Leave without pay"
+      },
+      {
+       "to": "98f553a10c",
+       "label": "Annuity/ compensation restored",
+       "param": "event",
+       "event": "Annuity/ compensation restored"
+      },
+      {
+       "to": "39f14c88d8",
+       "label": "Transferring to an eligible position",
+       "param": "event",
+       "event": "Transferring to an eligible position"
+      }
+     ]
+    },
+    {
+     "id": "0fdb9146d9",
+     "outcome": "YES",
+     "text": "But only during the annual open season (BENEFEDS can give this year's dates: www.BENEFEDS.gov or 1-877-888-3337). OPM sets the date coverage starts. They could enroll at another time after a life event, such as marriage or losing other dental coverage.",
+     "answers": []
+    },
+    {
+     "id": "4e8fb96f1e",
+     "outcome": "ASK",
+     "text": "Has anything changed recently: a new federal job, a transfer to a covered position, a return after a break in service, a new survivor annuity, new TRICARE eligibility, a postponed annuity starting, or a life event such as marriage or losing other dental coverage? If so, on what date?",
+     "answers": [
+      {
+       "to": "f908c87b80",
+       "label": "New employee",
+       "param": "reason",
+       "is": "new_employee"
+      },
+      {
+       "to": "f0352a53ce",
+       "label": "Transferred to covered position",
+       "param": "reason",
+       "is": "transferred_to_covered_position"
+      },
+      {
+       "to": "f644f1e905",
+       "label": "New survivor annuitant",
+       "param": "reason",
+       "is": "new_survivor_annuitant"
+      },
+      {
+       "to": "390d88cfed",
+       "label": "Returned after break",
+       "param": "reason",
+       "is": "returned_after_break"
+      },
+      {
+       "to": "379097f491",
+       "label": "Newly TRICARE eligible",
+       "param": "reason",
+       "is": "newly_tricare_eligible"
+      },
+      {
+       "to": "1404f88855",
+       "label": "Postponed annuity began",
+       "param": "reason",
+       "is": "postponed_annuity_began"
+      },
+      {
+       "to": "e619b17c6a",
+       "label": "Life event",
+       "param": "reason",
+       "is": "life_event"
+      },
+      {
+       "to": "0fdb9146d9",
+       "label": "Nothing changed",
+       "param": "reason",
+       "is": "nothing_changed"
+      }
+     ]
+    },
+    {
+     "id": "92ef1a68c2",
+     "outcome": "YES",
+     "text": "They can change plans or enrollment type during the annual open season (BENEFEDS can give this year's dates: www.BENEFEDS.gov or 1-877-888-3337). At any other time, a change needs a life event that allows it: use lookup_life_event.",
+     "answers": []
+    },
+    {
+     "id": "84d48a3ace",
+     "outcome": "NO",
+     "text": "They are already covered by a FEDVIP dental plan, and no one can be covered by two. FEDVIP vision doesn't count.",
+     "answers": []
+    },
+    {
+     "id": "876d53ade4",
+     "outcome": "ASK",
+     "text": "Are you already in a FEDVIP dental plan, either enrolled yourself or covered as someone's family member? (A FEDVIP vision plan doesn't count.)",
+     "answers": [
+      {
+       "to": "4e8fb96f1e",
+       "label": "No",
+       "param": "current_dental",
+       "is": "none"
+      },
+      {
+       "to": "92ef1a68c2",
+       "label": "Enrolled",
+       "param": "current_dental",
+       "is": "enrolled"
+      },
+      {
+       "to": "84d48a3ace",
+       "label": "Covered as family member",
+       "param": "current_dental",
+       "is": "covered_as_family_member"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "check_family_member",
+   "title": "Covering family",
+   "start": "7e12b52385",
+   "states": [
+    {
+     "id": "8fca166f67",
+     "outcome": "YES",
+     "text": "Can be covered as a family member.",
+     "answers": []
+    },
+    {
+     "id": "defb0be907",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "8fca166f67",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "8fca166f67",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "7b524819c7",
+     "outcome": "NO",
+     "text": "Can't be covered. The family list has the member's spouse, not a former spouse. The brochure doesn't say on what date a former spouse's coverage ends.",
+     "answers": []
+    },
+    {
+     "id": "99bfcf1fc4",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "7b524819c7",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "7b524819c7",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "45c657a3d2",
+     "outcome": "NO",
+     "text": "Can't be covered. Only an unremarried widow or widower counts.",
+     "answers": []
+    },
+    {
+     "id": "2256b3e9d8",
+     "outcome": "ASK",
+     "text": "Has the widow or widower remarried?",
+     "answers": [
+      {
+       "to": "45c657a3d2",
+       "label": "Yes",
+       "param": "remarried",
+       "is": "yes"
+      },
+      {
+       "to": "8fca166f67",
+       "label": "No",
+       "param": "remarried",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "a1a9490725",
+     "outcome": "NO",
+     "text": "Can't be covered. Widows and widowers aren't on the family list for federal members. If they receive a survivor annuity, they may be able to enroll on their own: use check_eligibility.",
+     "answers": []
+    },
+    {
+     "id": "815cd65cf9",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "2256b3e9d8",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "a1a9490725",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "a8d7aa6222",
+     "outcome": "NO",
+     "text": "Can't be covered. Children and dependents must be unmarried.",
+     "answers": []
+    },
+    {
+     "id": "6b742b318a",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are unmarried and under 21. The brochure doesn't say whether coverage ends on that birthday or later.",
+     "answers": []
+    },
+    {
+     "id": "5848a7dd2d",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are an unmarried full-time student under 23. The brochure doesn't say what counts as full-time. The brochure doesn't say whether coverage ends on that birthday or later.",
+     "answers": []
+    },
+    {
+     "id": "77a4b8bfdc",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are unmarried and incapable of self-support because of a mental or physical incapacity. The brochure doesn't say what proof is needed.",
+     "answers": []
+    },
+    {
+     "id": "1c326ec184",
+     "outcome": "NO",
+     "text": "Can't be covered. They are over the age limit, and are able to support themselves.",
+     "answers": []
+    },
+    {
+     "id": "57cc3a45e7",
+     "outcome": "ASK",
+     "text": "Do they have a disability that makes them incapable of self-support?",
+     "answers": [
+      {
+       "to": "77a4b8bfdc",
+       "label": "Yes",
+       "param": "incapable_of_self_support",
+       "is": "yes"
+      },
+      {
+       "to": "1c326ec184",
+       "label": "No",
+       "param": "incapable_of_self_support",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "c67ec22757",
+     "outcome": "ASK",
+     "text": "Are they a full-time student?",
+     "answers": [
+      {
+       "to": "5848a7dd2d",
+       "label": "Yes",
+       "param": "full_time_student",
+       "is": "yes"
+      },
+      {
+       "to": "57cc3a45e7",
+       "label": "No",
+       "param": "full_time_student",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "5523500fc0",
+     "outcome": "ASK",
+     "text": "How old are they?",
+     "answers": [
+      {
+       "to": "6b742b318a",
+       "label": "Under 21",
+       "param": "age",
+       "min": 0,
+       "max": 20
+      },
+      {
+       "to": "c67ec22757",
+       "label": "21",
+       "param": "age",
+       "min": 21,
+       "max": 21
+      },
+      {
+       "to": "c67ec22757",
+       "label": "22",
+       "param": "age",
+       "min": 22,
+       "max": 22
+      },
+      {
+       "to": "57cc3a45e7",
+       "label": "23 or older",
+       "param": "age",
+       "min": 23,
+       "max": 200
+      }
+     ]
+    },
+    {
+     "id": "2feb6e2a24",
+     "outcome": "ASK",
+     "text": "Is this person married?",
+     "answers": [
+      {
+       "to": "a8d7aa6222",
+       "label": "Yes",
+       "param": "married",
+       "is": "yes"
+      },
+      {
+       "to": "5523500fc0",
+       "label": "No",
+       "param": "married",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "f5324ac85f",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are unmarried and under 22. They must also be a dependent. A recognized natural child must meet certain dependency requirements, which the brochure doesn't list. The brochure doesn't say whether coverage ends on that birthday or later.",
+     "answers": []
+    },
+    {
+     "id": "21aeaae46d",
+     "outcome": "NOT IN BROCHURE",
+     "text": "Coverage of a disabled child past the age limit may continue \"under certain circumstances\", but the brochure doesn't say which, or what proof is needed.",
+     "answers": []
+    },
+    {
+     "id": "750a7fdc6d",
+     "outcome": "ASK",
+     "text": "Do they have a disability that makes them incapable of self-support?",
+     "answers": [
+      {
+       "to": "21aeaae46d",
+       "label": "Yes",
+       "param": "incapable_of_self_support",
+       "is": "yes"
+      },
+      {
+       "to": "1c326ec184",
+       "label": "No",
+       "param": "incapable_of_self_support",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "35095f333c",
+     "outcome": "ASK",
+     "text": "How old are they?",
+     "answers": [
+      {
+       "to": "f5324ac85f",
+       "label": "Under 21",
+       "param": "age",
+       "min": 0,
+       "max": 20
+      },
+      {
+       "to": "f5324ac85f",
+       "label": "21",
+       "param": "age",
+       "min": 21,
+       "max": 21
+      },
+      {
+       "to": "750a7fdc6d",
+       "label": "22",
+       "param": "age",
+       "min": 22,
+       "max": 22
+      },
+      {
+       "to": "750a7fdc6d",
+       "label": "23 or older",
+       "param": "age",
+       "min": 23,
+       "max": 200
+      }
+     ]
+    },
+    {
+     "id": "1da64b9c49",
+     "outcome": "ASK",
+     "text": "Is this person married?",
+     "answers": [
+      {
+       "to": "a8d7aa6222",
+       "label": "Yes",
+       "param": "married",
+       "is": "yes"
+      },
+      {
+       "to": "35095f333c",
+       "label": "No",
+       "param": "married",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "6b254bc42f",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "2feb6e2a24",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "1da64b9c49",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "1545a77ee5",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are unmarried and under 22. They must also be a dependent. The brochure doesn't say whether coverage ends on that birthday or later.",
+     "answers": []
+    },
+    {
+     "id": "d1d9a9d1b0",
+     "outcome": "ASK",
+     "text": "How old are they?",
+     "answers": [
+      {
+       "to": "1545a77ee5",
+       "label": "Under 21",
+       "param": "age",
+       "min": 0,
+       "max": 20
+      },
+      {
+       "to": "1545a77ee5",
+       "label": "21",
+       "param": "age",
+       "min": 21,
+       "max": 21
+      },
+      {
+       "to": "750a7fdc6d",
+       "label": "22",
+       "param": "age",
+       "min": 22,
+       "max": 22
+      },
+      {
+       "to": "750a7fdc6d",
+       "label": "23 or older",
+       "param": "age",
+       "min": 23,
+       "max": 200
+      }
+     ]
+    },
+    {
+     "id": "3e24aaea65",
+     "outcome": "ASK",
+     "text": "Is this person married?",
+     "answers": [
+      {
+       "to": "a8d7aa6222",
+       "label": "Yes",
+       "param": "married",
+       "is": "yes"
+      },
+      {
+       "to": "d1d9a9d1b0",
+       "label": "No",
+       "param": "married",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "35091b25b7",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "2feb6e2a24",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "3e24aaea65",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "6ed65aeedf",
+     "outcome": "NO",
+     "text": "Can't be covered. The brochure's family list for this member doesn't include this relationship.",
+     "answers": []
+    },
+    {
+     "id": "1c73b9e906",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "2feb6e2a24",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "6ed65aeedf",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "c82e9ab66d",
+     "outcome": "NO",
+     "text": "Can't be covered. Stepchildren and foster children must live with the member in a regular parent-child relationship.",
+     "answers": []
+    },
+    {
+     "id": "4af7191c7f",
+     "outcome": "ASK",
+     "text": "Do they live with the member in a regular parent-child relationship?",
+     "answers": [
+      {
+       "to": "1545a77ee5",
+       "label": "Yes",
+       "param": "lives_with_member",
+       "is": "yes"
+      },
+      {
+       "to": "c82e9ab66d",
+       "label": "No",
+       "param": "lives_with_member",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "5ebb7b8fc2",
+     "outcome": "ASK",
+     "text": "Do they live with the member in a regular parent-child relationship?",
+     "answers": [
+      {
+       "to": "750a7fdc6d",
+       "label": "Yes",
+       "param": "lives_with_member",
+       "is": "yes"
+      },
+      {
+       "to": "c82e9ab66d",
+       "label": "No",
+       "param": "lives_with_member",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "61b2f262b9",
+     "outcome": "ASK",
+     "text": "How old are they?",
+     "answers": [
+      {
+       "to": "4af7191c7f",
+       "label": "Under 21",
+       "param": "age",
+       "min": 0,
+       "max": 20
+      },
+      {
+       "to": "4af7191c7f",
+       "label": "21",
+       "param": "age",
+       "min": 21,
+       "max": 21
+      },
+      {
+       "to": "5ebb7b8fc2",
+       "label": "22",
+       "param": "age",
+       "min": 22,
+       "max": 22
+      },
+      {
+       "to": "5ebb7b8fc2",
+       "label": "23 or older",
+       "param": "age",
+       "min": 23,
+       "max": 200
+      }
+     ]
+    },
+    {
+     "id": "dbab6b2b98",
+     "outcome": "ASK",
+     "text": "Is this person married?",
+     "answers": [
+      {
+       "to": "a8d7aa6222",
+       "label": "Yes",
+       "param": "married",
+       "is": "yes"
+      },
+      {
+       "to": "61b2f262b9",
+       "label": "No",
+       "param": "married",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "7d4d9f75f8",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "2feb6e2a24",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "dbab6b2b98",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "eae0ceeba9",
+     "outcome": "NOT IN BROCHURE",
+     "text": "The TRICARE family list doesn't mention foster children. It does include certain unmarried people placed in the member's legal custody by a court.",
+     "answers": []
+    },
+    {
+     "id": "6a634ac18c",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "eae0ceeba9",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "dbab6b2b98",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "bcaf217fb9",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are unmarried and under 21. The brochure covers only \"certain\" people in court-ordered custody and doesn't say which, so confirm with a GEHA representative: www.geha.com. The brochure doesn't say whether coverage ends on that birthday or later.",
+     "answers": []
+    },
+    {
+     "id": "07db8a3e8b",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are an unmarried full-time student under 23. The brochure doesn't say what counts as full-time. The brochure covers only \"certain\" people in court-ordered custody and doesn't say which, so confirm with a GEHA representative: www.geha.com. The brochure doesn't say whether coverage ends on that birthday or later.",
+     "answers": []
+    },
+    {
+     "id": "5d532ff83c",
+     "outcome": "YES",
+     "text": "Can be covered as a family member. They are unmarried and incapable of self-support because of a mental or physical incapacity. The brochure doesn't say what proof is needed. The brochure covers only \"certain\" people in court-ordered custody and doesn't say which, so confirm with a GEHA representative: www.geha.com.",
+     "answers": []
+    },
+    {
+     "id": "8eba40a593",
+     "outcome": "ASK",
+     "text": "Do they have a disability that makes them incapable of self-support?",
+     "answers": [
+      {
+       "to": "5d532ff83c",
+       "label": "Yes",
+       "param": "incapable_of_self_support",
+       "is": "yes"
+      },
+      {
+       "to": "1c326ec184",
+       "label": "No",
+       "param": "incapable_of_self_support",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "ce9dea569c",
+     "outcome": "ASK",
+     "text": "Are they a full-time student?",
+     "answers": [
+      {
+       "to": "07db8a3e8b",
+       "label": "Yes",
+       "param": "full_time_student",
+       "is": "yes"
+      },
+      {
+       "to": "8eba40a593",
+       "label": "No",
+       "param": "full_time_student",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "23144dd639",
+     "outcome": "ASK",
+     "text": "How old are they?",
+     "answers": [
+      {
+       "to": "bcaf217fb9",
+       "label": "Under 21",
+       "param": "age",
+       "min": 0,
+       "max": 20
+      },
+      {
+       "to": "ce9dea569c",
+       "label": "21",
+       "param": "age",
+       "min": 21,
+       "max": 21
+      },
+      {
+       "to": "ce9dea569c",
+       "label": "22",
+       "param": "age",
+       "min": 22,
+       "max": 22
+      },
+      {
+       "to": "8eba40a593",
+       "label": "23 or older",
+       "param": "age",
+       "min": 23,
+       "max": 200
+      }
+     ]
+    },
+    {
+     "id": "40345b734d",
+     "outcome": "ASK",
+     "text": "Is this person married?",
+     "answers": [
+      {
+       "to": "a8d7aa6222",
+       "label": "Yes",
+       "param": "married",
+       "is": "yes"
+      },
+      {
+       "to": "23144dd639",
+       "label": "No",
+       "param": "married",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "48b7330125",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "40345b734d",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "6ed65aeedf",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "afaf187e38",
+     "outcome": "ASK",
+     "text": "Is the member eligible through the uniformed services (TRICARE), or as a federal or Postal employee, annuitant or compensationer? The family rules differ.",
+     "answers": [
+      {
+       "to": "6ed65aeedf",
+       "label": "Uniformed services",
+       "param": "member_is_tricare",
+       "is": "yes"
+      },
+      {
+       "to": "6ed65aeedf",
+       "label": "Federal or Postal",
+       "param": "member_is_tricare",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "7e12b52385",
+     "outcome": "ASK",
+     "text": "How is this person related to the member: spouse, child, stepchild, foster child, or someone else?",
+     "answers": [
+      {
+       "to": "defb0be907",
+       "label": "Spouse",
+       "param": "relationship",
+       "is": "spouse"
+      },
+      {
+       "to": "99bfcf1fc4",
+       "label": "Former spouse",
+       "param": "relationship",
+       "is": "former_spouse"
+      },
+      {
+       "to": "815cd65cf9",
+       "label": "Widow or widower",
+       "param": "relationship",
+       "is": "widow_or_widower"
+      },
+      {
+       "to": "6b254bc42f",
+       "label": "Child",
+       "param": "relationship",
+       "is": "child"
+      },
+      {
+       "to": "35091b25b7",
+       "label": "Adopted child",
+       "param": "relationship",
+       "is": "adopted_child"
+      },
+      {
+       "to": "1c73b9e906",
+       "label": "Pre adoptive child",
+       "param": "relationship",
+       "is": "pre_adoptive_child"
+      },
+      {
+       "to": "7d4d9f75f8",
+       "label": "Stepchild",
+       "param": "relationship",
+       "is": "stepchild"
+      },
+      {
+       "to": "6a634ac18c",
+       "label": "Foster child",
+       "param": "relationship",
+       "is": "foster_child"
+      },
+      {
+       "to": "48b7330125",
+       "label": "In legal custody",
+       "param": "relationship",
+       "is": "in_legal_custody"
+      },
+      {
+       "to": "afaf187e38",
+       "label": "Other",
+       "param": "relationship",
+       "is": "other"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "check_cancel",
+   "title": "Canceling",
+   "start": "44adf159f4",
+   "states": [
+    {
+     "id": "5ae85dd1dc",
+     "outcome": "YES",
+     "text": "\"Going on active military duty, non-pay status (enrollee or spouse)\" allows canceling. The first day is 31 days before. The last day is 60 days after.",
+     "answers": []
+    },
+    {
+     "id": "68db271549",
+     "outcome": "ASK",
+     "text": "What date does it start, or did it start?",
+     "answers": [
+      {
+       "to": "5ae85dd1dc",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "604bb0d979",
+     "outcome": "YES",
+     "text": "\"Transferring to an eligible position\" allows canceling. The first day is 31 days before. The last day is 60 days after.",
+     "answers": []
+    },
+    {
+     "id": "617c391577",
+     "outcome": "ASK",
+     "text": "What date does it start, or did it start?",
+     "answers": [
+      {
+       "to": "604bb0d979",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "8dd49e18a6",
+     "outcome": "NO",
+     "text": "They must enroll in the new agency's coverage.",
+     "answers": []
+    },
+    {
+     "id": "6d723a3652",
+     "outcome": "ASK",
+     "text": "Will you enroll in the new agency's coverage?",
+     "answers": [
+      {
+       "to": "617c391577",
+       "label": "Yes",
+       "param": "will_enroll_there",
+       "is": "yes"
+      },
+      {
+       "to": "8dd49e18a6",
+       "label": "No",
+       "param": "will_enroll_there",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "0c52667f9b",
+     "outcome": "NO",
+     "text": "The new agency must pay 50 percent or more of the premium.",
+     "answers": []
+    },
+    {
+     "id": "af9326a20b",
+     "outcome": "ASK",
+     "text": "Does the new agency pay 50 percent or more of the dental or vision premium?",
+     "answers": [
+      {
+       "to": "6d723a3652",
+       "label": "Yes",
+       "param": "agency_pays_half",
+       "is": "yes"
+      },
+      {
+       "to": "0c52667f9b",
+       "label": "No",
+       "param": "agency_pays_half",
+       "is": "no"
+      }
+     ]
+    },
+    {
+     "id": "d27cd0a029",
+     "outcome": "NO",
+     "text": "Members who pay premiums before tax can't use the VA exception.",
+     "answers": []
+    },
+    {
+     "id": "e121f602b8",
+     "outcome": "YES",
+     "text": "The VA exception allows canceling or changing enrollment type until 60 days after. The VA paperwork must also reach OPM at benefedsportal@opm.gov by then.",
+     "answers": []
+    },
+    {
+     "id": "2e5af75708",
+     "outcome": "ASK",
+     "text": "What date did you or your family member get the notice of VA dental or vision eligibility?",
+     "answers": [
+      {
+       "to": "e121f602b8",
+       "label": "A date",
+       "param": "event_date",
+       "any": true
+      }
+     ]
+    },
+    {
+     "id": "4125fbccea",
+     "outcome": "ASK",
+     "text": "Do you pay premiums before or after tax? Employees automatically pay before tax; annuitants and TRICARE enrollees pay after tax. BENEFEDS can confirm: 1-877-888-3337.",
+     "answers": [
+      {
+       "to": "d27cd0a029",
+       "label": "Before tax",
+       "param": "pays_premiums",
+       "is": "pre_tax"
+      },
+      {
+       "to": "2e5af75708",
+       "label": "After tax",
+       "param": "pays_premiums",
+       "is": "post_tax"
+      }
+     ]
+    },
+    {
+     "id": "4338309588",
+     "outcome": "NOT IN BROCHURE",
+     "text": "The brochure mentions enrollment cancelled during leave without pay, but doesn't list going on unpaid leave as an event that allows canceling. Coverage ends if premiums can't be withheld and they don't pay BENEFEDS directly.",
+     "answers": []
+    },
+    {
+     "id": "2859ae39a0",
+     "outcome": "YES",
+     "text": "They can cancel during the annual open season (BENEFEDS can give this year's dates: www.BENEFEDS.gov or 1-877-888-3337). Coverage then ends the day before the date OPM sets for that open season. At any other time, only going on active duty without pay, transferring to a federal job with paid dental or vision, or new VA eligibility allows canceling. If the member mentions one, call check_cancel again with it.",
+     "answers": []
+    },
+    {
+     "id": "44adf159f4",
+     "outcome": "ASK",
+     "text": "Why do they want to cancel?",
+     "answers": [
+      {
+       "to": "68db271549",
+       "label": "Active duty without pay",
+       "param": "reason",
+       "is": "active_duty_without_pay",
+       "unsaid": false
+      },
+      {
+       "to": "af9326a20b",
+       "label": "Transfer to a job with paid dental or vision",
+       "param": "reason",
+       "is": "transfer_to_job_with_paid_dental_or_vision",
+       "unsaid": false
+      },
+      {
+       "to": "4125fbccea",
+       "label": "New VA eligibility",
+       "param": "reason",
+       "is": "new_va_eligibility",
+       "unsaid": false
+      },
+      {
+       "to": "4338309588",
+       "label": "Unpaid leave",
+       "param": "reason",
+       "is": "unpaid_leave",
+       "unsaid": false
+      },
+      {
+       "to": "2859ae39a0",
+       "label": "Another reason, or none",
+       "param": "reason",
+       "is": "other_reason",
+       "unsaid": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "claims": [
   {
    "claim_id": "CLM-1001",
@@ -2540,7 +4426,7 @@
        "type": "tool_result",
        "id": "lookup_dental_premium-1",
        "tool": "lookup_dental_premium",
-       "ms": 4,
+       "ms": 5,
        "result": "GEHA Connection Dental Federal, 2025. ZIP 94089 is in CA (ZIP codes starting 940): rating area 5 [2025-geha-dental-plan-brochure.pdf, p. 55]\n- High Option, Self Plus One, bi-weekly: $53.34\n- High Option, Self Plus One, monthly: $115.57\n- Standard Option, Self Plus One, bi-weekly: $29.98\n- Standard Option, Self Plus One, monthly: $64.96\n[2025-geha-dental-plan-brochure.pdf, p. 56]\nThe member hasn't said: option, pay frequency. Give the prices that fit, or ask."
       },
       {
@@ -2944,7 +4830,7 @@
        "type": "tool_result",
        "id": "lookup_dental_procedure-1",
        "tool": "lookup_dental_procedure",
-       "ms": 5,
+       "ms": 6,
        "result": "GEHA Connection Dental Federal, 2025. 18 matching procedures.\n\nCLASS C MAJOR. You Pay:\n\n- High Option\n  - In-Network: 50% of plan allowance.\n  - Out-of-Network: 50% of plan allowance and any difference between our allowance and the billed amount.\n- Standard Option\n  - In-Network: 65% of plan allowance.\n  - Out-of-Network: 70% of plan allowance and any difference between our allowance and the billed amount. Subject to the deductible. [2025-geha-dental-plan-brochure.pdf, p. 28]\n\nRULE for D2710, D2712, D2720, D2721, D2722, D2740, D2750, D2751, D2752, D2753, D2780, D2781 and 6 more (printed above this group of codes; use it only if it fits the service): Crowns, inlays, onlays and posts and cores are payable only when required for restorative purposes and necessary due to extensive decay or significant tooth fracture and evidence is presented showing the tooth cannot be adequately restored with an amalgam or composite restoration.\n\nD2710 Crown – resin-based composite (indirect). Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2712 Crown – 3/4 resin-based composite (indirect). Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2720 Crown – resin with high noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2721 Crown – resin with predominantly base metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2722 Crown – resin with noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2740 Crown – porcelain/ceramic. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2750 Crown – porcelain fused to high noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2751 Crown - porcelain fused to predominantly base metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2752 Crown – porcelain fused to noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2753 Crown – porcelain fused to titanium and titanium alloys. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2780 Crown – 3/4 cast high noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2781 Crown - 3/4 cast predominantly base metal. Class C, Major restorative services. No limit printed beside this code. [2025-geha-dental-plan-brochure.pdf, p. 28]\nAlso matching, not shown: D2782, D2783, D2790, D2791, D2792, D2794. Look a code up by itself for its details."
       },
       {
@@ -3022,7 +4908,7 @@
        "type": "tool_result",
        "id": "lookup_dental_premium-1",
        "tool": "lookup_dental_premium",
-       "ms": 2,
+       "ms": 3,
        "result": "ZIP CODE NEEDED: premiums depend on where the member lives. Ask for their 5-digit home ZIP code, or whether they live outside the United States. Do not guess it."
       },
       {
@@ -3334,7 +5220,7 @@
        "type": "tool_result",
        "id": "lookup_dental_procedure-1",
        "tool": "lookup_dental_procedure",
-       "ms": 9,
+       "ms": 5,
        "result": "GEHA Connection Dental Federal, 2025. 18 matching procedures.\n\nCLASS C MAJOR. You Pay:\n\n- High Option\n  - In-Network: 50% of plan allowance.\n  - Out-of-Network: 50% of plan allowance and any difference between our allowance and the billed amount.\n- Standard Option\n  - In-Network: 65% of plan allowance.\n  - Out-of-Network: 70% of plan allowance and any difference between our allowance and the billed amount. Subject to the deductible. [2025-geha-dental-plan-brochure.pdf, p. 28]\n\nRULE for D2710, D2712, D2720, D2721, D2722, D2740, D2750, D2751, D2752, D2753, D2780, D2781 and 6 more (printed above this group of codes; use it only if it fits the service): Crowns, inlays, onlays and posts and cores are payable only when required for restorative purposes and necessary due to extensive decay or significant tooth fracture and evidence is presented showing the tooth cannot be adequately restored with an amalgam or composite restoration.\n\nD2710 Crown – resin-based composite (indirect). Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2712 Crown – 3/4 resin-based composite (indirect). Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2720 Crown – resin with high noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2721 Crown – resin with predominantly base metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2722 Crown – resin with noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2740 Crown – porcelain/ceramic. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2750 Crown – porcelain fused to high noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2751 Crown - porcelain fused to predominantly base metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2752 Crown – porcelain fused to noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2753 Crown – porcelain fused to titanium and titanium alloys. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2780 Crown – 3/4 cast high noble metal. Class C, Major restorative services. No limit printed beside this code. A lower cost alternative benefit may apply. [2025-geha-dental-plan-brochure.pdf, p. 28]\nD2781 Crown - 3/4 cast predominantly base metal. Class C, Major restorative services. No limit printed beside this code. [2025-geha-dental-plan-brochure.pdf, p. 28]\nAlso matching, not shown: D2782, D2783, D2790, D2791, D2792, D2794. Look a code up by itself for its details."
       },
       {
@@ -3993,7 +5879,7 @@
        "type": "tool_result",
        "id": "read_brochure_page-1",
        "tool": "read_brochure_page",
-       "ms": 2,
+       "ms": 3,
        "result": "[2025-geha-dental-plan-brochure.pdf, p. 43]\nInternational Claims\nGEHA Connection Dental Federal, 2025. Section 8 Claims Filing and Disputed Claims Processes\nQuestions answered here: What exchange rate is used for overseas claims? What do I need to send with a claim from another country?\n\nFor services you receive outside of the United States, send itemized bills that include date the services were rendered. Benefits will be calculated using the daily rate of exchange for the date of service and reimbursed in United States currency. All international claims should be submitted to G.E.H.A Dental Claims, P. O. Box 21191, Eagan, MN 55121.\n\nPlease reply promptly when we ask for additional information. We may delay processing or deny your claim if you do not respond. See Section 6 International Services and Supplies for more information.\n\nDeadline for Filing Your Claim\nGEHA Connection Dental Federal, 2025. Section 8 Claims Filing and Disputed Claims Processes\nQuestions answered here: How long do I have to file a claim? What is the deadline to submit a dental bill?\n\nSend us all of the documents for your claims as soon as possible. You must submit the claim by December 31 of the year after the year you receive the service, unless timely filing was prevented by administrative operations of the Government or legal incapacity, provided the claim was submitted as soon as reasonably possible. You must submit the requested information by December 31 of the year after you receive the service, for benefit determination. If submitted after this date, charges will not be considered for benefit payment. Once we pay benefits, checks are stale dated after 2 years. There is a 3-year limitation on the reissuance of uncashed checks.\n\nWe may, at our option, require supporting documentation such as clinical reports, charts, radiographic images, and study models.\n\nDisputed Claims Process\nGEHA Connection Dental Federal, 2025. Section 8 Claims Filing and Disputed Claims Processes\nQuestions answered here: What can I do if my claim is denied? Can OPM review my dental claim?\n\nFollow this disputed claims process if you disagree with our decision on your claim or request for services. The FEDVIP law does not provide a role for OPM to review disputed claims.\n\nDisputed Claim Steps (part 1 of 2)\nGEHA Connection Dental Federal, 2025. Section 8 Claims Filing and Disputed Claims Processes\nQuestions answered here: How do I appeal a denied claim? How long do I have to appeal? Where do I send my appeal? How long does GEHA take to decide an appeal?\n\n1. Ask us in writing to reconsider our initial decision by requesting a formal appeal. You must:\n\n- Write to us within 6 months from the date of our decision; and\n- Send your request to us by email: GEHADentalAppeals@geha.com, by fax: 866-963-0156, or by mail: G.E.H.A Post Service Appeals, P. O. Box 21324, Eagan, MN 55121; and\n- Include a statement about why you believe our initial decision was wrong, based on specific benefit provisions in this brochure; and\n- Include copies of documents that support your claim, such as dentist’s letters, provider narratives, radiographic images or other records, and explanation of benefits (EOB) forms.\n\n2. We have 30 days from the date we received your request to:\n\n- Pay the claim (or, if applicable, arrange for the dental care provider to give you the care); or\n- Write to you and maintain our denial – go to step 3; or\n- Ask you or your provider for more information. If we ask your provider, we will send you a copy of our request. You or your provider must send the information so that we receive it within 60 days of our request. We will then decide within 30 more days. If we do not receive the information within 60 days, we will decide within 30 days of the date the information was due. We will base our decision on the information we already have. We will write to you with our decision."
       },
       {
@@ -4531,7 +6417,7 @@
        "type": "tool_result",
        "id": "read_brochure_page-1",
        "tool": "read_brochure_page",
-       "ms": 2,
+       "ms": 3,
        "result": "[2025-geha-dental-plan-brochure.pdf, p. 42]\nHow to File a Claim for Covered Services (part 1 of 2)\nGEHA Connection Dental Federal, 2025. Section 8 Claims Filing and Disputed Claims Processes\nQuestions answered here: How do I file a dental claim? Do I have to file a claim myself if my dentist is in-network? What address do I mail claims to?\n\nFor in-network provider claims, it is not necessary for members to file a claim. The provider has agreed to do that for you.\n\nFor out-of-network provider claims, if you are a G.E.H.A FEHB/PSHB medical plan member, send dental claims to:\n\nG.E.H.A Dental Claims\n\nP.O. Box 21191\n\nEagan, MN 55121\n\nIf you are not a G.E.H.A FEHB/PSHB medical plan member, you must first submit your dental claim to your FEHB/PSHB medical plan, and then submit your dental claim to G.E. H.A, along with the FEHB/PSHB medical plan’s explanation of benefits (EOB). If the EOB from your FEHB/PSHB medical plan is not submitted, we may estimate the amount they would have paid.\n\nIf you have other additional dental coverage, you must first submit your dental claim to your other dental plan(s), then submit your dental claim to G.E.H.A, along with the other plan’s explanation of benefits (EOB).\n\nFor claim filing assistance, call us toll-free at (877) 434-2336, or TDD (800) 821-4833.\n\nWhen you must file a claim – such as for services you receive overseas or when another group health plan is primary – submit it on the ADA dental claim form or a claim form that includes the information shown below. Bills and receipts should be itemized and show:\n\n- Name of patient and relationship to member;\n- Member identification number;\n- Name, degree and address of the provider;\n- Dates that services or treatment were received;\n- Description of each service or treatment;\n- Tooth number(s) and tooth surface(s) when applicable;\n- Current Dental Terminology (CDT) procedure codes when applicable;\n- Charge for each service or treatment.\n\nWe have the right to request additional information. Canceled checks, cash register receipts or balance due statements are not acceptable substitutes for itemized bills.\n\nHow to File a Claim for Covered Services (part 2 of 2)\nGEHA Connection Dental Federal, 2025. Section 8 Claims Filing and Disputed Claims Processes\nQuestions answered here: How do I get a copy of my explanation of benefits? Can the plan pay my dentist directly? Do I need to keep my dental bills?\n\nKeep a separate record of the dental expenses of each covered person, as maximum benefit limits apply separately to each covered person. Save copies of all dental bills. In most instances, they will serve as evidence of your claim. We will not provide duplicate or year-end statements. For duplicate explanation of benefits (EOBs), you may visit our website at www.geha.com. After creating a web account, you may view up to 18 months of your claim history.\n\nBenefits may be assigned to a third party. Any assignment will be effective on the date it is assigned, subject to any actions we may take prior to our receipt of the assignment. We assume no responsibility for the validity of an assignment. We have the right to pay the member or dental practitioner at our option, whether or not we receive an assignment of benefits.\n\nIf any benefits become payable to anyone who, in our opinion, is legally incapable of giving us a valid receipt or release, we may pay a portion of such benefits to any individual or institution we believe has assumed custody or principal support for such person, provided we have not received a request for payment from the person’s legal guardian or other legally appointed representative."
       },
       {
@@ -5080,7 +6966,7 @@
        "type": "tool_result",
        "id": "recall-1",
        "tool": "recall",
-       "ms": 0,
+       "ms": 1,
        "result": "Recalled memories:\n- The member wants to cover their stepson Jamie, who is 19 and lives with them."
       },
       {

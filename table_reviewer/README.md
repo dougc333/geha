@@ -26,3 +26,5 @@ npm run dev:vercel        # http://localhost:5177
 ```
 
 On Vercel, import the GitHub repository and set Root Directory to `table_reviewer/agent_ui`. The rest is in `vercel.json`.
+
+The State Machine tab in the chatbot app draws the enrollment rules. `chatbot/states.py` works the graph out from the code, so there is nothing to draw by hand.

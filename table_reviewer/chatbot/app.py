@@ -16,7 +16,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
-from chatbot import claims, context_length, data, enrollment, members, memory
+from chatbot import claims, context_length, data, enrollment, members, memory, states
 from chatbot.agent import _NAME, MODEL, Conversation, agent, today
 from chatbot.plan_year import years_in
 from chatbot.suggest import next_steps
@@ -134,6 +134,12 @@ def agents() -> dict[str, list[dict[str, Any]]]:
         "tools": [{"name": t.name, "description": t.description, "parameters": t.params_json_schema.get("properties", {})} for t in agent.tools],
         "handoffs": [other.name for other in agent.handoffs],
     } for agent in team for instructions in [INSTRUCTIONS[agent.name] if mode == "multi" else agent.instructions]] for mode, team in MODES.items()}
+
+
+@app.get("/api/states")
+def state_machines() -> list[dict[str, Any]]:
+    """The four enrollment tools as state machines, worked out from the code."""
+    return states.machines()
 
 
 @app.get("/api/claims")
