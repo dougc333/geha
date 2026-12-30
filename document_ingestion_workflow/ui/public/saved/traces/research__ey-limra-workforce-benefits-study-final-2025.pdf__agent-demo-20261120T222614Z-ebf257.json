@@ -1,0 +1,2643 @@
+{
+  "run_id": "agent-demo-20261120T222614Z-ebf257",
+  "source": "sqlite",
+  "events": [
+    {
+      "type": "agent_started",
+      "document": "research/ey-limra-workforce-benefits-study-final-2025.pdf",
+      "title": "EY workforce benefits",
+      "provider": "anthropic",
+      "vision_model": "claude-sonnet-5-5",
+      "layout": null,
+      "seq": 1,
+      "at": "2026-11-20T22:28:47.462986+00:00"
+    },
+    {
+      "type": "source_ready",
+      "status": "Local public research report",
+      "destination": "/app/crawl_dir/raw/research/ey-limra-workforce-benefits-study-final-2025.pdf",
+      "seq": 2,
+      "at": "2026-11-20T22:28:47.464698+00:00"
+    },
+    {
+      "type": "tool_selected",
+      "tool": "ingest_native_pdf_with_visual_figures",
+      "reason": "Rebuild the designed report's figure pages as semantic HTML and verify them before assembling the candidate.",
+      "seq": 3,
+      "at": "2026-11-20T22:28:47.467153+00:00"
+    },
+    {
+      "type": "screenshot_tools_considered",
+      "tools": [
+        {
+          "id": "pymupdf",
+          "name": "PyMuPDF page rasterizer",
+          "estimated_latency_ms": "50\u2013300",
+          "cost_usd_per_page": 0.0,
+          "strength": "Exact page-only pixels; no browser controls",
+          "available": true
+        },
+        {
+          "id": "playwright_chromium",
+          "name": "Playwright + Google Chrome",
+          "estimated_latency_ms": "1,000\u20134,000",
+          "cost_usd_per_page": 0.0,
+          "strength": "Captures Chrome PDF-viewer behavior",
+          "available": false
+        }
+      ],
+      "requirement": "authoritative page-only evidence",
+      "seq": 4,
+      "at": "2026-11-20T22:28:47.468888+00:00"
+    },
+    {
+      "type": "screenshot_tool_selected",
+      "tool": "pymupdf",
+      "reason": "Selected PyMuPDF because visual review requires exact page-only pixels; Chrome can add viewer margins or controls and has higher startup latency.",
+      "seq": 5,
+      "at": "2026-11-20T22:28:47.469939+00:00"
+    },
+    {
+      "type": "layout_tools_considered",
+      "tools": [
+        {
+          "id": "native_pdf_text_structure",
+          "name": "Native PDF text + structure",
+          "estimated_latency": "local parsing; no generation call",
+          "incremental_cost": "$0 model cost",
+          "strength": "Uses embedded PDF text plus deterministic table extraction",
+          "runs": "Docling native export (scanned_ingestion._native_page_exports); no model",
+          "available": true
+        },
+        {
+          "id": "whole_page_semantic_html",
+          "name": "Whole-page semantic HTML",
+          "estimated_latency": "HTML generation + bounded visual correction loop",
+          "incremental_cost": "vision generation/review/correction calls",
+          "strength": "Preserves complete page composition, charts, tables, and reading order",
+          "runs": "scanned_ingestion.py: generate/review/correct with the selected vision model",
+          "available": true
+        },
+        {
+          "id": "chart_figure_crop_html_correction",
+          "name": "Chart/figure crop HTML correction (figure_segmentation)",
+          "estimated_latency": "bounding boxes + up to 6 correction passes per visual",
+          "incremental_cost": "vision segmentation, generation, review, and correction calls",
+          "strength": "Auditable crop PNGs and per-figure attempts/errors before page assembly",
+          "runs": "figure_segmentation.py: the selected vision model finds figure boxes, writes HTML, reviews and corrects it; fallback when a figure report has no specs",
+          "available": true
+        },
+        {
+          "id": "bill_of_lading_named_cell_ocr",
+          "name": "Bill of Lading named-cell OCR",
+          "estimated_latency": "8 structured OCR calls + deterministic build",
+          "incremental_cost": "8 vision OCR calls; no layout-generation call",
+          "strength": "Literal named-cell records drive deterministic HTML assembly",
+          "program": "/app/PDF_processing/bill_lading/bill_of_lading_html_graph.py",
+          "runs": "bill_of_lading_workflow.py: named-cell OCR with claude-opus-5-5, effort=medium; segment text review with gpt-4.1-mini",
+          "available": false
+        },
+        {
+          "id": "authored_figure_spec_html",
+          "name": "Authored figure specs (no model)",
+          "estimated_latency": "local render + native-text verification",
+          "incremental_cost": "$0 model cost",
+          "strength": "Spec values/labels checked against PDF text; deterministic semantic HTML",
+          "runs": "figure_specs.py: annotations/<doc>/figure-specs/page-NNN.json; no model",
+          "available": true
+        }
+      ],
+      "observed_layout": "hybrid_figure_report",
+      "seq": 6,
+      "at": "2026-11-20T22:28:47.470969+00:00"
+    },
+    {
+      "type": "layout_tool_selected",
+      "tool": "authored_figure_spec_html",
+      "reason": "Authored figure specs exist for 21 pages (figure-specs). Verify every printed value and label against native PDF text inside each figure box and render semantic HTML without a model; pages without specs use native PDF text.",
+      "seq": 7,
+      "at": "2026-11-20T22:28:47.471985+00:00"
+    },
+    {
+      "type": "visual_pages_selected",
+      "pages": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "count": 21,
+      "method": "pages with authored figure specs",
+      "seq": 8,
+      "at": "2026-11-20T22:28:47.472812+00:00"
+    },
+    {
+      "type": "split_complete",
+      "page_count": 29,
+      "image_only_pages": [],
+      "visual_reconstruction_pages": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "split_cache_hit": false,
+      "split_cache_key": "0bca64bef794a9d30e3b030755bfbe97873d391fc52728ae1baaeeb77646526d",
+      "run": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257",
+      "seq": 9,
+      "at": "2026-11-20T22:28:47.760409+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 1,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-001/final.html",
+      "html_chars": 4040,
+      "cost_usd": 0.0,
+      "seq": 10,
+      "at": "2026-11-20T22:30:26.839877+00:00"
+    },
+    {
+      "type": "native_page_ready",
+      "page": 1,
+      "mode": "native",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-001/source.pdf",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-001/final.html",
+      "html_chars": 4040,
+      "tool": "native_pdf_text_structure",
+      "tool_id": "native_pdf_text_structure",
+      "seq": 11,
+      "at": "2026-11-20T22:30:26.841766+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 2,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-002/final.html",
+      "html_chars": 6977,
+      "cost_usd": 0.0,
+      "seq": 12,
+      "at": "2026-11-20T22:30:27.784164+00:00"
+    },
+    {
+      "type": "native_page_ready",
+      "page": 2,
+      "mode": "native",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-002/source.pdf",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-002/final.html",
+      "html_chars": 6977,
+      "tool": "native_pdf_text_structure",
+      "tool_id": "native_pdf_text_structure",
+      "seq": 13,
+      "at": "2026-11-20T22:30:27.786439+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 3,
+      "tool": "pymupdf",
+      "latency_ms": 109.2,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/source.png",
+      "seq": 14,
+      "at": "2026-11-20T22:30:27.900695+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 3,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-003.json",
+      "region_count": 1,
+      "latency_ms": 152.3,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 15,
+      "at": "2026-11-20T22:30:28.054777+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 3,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 16,
+      "at": "2026-11-20T22:30:28.055807+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 3,
+      "figure": 1,
+      "title": "THIS YEAR'S KEY FINDINGS:",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 17,
+      "at": "2026-11-20T22:30:28.500188+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 3,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/segments/batch.json",
+      "seq": 18,
+      "at": "2026-11-20T22:30:28.502558+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 3,
+      "html_chars": 8932,
+      "seq": 19,
+      "at": "2026-11-20T22:30:28.517858+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 3,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 20,
+      "at": "2026-11-20T22:30:28.519730+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 3,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/iteration-00.png",
+      "latency_ms": 385.6,
+      "cost_usd": 0.0,
+      "seq": 21,
+      "at": "2026-11-20T22:30:28.906568+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 3,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-003/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-003/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/iteration-00.png",
+      "seq": 22,
+      "at": "2026-11-20T22:30:28.908302+00:00"
+    },
+    {
+      "type": "pause",
+      "seconds": 5.0,
+      "reason": "Inspect the initial extraction before correction.",
+      "seq": 23,
+      "at": "2026-11-20T22:30:28.909622+00:00"
+    },
+    {
+      "type": "review",
+      "page": 3,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 24,
+      "at": "2026-11-20T22:30:33.917722+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 3,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-003/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-003/final.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-003/iteration-00.png",
+      "markdown_chars": 3641,
+      "iterations": 1,
+      "seq": 25,
+      "at": "2026-11-20T22:30:33.997955+00:00"
+    },
+    {
+      "type": "pause",
+      "seconds": 5.0,
+      "reason": "Inspect the corrected extraction before final assembly.",
+      "seq": 26,
+      "at": "2026-11-20T22:30:33.999102+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 4,
+      "tool": "pymupdf",
+      "latency_ms": 133.4,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/source.png",
+      "seq": 27,
+      "at": "2026-11-20T22:30:39.143368+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 4,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-004.json",
+      "region_count": 1,
+      "latency_ms": 278.5,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 28,
+      "at": "2026-11-20T22:30:39.423560+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 4,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 29,
+      "at": "2026-11-20T22:30:39.425765+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 4,
+      "figure": 1,
+      "title": "Figure 1 Companies plan to offer more benefits in five years.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 30,
+      "at": "2026-11-20T22:30:39.824493+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 4,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/segments/batch.json",
+      "seq": 31,
+      "at": "2026-11-20T22:30:39.827622+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 4,
+      "html_chars": 9526,
+      "seq": 32,
+      "at": "2026-11-20T22:30:39.840765+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 4,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 33,
+      "at": "2026-11-20T22:30:39.842566+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 4,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/iteration-00.png",
+      "latency_ms": 399.8,
+      "cost_usd": 0.0,
+      "seq": 34,
+      "at": "2026-11-20T22:30:40.243325+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 4,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-004/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-004/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/iteration-00.png",
+      "seq": 35,
+      "at": "2026-11-20T22:30:40.245139+00:00"
+    },
+    {
+      "type": "review",
+      "page": 4,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 36,
+      "at": "2026-11-20T22:30:40.246945+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 4,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-004/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-004/final.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-004/iteration-00.png",
+      "markdown_chars": 2381,
+      "iterations": 1,
+      "seq": 37,
+      "at": "2026-11-20T22:30:40.253347+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 5,
+      "tool": "pymupdf",
+      "latency_ms": 87.3,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/source.png",
+      "seq": 38,
+      "at": "2026-11-20T22:30:40.342861+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 5,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-005.json",
+      "region_count": 2,
+      "latency_ms": 144.1,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 39,
+      "at": "2026-11-20T22:30:40.488504+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 5,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 40,
+      "at": "2026-11-20T22:30:40.489860+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 5,
+      "figure": 1,
+      "title": "Figure 2 Worker participation in the gig economy is trending downward.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 41,
+      "at": "2026-11-20T22:30:40.835987+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 5,
+      "figure": 2,
+      "title": "Figure 3 Employers expect to use more freelance workers in the future.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 42,
+      "at": "2026-11-20T22:30:41.203873+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 5,
+      "status": "passed",
+      "figure_count": 2,
+      "iterations": 2,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/segments/batch.json",
+      "seq": 43,
+      "at": "2026-11-20T22:30:41.206024+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 5,
+      "html_chars": 11946,
+      "seq": 44,
+      "at": "2026-11-20T22:30:41.217377+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 5,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 45,
+      "at": "2026-11-20T22:30:41.219305+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 5,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/iteration-00.png",
+      "latency_ms": 412.2,
+      "cost_usd": 0.0,
+      "seq": 46,
+      "at": "2026-11-20T22:30:41.632268+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 5,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-005/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-005/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/iteration-00.png",
+      "seq": 47,
+      "at": "2026-11-20T22:30:41.633887+00:00"
+    },
+    {
+      "type": "review",
+      "page": 5,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 48,
+      "at": "2026-11-20T22:30:41.636149+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 5,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-005/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-005/final.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-005/iteration-00.png",
+      "markdown_chars": 3521,
+      "iterations": 1,
+      "seq": 49,
+      "at": "2026-11-20T22:30:41.643217+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 6,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-006/final.html",
+      "html_chars": 5839,
+      "cost_usd": 0.0,
+      "seq": 50,
+      "at": "2026-11-20T22:30:42.519753+00:00"
+    },
+    {
+      "type": "native_page_ready",
+      "page": 6,
+      "mode": "native",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-006/source.pdf",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-006/final.html",
+      "html_chars": 5839,
+      "tool": "native_pdf_text_structure",
+      "tool_id": "native_pdf_text_structure",
+      "seq": 51,
+      "at": "2026-11-20T22:30:42.521014+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 7,
+      "tool": "pymupdf",
+      "latency_ms": 297.2,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/source.png",
+      "seq": 52,
+      "at": "2026-11-20T22:30:42.820365+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 7,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-007.json",
+      "region_count": 1,
+      "latency_ms": 560.5,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 53,
+      "at": "2026-11-20T22:30:43.382114+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 7,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 54,
+      "at": "2026-11-20T22:30:43.385257+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 7,
+      "figure": 1,
+      "title": "Share of the U.S. labor force, by generation",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 55,
+      "at": "2026-11-20T22:30:43.795374+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 7,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/segments/batch.json",
+      "seq": 56,
+      "at": "2026-11-20T22:30:43.797938+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 7,
+      "html_chars": 7223,
+      "seq": 57,
+      "at": "2026-11-20T22:30:43.809177+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 7,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 58,
+      "at": "2026-11-20T22:30:43.811962+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 7,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/iteration-00.png",
+      "latency_ms": 464.1,
+      "cost_usd": 0.0,
+      "seq": 59,
+      "at": "2026-11-20T22:30:44.277807+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 7,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-007/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-007/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/iteration-00.png",
+      "seq": 60,
+      "at": "2026-11-20T22:30:44.279678+00:00"
+    },
+    {
+      "type": "review",
+      "page": 7,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 61,
+      "at": "2026-11-20T22:30:44.281914+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 7,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-007/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-007/final.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-007/iteration-00.png",
+      "markdown_chars": 1992,
+      "iterations": 1,
+      "seq": 62,
+      "at": "2026-11-20T22:30:44.287878+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 8,
+      "tool": "pymupdf",
+      "latency_ms": 216.0,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/source.png",
+      "seq": 63,
+      "at": "2026-11-20T22:30:44.507037+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 8,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-008.json",
+      "region_count": 1,
+      "latency_ms": 411.4,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 64,
+      "at": "2026-11-20T22:30:44.920246+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 8,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 65,
+      "at": "2026-11-20T22:30:44.921552+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 8,
+      "figure": 1,
+      "title": "Figure 4 Employers see a need for total wellbeing.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 66,
+      "at": "2026-11-20T22:30:45.359032+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 8,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/segments/batch.json",
+      "seq": 67,
+      "at": "2026-11-20T22:30:45.361814+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 8,
+      "html_chars": 14291,
+      "seq": 68,
+      "at": "2026-11-20T22:30:45.373168+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 8,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 69,
+      "at": "2026-11-20T22:30:45.375328+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 8,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/iteration-00.png",
+      "latency_ms": 425.1,
+      "cost_usd": 0.0,
+      "seq": 70,
+      "at": "2026-11-20T22:30:45.801568+00:00"
+    },
+    {
+      "type": "before_ready",
+      "page": 8,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-008/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-008/iteration-00.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/iteration-00.png",
+      "seq": 71,
+      "at": "2026-11-20T22:30:45.803449+00:00"
+    },
+    {
+      "type": "review",
+      "page": 8,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 72,
+      "at": "2026-11-20T22:30:45.805242+00:00"
+    },
+    {
+      "type": "after_ready",
+      "page": 8,
+      "mode": "vision",
+      "tool_id": "authored_figure_spec_html",
+      "source_pdf": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-008/source.pdf",
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/source.png",
+      "html": "/saved/artifacts/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/page-008/final.html",
+      "html_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-008/iteration-00.png",
+      "markdown_chars": 2909,
+      "iterations": 1,
+      "seq": 73,
+      "at": "2026-11-20T22:30:45.814356+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 9,
+      "tool": "pymupdf",
+      "latency_ms": 99.5,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/source.png",
+      "seq": 74,
+      "at": "2026-11-20T22:30:45.916699+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 9,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-009.json",
+      "region_count": 1,
+      "latency_ms": 168.3,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 75,
+      "at": "2026-11-20T22:30:46.086671+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 9,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 76,
+      "at": "2026-11-20T22:30:46.087874+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 9,
+      "figure": 1,
+      "title": "Figure 5 Employees value a range of benefit offerings.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 77,
+      "at": "2026-11-20T22:30:46.503355+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 9,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/segments/batch.json",
+      "seq": 78,
+      "at": "2026-11-20T22:30:46.505852+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 9,
+      "html_chars": 16161,
+      "seq": 79,
+      "at": "2026-11-20T22:30:46.519453+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 9,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 80,
+      "at": "2026-11-20T22:30:46.521327+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 9,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-009/iteration-00.png",
+      "latency_ms": 449.6,
+      "cost_usd": 0.0,
+      "seq": 81,
+      "at": "2026-11-20T22:30:46.971801+00:00"
+    },
+    {
+      "type": "review",
+      "page": 9,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 83,
+      "at": "2026-11-20T22:30:46.975685+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 10,
+      "tool": "pymupdf",
+      "latency_ms": 172.0,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/source.png",
+      "seq": 85,
+      "at": "2026-11-20T22:30:47.159195+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 10,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-010.json",
+      "region_count": 1,
+      "latency_ms": 372.1,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 86,
+      "at": "2026-11-20T22:30:47.532771+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 10,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 87,
+      "at": "2026-11-20T22:30:47.534254+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 10,
+      "figure": 1,
+      "title": "Figure 6 Employee interest in benefits varies across generations.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [
+        "Acknowledged text-layer difference for 'Millennials': PDF text layer splits the header into 'Millennial' and a separately placed 's'.",
+        "Acknowledged text-layer difference for 'Telemedicine benefits': PDF text layer splits the row label into 'Telemedicine benefit' and a separately placed 's'."
+      ],
+      "seq": 88,
+      "at": "2026-11-20T22:30:47.942887+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 10,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/segments/batch.json",
+      "seq": 89,
+      "at": "2026-11-20T22:30:47.946085+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 10,
+      "html_chars": 11166,
+      "seq": 90,
+      "at": "2026-11-20T22:30:47.960462+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 10,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 91,
+      "at": "2026-11-20T22:30:47.963943+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 10,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-010/iteration-00.png",
+      "latency_ms": 388.4,
+      "cost_usd": 0.0,
+      "seq": 92,
+      "at": "2026-11-20T22:30:48.353334+00:00"
+    },
+    {
+      "type": "review",
+      "page": 10,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 94,
+      "at": "2026-11-20T22:30:48.358068+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 11,
+      "tool": "pymupdf",
+      "latency_ms": 199.0,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/source.png",
+      "seq": 96,
+      "at": "2026-11-20T22:30:48.568183+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 11,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-011.json",
+      "region_count": 1,
+      "latency_ms": 411.3,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 97,
+      "at": "2026-11-20T22:30:48.980838+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 11,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 98,
+      "at": "2026-11-20T22:30:48.981974+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 11,
+      "figure": 1,
+      "title": "The LIMRA-EY Wheel of Wellness",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [
+        "Content read visually from a raster image; native PDF has no text for it."
+      ],
+      "seq": 99,
+      "at": "2026-11-20T22:30:49.343692+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 11,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/segments/batch.json",
+      "seq": 100,
+      "at": "2026-11-20T22:30:49.353657+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 11,
+      "html_chars": 8186,
+      "seq": 101,
+      "at": "2026-11-20T22:30:49.372669+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 11,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 102,
+      "at": "2026-11-20T22:30:49.374550+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 11,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-011/iteration-00.png",
+      "latency_ms": 359.8,
+      "cost_usd": 0.0,
+      "seq": 103,
+      "at": "2026-11-20T22:30:49.736024+00:00"
+    },
+    {
+      "type": "review",
+      "page": 11,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 105,
+      "at": "2026-11-20T22:30:49.740815+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 12,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-012/final.html",
+      "html_chars": 4675,
+      "cost_usd": 0.0,
+      "seq": 107,
+      "at": "2026-11-20T22:30:50.804870+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 13,
+      "tool": "pymupdf",
+      "latency_ms": 213.1,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/source.png",
+      "seq": 109,
+      "at": "2026-11-20T22:30:51.022373+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 13,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-013.json",
+      "region_count": 1,
+      "latency_ms": 616.2,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 110,
+      "at": "2026-11-20T22:30:51.640244+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 13,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 111,
+      "at": "2026-11-20T22:30:51.641864+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 13,
+      "figure": 1,
+      "title": "Figure 7 Employers are seeking a wide array of data as input into their decision-making.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 112,
+      "at": "2026-11-20T22:30:52.008711+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 13,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/segments/batch.json",
+      "seq": 113,
+      "at": "2026-11-20T22:30:52.011584+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 13,
+      "html_chars": 7357,
+      "seq": 114,
+      "at": "2026-11-20T22:30:52.024501+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 13,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 115,
+      "at": "2026-11-20T22:30:52.026684+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 13,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-013/iteration-00.png",
+      "latency_ms": 352.7,
+      "cost_usd": 0.0,
+      "seq": 116,
+      "at": "2026-11-20T22:30:52.380431+00:00"
+    },
+    {
+      "type": "review",
+      "page": 13,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 118,
+      "at": "2026-11-20T22:30:52.383651+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 14,
+      "tool": "pymupdf",
+      "latency_ms": 73.0,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/source.png",
+      "seq": 120,
+      "at": "2026-11-20T22:30:52.462647+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 14,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-014.json",
+      "region_count": 2,
+      "latency_ms": 170.8,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 121,
+      "at": "2026-11-20T22:30:52.635285+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 14,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 122,
+      "at": "2026-11-20T22:30:52.636898+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 14,
+      "figure": 1,
+      "title": "Figure 8 Employers choose brokers based on quality service, enhanced strategies and access to benefits.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 123,
+      "at": "2026-11-20T22:30:53.029950+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 14,
+      "figure": 2,
+      "title": "Figure 9 Employer opinions are mixed about primary responsibility for education and awareness that employees need to make confident enrollment decisions.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 124,
+      "at": "2026-11-20T22:30:53.386575+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 14,
+      "status": "passed",
+      "figure_count": 2,
+      "iterations": 2,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/segments/batch.json",
+      "seq": 125,
+      "at": "2026-11-20T22:30:53.388767+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 14,
+      "html_chars": 13659,
+      "seq": 126,
+      "at": "2026-11-20T22:30:53.401319+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 14,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 127,
+      "at": "2026-11-20T22:30:53.402931+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 14,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-014/iteration-00.png",
+      "latency_ms": 409.7,
+      "cost_usd": 0.0,
+      "seq": 128,
+      "at": "2026-11-20T22:30:53.813548+00:00"
+    },
+    {
+      "type": "review",
+      "page": 14,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 130,
+      "at": "2026-11-20T22:30:53.819068+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 15,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-015/final.html",
+      "html_chars": 8300,
+      "cost_usd": 0.0,
+      "seq": 132,
+      "at": "2026-11-20T22:30:54.695271+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 16,
+      "tool": "pymupdf",
+      "latency_ms": 261.7,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/source.png",
+      "seq": 134,
+      "at": "2026-11-20T22:30:54.965833+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 16,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-016.json",
+      "region_count": 1,
+      "latency_ms": 766.9,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 135,
+      "at": "2026-11-20T22:30:55.742783+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 16,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 136,
+      "at": "2026-11-20T22:30:55.744266+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 16,
+      "figure": 1,
+      "title": "Both employees and employers indicate strong interest in paid family or medical leave.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 137,
+      "at": "2026-11-20T22:30:56.101885+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 16,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/segments/batch.json",
+      "seq": 138,
+      "at": "2026-11-20T22:30:56.104745+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 16,
+      "html_chars": 6917,
+      "seq": 139,
+      "at": "2026-11-20T22:30:56.116316+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 16,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 140,
+      "at": "2026-11-20T22:30:56.118247+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 16,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-016/iteration-00.png",
+      "latency_ms": 361.5,
+      "cost_usd": 0.0,
+      "seq": 141,
+      "at": "2026-11-20T22:30:56.480658+00:00"
+    },
+    {
+      "type": "review",
+      "page": 16,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 143,
+      "at": "2026-11-20T22:30:56.483987+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 17,
+      "tool": "pymupdf",
+      "latency_ms": 81.3,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/source.png",
+      "seq": 145,
+      "at": "2026-11-20T22:30:56.571989+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 17,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-017.json",
+      "region_count": 1,
+      "latency_ms": 124.3,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 146,
+      "at": "2026-11-20T22:30:56.697488+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 17,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 147,
+      "at": "2026-11-20T22:30:56.698677+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 17,
+      "figure": 1,
+      "title": "Figure 10 The number and types of leave benefits are expanding.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 148,
+      "at": "2026-11-20T22:30:57.065449+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 17,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/segments/batch.json",
+      "seq": 149,
+      "at": "2026-11-20T22:30:57.068281+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 17,
+      "html_chars": 14267,
+      "seq": 150,
+      "at": "2026-11-20T22:30:57.081350+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 17,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 151,
+      "at": "2026-11-20T22:30:57.083519+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 17,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-017/iteration-00.png",
+      "latency_ms": 411.4,
+      "cost_usd": 0.0,
+      "seq": 152,
+      "at": "2026-11-20T22:30:57.496110+00:00"
+    },
+    {
+      "type": "review",
+      "page": 17,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 154,
+      "at": "2026-11-20T22:30:57.500120+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 18,
+      "tool": "pymupdf",
+      "latency_ms": 134.0,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/source.png",
+      "seq": 156,
+      "at": "2026-11-20T22:30:57.644184+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 18,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-018.json",
+      "region_count": 1,
+      "latency_ms": 188.8,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 157,
+      "at": "2026-11-20T22:30:57.834461+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 18,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 158,
+      "at": "2026-11-20T22:30:57.835992+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 18,
+      "figure": 1,
+      "title": "Figure 11 In choosing carriers, employers value integrated absence management experiences more than affordability.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [
+        "Content read visually from a raster image; native PDF has no text for it."
+      ],
+      "seq": 159,
+      "at": "2026-11-20T22:30:58.207410+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 18,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/segments/batch.json",
+      "seq": 160,
+      "at": "2026-11-20T22:30:58.209698+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 18,
+      "html_chars": 9901,
+      "seq": 161,
+      "at": "2026-11-20T22:30:58.258362+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 18,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 162,
+      "at": "2026-11-20T22:30:58.260299+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 18,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-018/iteration-00.png",
+      "latency_ms": 424.7,
+      "cost_usd": 0.0,
+      "seq": 163,
+      "at": "2026-11-20T22:30:58.686019+00:00"
+    },
+    {
+      "type": "review",
+      "page": 18,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 165,
+      "at": "2026-11-20T22:30:58.689331+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 19,
+      "tool": "pymupdf",
+      "latency_ms": 222.4,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/source.png",
+      "seq": 167,
+      "at": "2026-11-20T22:30:58.920215+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 19,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-019.json",
+      "region_count": 1,
+      "latency_ms": 428.4,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 168,
+      "at": "2026-11-20T22:30:59.350112+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 19,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 169,
+      "at": "2026-11-20T22:30:59.352561+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 19,
+      "figure": 1,
+      "title": "Figure 12 Plans to outsource span the full spectrum of absence offerings.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 170,
+      "at": "2026-11-20T22:30:59.776245+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 19,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/segments/batch.json",
+      "seq": 171,
+      "at": "2026-11-20T22:30:59.780481+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 19,
+      "html_chars": 14936,
+      "seq": 172,
+      "at": "2026-11-20T22:30:59.796368+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 19,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 173,
+      "at": "2026-11-20T22:30:59.798505+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 19,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-019/iteration-00.png",
+      "latency_ms": 420.2,
+      "cost_usd": 0.0,
+      "seq": 174,
+      "at": "2026-11-20T22:31:00.219764+00:00"
+    },
+    {
+      "type": "review",
+      "page": 19,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 176,
+      "at": "2026-11-20T22:31:00.223777+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 20,
+      "tool": "pymupdf",
+      "latency_ms": 372.6,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/source.png",
+      "seq": 178,
+      "at": "2026-11-20T22:31:00.607514+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 20,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-020.json",
+      "region_count": 1,
+      "latency_ms": 946.9,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 179,
+      "at": "2026-11-20T22:31:01.556370+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 20,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 180,
+      "at": "2026-11-20T22:31:01.557934+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 20,
+      "figure": 1,
+      "title": "What matters to employers when selecting an outsourcing provider",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 181,
+      "at": "2026-11-20T22:31:01.935333+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 20,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/segments/batch.json",
+      "seq": 182,
+      "at": "2026-11-20T22:31:01.938937+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 20,
+      "html_chars": 6449,
+      "seq": 183,
+      "at": "2026-11-20T22:31:01.952677+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 20,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 184,
+      "at": "2026-11-20T22:31:01.955576+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 20,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-020/iteration-00.png",
+      "latency_ms": 374.3,
+      "cost_usd": 0.0,
+      "seq": 185,
+      "at": "2026-11-20T22:31:02.331244+00:00"
+    },
+    {
+      "type": "review",
+      "page": 20,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 187,
+      "at": "2026-11-20T22:31:02.335948+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 21,
+      "tool": "pymupdf",
+      "latency_ms": 150.5,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/source.png",
+      "seq": 189,
+      "at": "2026-11-20T22:31:02.494337+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 21,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-021.json",
+      "region_count": 2,
+      "latency_ms": 296.6,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 190,
+      "at": "2026-11-20T22:31:02.792719+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 21,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 191,
+      "at": "2026-11-20T22:31:02.793868+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 21,
+      "figure": 1,
+      "title": "Figure 13 Digital experiences are important, and most stakeholders are delivering a quality experience.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 192,
+      "at": "2026-11-20T22:31:03.170487+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 21,
+      "figure": 2,
+      "title": "Figure 14 Digital experiences are important, and most stakeholders are delivering a quality experience.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 193,
+      "at": "2026-11-20T22:31:03.525992+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 21,
+      "status": "passed",
+      "figure_count": 2,
+      "iterations": 2,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/segments/batch.json",
+      "seq": 194,
+      "at": "2026-11-20T22:31:03.529084+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 21,
+      "html_chars": 9948,
+      "seq": 195,
+      "at": "2026-11-20T22:31:03.540510+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 21,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 196,
+      "at": "2026-11-20T22:31:03.544025+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 21,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-021/iteration-00.png",
+      "latency_ms": 389.8,
+      "cost_usd": 0.0,
+      "seq": 197,
+      "at": "2026-11-20T22:31:03.935021+00:00"
+    },
+    {
+      "type": "review",
+      "page": 21,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 199,
+      "at": "2026-11-20T22:31:03.938331+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 22,
+      "tool": "pymupdf",
+      "latency_ms": 72.7,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/source.png",
+      "seq": 201,
+      "at": "2026-11-20T22:31:04.019344+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 22,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-022.json",
+      "region_count": 2,
+      "latency_ms": 135.8,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 202,
+      "at": "2026-11-20T22:31:04.156401+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 22,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 203,
+      "at": "2026-11-20T22:31:04.157919+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 22,
+      "figure": 1,
+      "title": "Figure 15 Employees want claims and enrollment processes to be further digitized.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 204,
+      "at": "2026-11-20T22:31:04.558964+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 22,
+      "figure": 2,
+      "title": "Figure 16 Third-party vendors are best positioned to provide benefits technology.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 205,
+      "at": "2026-11-20T22:31:04.925412+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 22,
+      "status": "passed",
+      "figure_count": 2,
+      "iterations": 2,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/segments/batch.json",
+      "seq": 206,
+      "at": "2026-11-20T22:31:04.928081+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 22,
+      "html_chars": 13416,
+      "seq": 207,
+      "at": "2026-11-20T22:31:04.941046+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 22,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 208,
+      "at": "2026-11-20T22:31:04.943094+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 22,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-022/iteration-00.png",
+      "latency_ms": 395.4,
+      "cost_usd": 0.0,
+      "seq": 209,
+      "at": "2026-11-20T22:31:05.339699+00:00"
+    },
+    {
+      "type": "review",
+      "page": 22,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 211,
+      "at": "2026-11-20T22:31:05.343567+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 23,
+      "tool": "pymupdf",
+      "latency_ms": 139.0,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/source.png",
+      "seq": 213,
+      "at": "2026-11-20T22:31:05.493604+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 23,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-023.json",
+      "region_count": 1,
+      "latency_ms": 335.9,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 214,
+      "at": "2026-11-20T22:31:05.830901+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 23,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 215,
+      "at": "2026-11-20T22:31:05.832440+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 23,
+      "figure": 1,
+      "title": "Figure 17 Employers prefer carriers that effectively integrate over low-cost products.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 216,
+      "at": "2026-11-20T22:31:06.205838+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 23,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/segments/batch.json",
+      "seq": 217,
+      "at": "2026-11-20T22:31:06.208499+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 23,
+      "html_chars": 9896,
+      "seq": 218,
+      "at": "2026-11-20T22:31:06.220206+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 23,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 219,
+      "at": "2026-11-20T22:31:06.222370+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 23,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-023/iteration-00.png",
+      "latency_ms": 366.1,
+      "cost_usd": 0.0,
+      "seq": 220,
+      "at": "2026-11-20T22:31:06.589579+00:00"
+    },
+    {
+      "type": "review",
+      "page": 23,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 222,
+      "at": "2026-11-20T22:31:06.593206+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 24,
+      "tool": "pymupdf",
+      "latency_ms": 91.2,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/source.png",
+      "seq": 224,
+      "at": "2026-11-20T22:31:06.694987+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 24,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-024.json",
+      "region_count": 1,
+      "latency_ms": 168.6,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 225,
+      "at": "2026-11-20T22:31:06.865362+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 24,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 226,
+      "at": "2026-11-20T22:31:06.866601+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 24,
+      "figure": 1,
+      "title": "Figure 18 Digital misalignment is most prevalent in claims, quote and implementation processes.",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [
+        "36 unlabeled values estimated by vector geometry: segment rectangle width / full bar width in the PDF drawing, rounded."
+      ],
+      "seq": 227,
+      "at": "2026-11-20T22:31:07.297717+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 24,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/segments/batch.json",
+      "seq": 228,
+      "at": "2026-11-20T22:31:07.300747+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 24,
+      "html_chars": 22841,
+      "seq": 229,
+      "at": "2026-11-20T22:31:07.314331+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 24,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 230,
+      "at": "2026-11-20T22:31:07.316273+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 24,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-024/iteration-00.png",
+      "latency_ms": 430.8,
+      "cost_usd": 0.0,
+      "seq": 231,
+      "at": "2026-11-20T22:31:07.748212+00:00"
+    },
+    {
+      "type": "review",
+      "page": 24,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 233,
+      "at": "2026-11-20T22:31:07.754194+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 25,
+      "tool": "pymupdf",
+      "latency_ms": 238.3,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/source.png",
+      "seq": 235,
+      "at": "2026-11-20T22:31:08.005676+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 25,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-025.json",
+      "region_count": 3,
+      "latency_ms": 704.9,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 236,
+      "at": "2026-11-20T22:31:08.712619+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 25,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 237,
+      "at": "2026-11-20T22:31:08.713839+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 25,
+      "figure": 1,
+      "title": "Brokers on the possibilities of AI",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 238,
+      "at": "2026-11-20T22:31:09.065488+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 25,
+      "figure": 2,
+      "title": "Based on a recent EY-Parthenon workforce benefits GenAI survey",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 239,
+      "at": "2026-11-20T22:31:09.440191+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 25,
+      "figure": 3,
+      "title": "Majority of brokers believe AI will drive disruption, but in targeted areas",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 240,
+      "at": "2026-11-20T22:31:09.872304+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 25,
+      "status": "passed",
+      "figure_count": 3,
+      "iterations": 3,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/segments/batch.json",
+      "seq": 241,
+      "at": "2026-11-20T22:31:09.875078+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 25,
+      "html_chars": 10674,
+      "seq": 242,
+      "at": "2026-11-20T22:31:09.887894+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 25,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 243,
+      "at": "2026-11-20T22:31:09.889889+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 25,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-025/iteration-00.png",
+      "latency_ms": 404.2,
+      "cost_usd": 0.0,
+      "seq": 244,
+      "at": "2026-11-20T22:31:10.295160+00:00"
+    },
+    {
+      "type": "review",
+      "page": 25,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 246,
+      "at": "2026-11-20T22:31:10.299110+00:00"
+    },
+    {
+      "type": "screenshot_rendered",
+      "page": 26,
+      "tool": "pymupdf",
+      "latency_ms": 132.1,
+      "cost_usd": 0.0,
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/source.png",
+      "seq": 248,
+      "at": "2026-11-20T22:31:10.440079+00:00"
+    },
+    {
+      "type": "page_segmented",
+      "page": 26,
+      "tool": "authored_figure_spec_html",
+      "page_type": "chart_figure_regions",
+      "reason": "Regions declared by authored figure spec page-026.json",
+      "region_count": 1,
+      "latency_ms": 255.5,
+      "regions_json": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/segments/regions.json",
+      "overlay": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/segments/figures-overlay.png",
+      "workflow_program": null,
+      "seq": 249,
+      "at": "2026-11-20T22:31:10.697070+00:00"
+    },
+    {
+      "type": "initial_generation_started",
+      "page": 26,
+      "source_png": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/source.png",
+      "model": "authored_figure_spec_html",
+      "strategy": "region_crops",
+      "seq": 250,
+      "at": "2026-11-20T22:31:10.698637+00:00"
+    },
+    {
+      "type": "figure_segment_review",
+      "page": 26,
+      "figure": 1,
+      "title": "The many potential uses of AI in workforce benefits",
+      "iteration": 1,
+      "verdict": "match",
+      "errors": [],
+      "warnings": [],
+      "seq": 251,
+      "at": "2026-11-20T22:31:11.062066+00:00"
+    },
+    {
+      "type": "figure_segments_complete",
+      "page": 26,
+      "status": "passed",
+      "figure_count": 1,
+      "iterations": 1,
+      "batch": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/segments/batch.json",
+      "seq": 252,
+      "at": "2026-11-20T22:31:11.065308+00:00"
+    },
+    {
+      "type": "initial_generation_complete",
+      "page": 26,
+      "html_chars": 6697,
+      "seq": 253,
+      "at": "2026-11-20T22:31:11.076119+00:00"
+    },
+    {
+      "type": "html_render_started",
+      "page": 26,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/iteration-00.png",
+      "cost_usd": 0.0,
+      "seq": 254,
+      "at": "2026-11-20T22:31:11.078291+00:00"
+    },
+    {
+      "type": "html_rendered",
+      "page": 26,
+      "iteration": 0,
+      "tool": "render_html_with_playwright",
+      "browser": "Playwright Chromium",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/iteration-00.html",
+      "output": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-026/iteration-00.png",
+      "latency_ms": 354.9,
+      "cost_usd": 0.0,
+      "seq": 255,
+      "at": "2026-11-20T22:31:11.434435+00:00"
+    },
+    {
+      "type": "review",
+      "page": 26,
+      "iteration": 0,
+      "verdict": "match",
+      "errors": [],
+      "seq": 257,
+      "at": "2026-11-20T22:31:11.438754+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 27,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-027/final.html",
+      "html_chars": 5812,
+      "cost_usd": 0.0,
+      "seq": 259,
+      "at": "2026-11-20T22:31:12.390702+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 28,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-028/final.html",
+      "html_chars": 4791,
+      "cost_usd": 0.0,
+      "seq": 261,
+      "at": "2026-11-20T22:31:13.264786+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 29,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/pages/page-029/final.html",
+      "html_chars": 6370,
+      "cost_usd": 0.0,
+      "seq": 263,
+      "at": "2026-11-20T22:31:14.129775+00:00"
+    },
+    {
+      "type": "ingestion_complete",
+      "run": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257",
+      "qc_report": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257/qc-report.json",
+      "seq": 265,
+      "at": "2026-11-20T22:31:21.758691+00:00"
+    },
+    {
+      "type": "agent_finished",
+      "run": "/app/crawl_dir/runs/research/ey-limra-workforce-benefits-study-final-2025/agent-demo-20261120T222614Z-ebf257",
+      "qc": {
+        "status": "needs_visual_review",
+        "source_sha256": "0bca64bef794a9d30e3b030755bfbe97873d391fc52728ae1baaeeb77646526d",
+        "page_count": 29,
+        "chunk_count": 85,
+        "table_count": 18,
+        "structural_errors": [],
+        "structural_warnings": [
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0002",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0008",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0016",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0032",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0042",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0053",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0068",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0070",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0071",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0072",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0073",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0074",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0075",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0077",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0078",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0079",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0080",
+            "issue": "context_too_short"
+          },
+          {
+            "chunk_id": "ey-limra-workforce-benefits-study-final-2025-chunk-0081",
+            "issue": "context_too_short"
+          }
+        ],
+        "visual_verification": {
+          "status": "passed",
+          "required": true,
+          "passed_pages": 21,
+          "total_pages": 21
+        }
+      },
+      "seq": 266,
+      "at": "2026-11-20T22:31:21.762145+00:00"
+    }
+  ]
+}

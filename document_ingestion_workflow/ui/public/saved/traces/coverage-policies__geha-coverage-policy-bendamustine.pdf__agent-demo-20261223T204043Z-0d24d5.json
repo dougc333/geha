@@ -1,0 +1,287 @@
+{
+  "run_id": "agent-demo-20261223T204043Z-0d24d5",
+  "source": "sqlite",
+  "events": [
+    {
+      "type": "agent_started",
+      "document": "coverage-policies/geha-coverage-policy-bendamustine.pdf",
+      "title": "Bendamustine",
+      "provider": "nous",
+      "vision_model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "layout": null,
+      "seq": 1,
+      "at": "2026-12-23T20:40:43.564807+00:00"
+    },
+    {
+      "type": "tool_selected",
+      "tool": "download_public_pdf",
+      "reason": "Acquire the manifest-pinned public source document.",
+      "seq": 2,
+      "at": "2026-12-23T20:40:43.567231+00:00"
+    },
+    {
+      "type": "download_complete",
+      "relative_path": "coverage-policies/geha-coverage-policy-bendamustine.pdf",
+      "url": "https://www.geha.com/~/media93/Project/GEHA/GEHA/documents-files/coverage-policies/geha-coverage-policy-bendamustine.pdf",
+      "status": "already_verified",
+      "bytes": 487761,
+      "sha256": "1f6c02199c2417cf1aa80a55aea1242b012c419a3352bb66e9032dd8964da233",
+      "expected_sha256": "1f6c02199c2417cf1aa80a55aea1242b012c419a3352bb66e9032dd8964da233",
+      "error": null,
+      "demo_only": true,
+      "destination": "/app/crawl_dir/raw/coverage-policies/geha-coverage-policy-bendamustine.pdf",
+      "seq": 3,
+      "at": "2026-12-23T20:40:43.572812+00:00"
+    },
+    {
+      "type": "tool_selected",
+      "tool": "ingest_scanned_pdf",
+      "reason": "Use embedded PDF text and deterministic Docling table extraction; no LLM generation call is required.",
+      "seq": 4,
+      "at": "2026-12-23T20:40:43.574174+00:00"
+    },
+    {
+      "type": "screenshot_tools_considered",
+      "tools": [
+        {
+          "id": "pymupdf",
+          "name": "PyMuPDF page rasterizer",
+          "estimated_latency_ms": "50\u2013300",
+          "cost_usd_per_page": 0.0,
+          "strength": "Exact page-only pixels; no browser controls",
+          "available": true
+        },
+        {
+          "id": "playwright_chromium",
+          "name": "Playwright + Google Chrome",
+          "estimated_latency_ms": "1,000\u20134,000",
+          "cost_usd_per_page": 0.0,
+          "strength": "Captures Chrome PDF-viewer behavior",
+          "available": false
+        }
+      ],
+      "requirement": "authoritative page-only evidence",
+      "seq": 5,
+      "at": "2026-12-23T20:40:43.577557+00:00"
+    },
+    {
+      "type": "screenshot_tool_selected",
+      "tool": "pymupdf",
+      "reason": "Selected PyMuPDF because visual review requires exact page-only pixels; Chrome can add viewer margins or controls and has higher startup latency.",
+      "seq": 6,
+      "at": "2026-12-23T20:40:43.579090+00:00"
+    },
+    {
+      "type": "layout_tools_considered",
+      "tools": [
+        {
+          "id": "native_pdf_text_structure",
+          "name": "Native PDF text + structure",
+          "estimated_latency": "local parsing; no generation call",
+          "incremental_cost": "$0 model cost",
+          "strength": "Uses embedded PDF text plus deterministic table extraction",
+          "runs": "Docling native export (scanned_ingestion._native_page_exports); no model",
+          "available": true
+        },
+        {
+          "id": "whole_page_semantic_html",
+          "name": "Whole-page semantic HTML",
+          "estimated_latency": "HTML generation + bounded visual correction loop",
+          "incremental_cost": "vision generation/review/correction calls",
+          "strength": "Preserves complete page composition, charts, tables, and reading order",
+          "runs": "scanned_ingestion.py: generate/review/correct with the selected vision model",
+          "available": false
+        },
+        {
+          "id": "chart_figure_crop_html_correction",
+          "name": "Chart/figure crop HTML correction (figure_segmentation)",
+          "estimated_latency": "bounding boxes + up to 6 correction passes per visual",
+          "incremental_cost": "vision segmentation, generation, review, and correction calls",
+          "strength": "Auditable crop PNGs and per-figure attempts/errors before page assembly",
+          "runs": "figure_segmentation.py: the selected vision model finds figure boxes, writes HTML, reviews and corrects it; fallback when a figure report has no specs",
+          "available": false
+        },
+        {
+          "id": "bill_of_lading_named_cell_ocr",
+          "name": "Bill of Lading named-cell OCR",
+          "estimated_latency": "8 structured OCR calls + deterministic build",
+          "incremental_cost": "8 vision OCR calls; no layout-generation call",
+          "strength": "Literal named-cell records drive deterministic HTML assembly",
+          "program": "/app/PDF_processing/bill_lading/bill_of_lading_html_graph.py",
+          "runs": "bill_of_lading_workflow.py: named-cell OCR with claude-opus-5-5, effort=medium; segment text review with gpt-4.1-mini",
+          "available": false
+        },
+        {
+          "id": "authored_figure_spec_html",
+          "name": "Authored figure specs (no model)",
+          "estimated_latency": "local render + native-text verification",
+          "incremental_cost": "$0 model cost",
+          "strength": "Spec values/labels checked against PDF text; deterministic semantic HTML",
+          "runs": "figure_specs.py: annotations/<doc>/figure-specs/page-NNN.json; no model",
+          "available": false
+        }
+      ],
+      "observed_layout": "native_text_report",
+      "seq": 7,
+      "at": "2026-12-23T20:40:43.580434+00:00"
+    },
+    {
+      "type": "layout_tool_selected",
+      "tool": "native_pdf_text_structure",
+      "reason": "The PDF contains embedded text on every page. Use local native-text and table extraction without a vision-generation call.",
+      "seq": 8,
+      "at": "2026-12-23T20:40:43.581694+00:00"
+    },
+    {
+      "type": "split_complete",
+      "page_count": 3,
+      "image_only_pages": [],
+      "visual_reconstruction_pages": [],
+      "split_cache_hit": false,
+      "split_cache_key": "1f6c02199c2417cf1aa80a55aea1242b012c419a3352bb66e9032dd8964da233",
+      "run": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5",
+      "run_iteration": 1,
+      "resumed_existing_run": false,
+      "seq": 9,
+      "at": "2026-12-23T20:40:43.642998+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 1,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/pages/page-001/final.html",
+      "html_chars": 6862,
+      "cost_usd": 0.0,
+      "seq": 10,
+      "at": "2026-12-23T20:41:42.929860+00:00"
+    },
+    {
+      "type": "native_page_ready",
+      "page": 1,
+      "mode": "native",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/page-001/source.pdf",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/page-001/final.html",
+      "html_chars": 6862,
+      "tool": "native_pdf_text_structure",
+      "tool_id": "native_pdf_text_structure",
+      "seq": 11,
+      "at": "2026-12-23T20:41:42.931232+00:00"
+    },
+    {
+      "type": "tool_selected",
+      "tool": "sanitize_external_links_to_text",
+      "page": 2,
+      "reason": "Convert 3 external link/resource references to plain text while preserving visible citation content.",
+      "seq": 12,
+      "at": "2026-12-23T20:41:45.917700+00:00"
+    },
+    {
+      "type": "external_resources_sanitized",
+      "page": 2,
+      "stage": "native_pdf_export",
+      "removed_count": 3,
+      "mode": "links_to_plain_text",
+      "report": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/pages/page-002/native-link-sanitization-report.json",
+      "seq": 13,
+      "at": "2026-12-23T20:41:45.919247+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 2,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/pages/page-002/final.html",
+      "html_chars": 7311,
+      "cost_usd": 0.0,
+      "seq": 14,
+      "at": "2026-12-23T20:41:45.920568+00:00"
+    },
+    {
+      "type": "native_page_ready",
+      "page": 2,
+      "mode": "native",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/page-002/source.pdf",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/page-002/final.html",
+      "html_chars": 7311,
+      "tool": "native_pdf_text_structure",
+      "tool_id": "native_pdf_text_structure",
+      "seq": 15,
+      "at": "2026-12-23T20:41:45.921696+00:00"
+    },
+    {
+      "type": "tool_selected",
+      "tool": "sanitize_external_links_to_text",
+      "page": 3,
+      "reason": "Convert 1 external link/resource references to plain text while preserving visible citation content.",
+      "seq": 16,
+      "at": "2026-12-23T20:41:48.733432+00:00"
+    },
+    {
+      "type": "external_resources_sanitized",
+      "page": 3,
+      "stage": "native_pdf_export",
+      "removed_count": 1,
+      "mode": "links_to_plain_text",
+      "report": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/pages/page-003/native-link-sanitization-report.json",
+      "seq": 17,
+      "at": "2026-12-23T20:41:48.735922+00:00"
+    },
+    {
+      "type": "native_page_html_created",
+      "page": 3,
+      "tool": "native_pdf_text_structure",
+      "html": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/pages/page-003/final.html",
+      "html_chars": 5843,
+      "cost_usd": 0.0,
+      "seq": 18,
+      "at": "2026-12-23T20:41:48.737204+00:00"
+    },
+    {
+      "type": "native_page_ready",
+      "page": 3,
+      "mode": "native",
+      "source_pdf": "/saved/artifacts/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/page-003/source.pdf",
+      "html": "/saved/artifacts/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/page-003/final.html",
+      "html_chars": 5843,
+      "tool": "native_pdf_text_structure",
+      "tool_id": "native_pdf_text_structure",
+      "seq": 19,
+      "at": "2026-12-23T20:41:48.738028+00:00"
+    },
+    {
+      "type": "ingestion_complete",
+      "run": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5",
+      "qc_report": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5/qc-report.json",
+      "seq": 20,
+      "at": "2026-12-23T20:41:58.623001+00:00"
+    },
+    {
+      "type": "agent_finished",
+      "run": "/app/crawl_dir/runs/coverage-policies/geha-coverage-policy-bendamustine/agent-demo-20261223T204043Z-0d24d5",
+      "qc": {
+        "status": "needs_visual_review",
+        "automated_status": "passed",
+        "human_review_required": true,
+        "run_iteration": 1,
+        "source_sha256": "1f6c02199c2417cf1aa80a55aea1242b012c419a3352bb66e9032dd8964da233",
+        "page_count": 3,
+        "chunk_count": 9,
+        "table_count": 2,
+        "structural_errors": [],
+        "structural_warnings": [
+          {
+            "chunk_id": "geha-coverage-policy-bendamustine-chunk-0001",
+            "issue": "context_too_short"
+          }
+        ],
+        "visual_verification": {
+          "status": "passed",
+          "required": false,
+          "passed_pages": 0,
+          "total_pages": 0
+        }
+      },
+      "seq": 21,
+      "at": "2026-12-23T20:41:58.624779+00:00"
+    }
+  ]
+}

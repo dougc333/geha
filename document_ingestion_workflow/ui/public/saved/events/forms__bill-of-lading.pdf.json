@@ -1,0 +1,682 @@
+[
+  {
+    "type": "agent_started",
+    "document": "forms/bill-of-lading.pdf",
+    "title": "Bill of lading",
+    "provider": "anthropic",
+    "vision_model": "claude-sonnet-5-5",
+    "layout": "gpt4o_only_8block_ocr.py",
+    "seq": 1,
+    "at": "2026-11-20T18:05:27.944245+00:00"
+  },
+  {
+    "type": "source_ready",
+    "status": "Local synthetic fixture",
+    "destination": "/app/crawl_dir/raw/forms/bill-of-lading.pdf",
+    "seq": 2,
+    "at": "2026-11-20T18:05:27.947132+00:00"
+  },
+  {
+    "type": "tool_selected",
+    "tool": "ingest_scanned_pdf",
+    "reason": "The PDF may contain image-only pages requiring reconstruction.",
+    "seq": 3,
+    "at": "2026-11-20T18:05:27.948458+00:00"
+  },
+  {
+    "type": "screenshot_tools_considered",
+    "tools": [
+      {
+        "id": "pymupdf",
+        "name": "PyMuPDF page rasterizer",
+        "estimated_latency_ms": "50\u2013300",
+        "cost_usd_per_page": 0.0,
+        "strength": "Exact page-only pixels; no browser controls",
+        "available": true
+      },
+      {
+        "id": "playwright_chromium",
+        "name": "Playwright + Google Chrome",
+        "estimated_latency_ms": "1,000\u20134,000",
+        "cost_usd_per_page": 0.0,
+        "strength": "Captures Chrome PDF-viewer behavior",
+        "available": false
+      }
+    ],
+    "requirement": "authoritative page-only evidence",
+    "seq": 4,
+    "at": "2026-11-20T18:05:27.950387+00:00"
+  },
+  {
+    "type": "screenshot_tool_selected",
+    "tool": "pymupdf",
+    "reason": "Selected PyMuPDF because visual review requires exact page-only pixels; Chrome can add viewer margins or controls and has higher startup latency.",
+    "seq": 5,
+    "at": "2026-11-20T18:05:27.952101+00:00"
+  },
+  {
+    "type": "layout_tools_considered",
+    "tools": [
+      {
+        "id": "native_pdf_text_structure",
+        "name": "Native PDF text + structure",
+        "estimated_latency": "local parsing; no generation call",
+        "incremental_cost": "$0 model cost",
+        "strength": "Uses embedded PDF text plus deterministic table extraction",
+        "runs": "Docling native export (scanned_ingestion._native_page_exports); no model",
+        "available": false
+      },
+      {
+        "id": "whole_page_semantic_html",
+        "name": "Whole-page semantic HTML",
+        "estimated_latency": "HTML generation + bounded visual correction loop",
+        "incremental_cost": "vision generation/review/correction calls",
+        "strength": "Preserves complete page composition, charts, tables, and reading order",
+        "runs": "scanned_ingestion.py: generate/review/correct with the selected vision model",
+        "available": false
+      },
+      {
+        "id": "chart_figure_crop_html_correction",
+        "name": "Chart/figure crop HTML correction (figure_segmentation)",
+        "estimated_latency": "bounding boxes + up to 6 correction passes per visual",
+        "incremental_cost": "vision segmentation, generation, review, and correction calls",
+        "strength": "Auditable crop PNGs and per-figure attempts/errors before page assembly",
+        "runs": "figure_segmentation.py: the selected vision model finds figure boxes, writes HTML, reviews and corrects it; fallback when a figure report has no specs",
+        "available": false
+      },
+      {
+        "id": "bill_of_lading_named_cell_ocr",
+        "name": "Bill of Lading named-cell OCR",
+        "estimated_latency": "8 structured OCR calls + deterministic build",
+        "incremental_cost": "8 vision OCR calls; no layout-generation call",
+        "strength": "Literal named-cell records drive deterministic HTML assembly",
+        "program": "/app/PDF_processing/bill_lading/bill_of_lading_html_graph.py",
+        "runs": "bill_of_lading_workflow.py: named-cell OCR with claude-opus-5-5, effort=medium; segment text review with gpt-4.1-mini",
+        "available": true
+      },
+      {
+        "id": "authored_figure_spec_html",
+        "name": "Authored figure specs (no model)",
+        "estimated_latency": "local render + native-text verification",
+        "incremental_cost": "$0 model cost",
+        "strength": "Spec values/labels checked against PDF text; deterministic semantic HTML",
+        "runs": "figure_specs.py: annotations/<doc>/figure-specs/page-NNN.json; no model",
+        "available": false
+      }
+    ],
+    "observed_layout": "dense_form",
+    "seq": 6,
+    "at": "2026-11-20T18:05:27.954070+00:00"
+  },
+  {
+    "type": "layout_tool_selected",
+    "tool": "bill_of_lading_named_cell_ocr",
+    "reason": "The source matches the curated Bill of Lading fixture. Use its versioned eight-block schema, extract literal named-cell records, and assemble HTML deterministically instead of asking a model to recreate the layout.",
+    "seq": 7,
+    "at": "2026-11-20T18:05:27.955844+00:00"
+  },
+  {
+    "type": "visual_pages_selected",
+    "pages": [
+      1
+    ],
+    "count": 1,
+    "method": "all pages in named-cell bill-of-lading workflow",
+    "seq": 8,
+    "at": "2026-11-20T18:05:27.959348+00:00"
+  },
+  {
+    "type": "split_complete",
+    "page_count": 1,
+    "image_only_pages": [
+      1
+    ],
+    "visual_reconstruction_pages": [
+      1
+    ],
+    "split_cache_hit": false,
+    "split_cache_key": "bb69da6f9072e0c2c16a675bc38e535adff1cbdc2c33c2042eb2d1d7021f16ef",
+    "run": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d",
+    "seq": 9,
+    "at": "2026-11-20T18:05:28.090337+00:00"
+  },
+  {
+    "type": "screenshot_rendered",
+    "page": 1,
+    "tool": "pymupdf",
+    "latency_ms": 393.9,
+    "cost_usd": 0.0,
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/source.png",
+    "seq": 10,
+    "at": "2026-11-20T18:05:28.486277+00:00"
+  },
+  {
+    "type": "page_segmented",
+    "page": 1,
+    "tool": "bill_of_lading_named_cell_ocr",
+    "page_type": "dense_form",
+    "reason": "Recognized Bill of Lading template; applied its versioned eight-block LangGraph schema.",
+    "region_count": 8,
+    "latency_ms": 1622.3,
+    "regions_json": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/regions.json",
+    "overlay": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/regions-overlay.png",
+    "workflow_program": "/app/PDF_processing/bill_lading/bill_of_lading_html_graph.py",
+    "seq": 11,
+    "at": "2026-11-20T18:05:30.110493+00:00"
+  },
+  {
+    "type": "initial_generation_started",
+    "page": 1,
+    "source_png": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/source.png",
+    "model": "gpt-4.1-mini",
+    "strategy": "region_crops",
+    "seq": 12,
+    "at": "2026-11-20T18:05:30.112141+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 1,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-01/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-01/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 13,
+    "at": "2026-11-20T18:06:02.098627+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 1,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-01/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-01/iteration-01.png",
+    "latency_ms": 396.3,
+    "cost_usd": 0.0,
+    "seq": 14,
+    "at": "2026-11-20T18:06:02.496665+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 2,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-02/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-02/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 15,
+    "at": "2026-11-20T18:06:06.191183+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 2,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-02/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-02/iteration-01.png",
+    "latency_ms": 386.5,
+    "cost_usd": 0.0,
+    "seq": 16,
+    "at": "2026-11-20T18:06:06.578962+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 3,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-03/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-03/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 17,
+    "at": "2026-11-20T18:06:11.102736+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 3,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-03/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-03/iteration-01.png",
+    "latency_ms": 350.4,
+    "cost_usd": 0.0,
+    "seq": 18,
+    "at": "2026-11-20T18:06:11.455603+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 4,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-04/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-04/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 19,
+    "at": "2026-11-20T18:06:14.479113+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 4,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-04/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-04/iteration-01.png",
+    "latency_ms": 338.9,
+    "cost_usd": 0.0,
+    "seq": 20,
+    "at": "2026-11-20T18:06:14.820519+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 5,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-05/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-05/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 21,
+    "at": "2026-11-20T18:06:16.185063+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 5,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-05/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-05/iteration-01.png",
+    "latency_ms": 364.8,
+    "cost_usd": 0.0,
+    "seq": 22,
+    "at": "2026-11-20T18:06:16.552015+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 6,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 23,
+    "at": "2026-11-20T18:06:17.845873+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 6,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-01.png",
+    "latency_ms": 402.2,
+    "cost_usd": 0.0,
+    "seq": 24,
+    "at": "2026-11-20T18:06:18.250934+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 6,
+    "iteration": 1,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-02.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-02.png",
+    "cost_usd": 0.0,
+    "seq": 25,
+    "at": "2026-11-20T18:06:26.807113+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 6,
+    "iteration": 1,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-02.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-02.png",
+    "latency_ms": 421.9,
+    "cost_usd": 0.0,
+    "seq": 26,
+    "at": "2026-11-20T18:06:27.232190+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 6,
+    "iteration": 2,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-03.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-03.png",
+    "cost_usd": 0.0,
+    "seq": 27,
+    "at": "2026-11-20T18:06:37.776725+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 6,
+    "iteration": 2,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-03.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-06/iteration-03.png",
+    "latency_ms": 397.4,
+    "cost_usd": 0.0,
+    "seq": 28,
+    "at": "2026-11-20T18:06:38.178500+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 7,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-07/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-07/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 29,
+    "at": "2026-11-20T18:06:44.693714+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 7,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-07/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-07/iteration-01.png",
+    "latency_ms": 359.3,
+    "cost_usd": 0.0,
+    "seq": 30,
+    "at": "2026-11-20T18:06:45.055171+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "segment": 8,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-08/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-08/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 31,
+    "at": "2026-11-20T18:06:47.151055+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "segment": 8,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-08/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/segments/segment-08/iteration-01.png",
+    "latency_ms": 364.0,
+    "cost_usd": 0.0,
+    "seq": 32,
+    "at": "2026-11-20T18:06:47.517130+00:00"
+  },
+  {
+    "type": "initial_generation_complete",
+    "page": 1,
+    "html_chars": 9117,
+    "seq": 33,
+    "at": "2026-11-20T18:06:51.894572+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "page": 1,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-00.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-00.png",
+    "cost_usd": 0.0,
+    "seq": 34,
+    "at": "2026-11-20T18:06:51.896918+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "page": 1,
+    "iteration": 0,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-00.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-00.png",
+    "latency_ms": 580.0,
+    "cost_usd": 0.0,
+    "seq": 35,
+    "at": "2026-11-20T18:06:52.478056+00:00"
+  },
+  {
+    "type": "before_ready",
+    "page": 1,
+    "mode": "vision",
+    "tool_id": "bill_of_lading_named_cell_ocr",
+    "source_pdf": "/saved/artifacts/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/page-001/source.pdf",
+    "source_png": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/source.png",
+    "html": "/saved/artifacts/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/page-001/iteration-00.html",
+    "html_png": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-00.png",
+    "seq": 36,
+    "at": "2026-11-20T18:06:52.479818+00:00"
+  },
+  {
+    "type": "pause",
+    "seconds": 5.0,
+    "reason": "Inspect the initial extraction before correction.",
+    "seq": 37,
+    "at": "2026-11-20T18:06:52.481042+00:00"
+  },
+  {
+    "type": "review",
+    "page": 1,
+    "iteration": 0,
+    "verdict": "mismatch",
+    "errors": [
+      {
+        "category": "extra_text",
+        "source_evidence": "The logo is a boxed \"M\" graphic followed by the title \"MERIDIAN SHIPPING\"; no separate letter M appears as text.",
+        "html_evidence": "The carrier header pre contains a standalone \"M\" line before \"MERIDIAN SHIPPING\", in addition to the logo span.",
+        "correction": "Remove the duplicate \"M\" text line. Keep only the logo graphic and \"MERIDIAN SHIPPING\"."
+      },
+      {
+        "category": "extra_text",
+        "source_evidence": "In the description column, \"FREIGHT COLLECT\" appears once, as a banner at the bottom of the cargo area, with no \"---\" markers.",
+        "html_evidence": "The second cargo row's description contains \"---\nFREIGHT COLLECT\n---\", and a separate cargo-banner also repeats \"FREIGHT COLLECT\".",
+        "correction": "Remove the \"---\nFREIGHT COLLECT\n---\" text from the second row. Keep a single FREIGHT COLLECT banner."
+      },
+      {
+        "category": "layout",
+        "source_evidence": "The BILL OF LADING box is a bordered panel at the top right, with the title, a rule, and B/L NO. and SCAC labels on the left and their values (BL232472785, MRDN) right-aligned. The header cell has no border dividing it from the logo area.",
+        "html_evidence": "The header is split into two bordered cells. The bill of lading identifiers are stacked as plain text lines, e.g. \"B/L NO. BL232472785\".",
+        "correction": "Restore the header layout: a bordered right-hand panel with label/value pairs aligned left and right."
+      },
+      {
+        "category": "layout",
+        "source_evidence": "Emphasis differs by field: titles and values such as BKG5917532, MERIDIAN LABREA / 124N, and 40 are visibly larger or bolder. Labels such as SHIPPER are small, letter-spaced caps. The TOTAL NUMBER OF PACKAGES value is large and centered. SET TEMP lines are blue.",
+        "html_evidence": "All text is uniform bold at about the same size, the SET TEMP lines are not blue, and the 40 total is not enlarged or centered.",
+        "correction": "Restore the visual hierarchy: larger values, small label styling, blue SET TEMP lines, and a large centered package total."
+      }
+    ],
+    "seq": 38,
+    "at": "2026-11-20T18:07:09.369692+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "page": 1,
+    "iteration": 1,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-01.png",
+    "cost_usd": 0.0,
+    "seq": 39,
+    "at": "2026-11-20T18:07:29.157009+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "page": 1,
+    "iteration": 1,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-01.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-01.png",
+    "latency_ms": 576.5,
+    "cost_usd": 0.0,
+    "seq": 40,
+    "at": "2026-11-20T18:07:29.735349+00:00"
+  },
+  {
+    "type": "review",
+    "page": 1,
+    "iteration": 1,
+    "verdict": "mismatch",
+    "errors": [
+      {
+        "category": "extra_text",
+        "source_evidence": "The logo is a boxed \"M\" graphic and the company name MERIDIAN SHIPPING appears only once, with no separate letter M.",
+        "html_evidence": "<pre>M\nMERIDIAN SHIPPING\nGLOBAL SHIPPING & LOGISTICS</pre> The candidate adds a stray text line \"M\" beside the logo.",
+        "correction": "Keep the logo as an image or labeled graphic only. Remove the duplicate \"M\" text line from the header text."
+      },
+      {
+        "category": "table_structure",
+        "source_evidence": "The source has one cargo table. Both containers sit in shared columns, with the container, package, weight and measurement entries aligned in single cells. \"FREIGHT COLLECT\" appears inside the description column of the same table.",
+        "html_evidence": "The candidate splits the cargo into two separate rows, each with its own description cell. The \"FREIGHT COLLECT\" banner is moved outside the table into a full-width div below it.",
+        "correction": "Restore the original cargo table structure, with \"FREIGHT COLLECT\" in the description column below the pears entry."
+      },
+      {
+        "category": "layout",
+        "source_evidence": "The bill of lading box is a compact bordered box with B/L NO. and SCAC labels on the left and their values (BL232472785, MRDN) right-aligned. The carrier header is a short band.",
+        "html_evidence": "The header is a tall 363px band split into two large boxes. The B/L NO. and SCAC values run inline with their labels, and the rule appears just below the text rather than under the title.",
+        "correction": "Rebuild the header as a compact band, with the bill of lading as a smaller bordered box and the identifier values right-aligned."
+      },
+      {
+        "category": "layout",
+        "source_evidence": "The \"TOTAL NUMBER OF PACKAGES\" value 40 is large, bold and centered in its cell. Authorized Signature is displayed in large type, right-aligned. Field values such as the vessel name and booking reference are emphasized in larger type than their labels.",
+        "html_evidence": "All field values use the same small bold font as their labels, so the visual hierarchy is lost. 40 and Authorized Signature are small and left-aligned.",
+        "correction": "Restore the label/value hierarchy, with larger values, a centered 40 and a right-aligned Authorized Signature."
+      }
+    ],
+    "seq": 41,
+    "at": "2026-11-20T18:07:39.726378+00:00"
+  },
+  {
+    "type": "html_render_started",
+    "page": 1,
+    "iteration": 2,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-02.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-02.png",
+    "cost_usd": 0.0,
+    "seq": 42,
+    "at": "2026-11-20T18:07:56.081571+00:00"
+  },
+  {
+    "type": "html_rendered",
+    "page": 1,
+    "iteration": 2,
+    "tool": "render_html_with_playwright",
+    "browser": "Playwright Chromium",
+    "html": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-02.html",
+    "output": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-02.png",
+    "latency_ms": 582.6,
+    "cost_usd": 0.0,
+    "seq": 43,
+    "at": "2026-11-20T18:07:56.667305+00:00"
+  },
+  {
+    "type": "review",
+    "page": 1,
+    "iteration": 2,
+    "verdict": "match",
+    "errors": [],
+    "seq": 44,
+    "at": "2026-11-20T18:07:58.784044+00:00"
+  },
+  {
+    "type": "after_ready",
+    "page": 1,
+    "mode": "vision",
+    "tool_id": "bill_of_lading_named_cell_ocr",
+    "source_pdf": "/saved/artifacts/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/page-001/source.pdf",
+    "source_png": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/source.png",
+    "html": "/saved/artifacts/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/page-001/final.html",
+    "html_png": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/pages/page-001/iteration-02.png",
+    "markdown_chars": 2834,
+    "iterations": 3,
+    "seq": 45,
+    "at": "2026-11-20T18:07:58.795213+00:00"
+  },
+  {
+    "type": "pause",
+    "seconds": 5.0,
+    "reason": "Inspect the corrected extraction before final assembly.",
+    "seq": 46,
+    "at": "2026-11-20T18:07:58.796877+00:00"
+  },
+  {
+    "type": "ingestion_complete",
+    "run": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d",
+    "qc_report": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d/qc-report.json",
+    "seq": 47,
+    "at": "2026-11-20T18:08:03.833940+00:00"
+  },
+  {
+    "type": "field_verification",
+    "status": "passed",
+    "row_count": 2,
+    "checks": [
+      "template anchors",
+      "column headers",
+      "column values",
+      "package totals",
+      "cross-field rules",
+      "control characters",
+      "rendered HTML and Markdown"
+    ],
+    "failures": [],
+    "warnings": [
+      "containers[0].container_no MRDN4455667: category letter 'N' is not U/J/Z (not a registered ISO 6346 number) (warning)",
+      "containers[1].container_no MRDN7788990: category letter 'N' is not U/J/Z (not a registered ISO 6346 number) (warning)"
+    ],
+    "source_ocr": "pages/page-001/segments/structured-ocr.json",
+    "parsed_fields": "candidate/bill_of_lading_fields.json",
+    "scope": "structural OCR consistency; page visual review checks the source PDF",
+    "seq": 48,
+    "at": "2026-11-20T18:08:03.844415+00:00"
+  },
+  {
+    "type": "agent_finished",
+    "run": "/app/crawl_dir/runs/forms/bill-of-lading/agent-demo-20261120T180527Z-700d7d",
+    "qc": {
+      "status": "needs_visual_review",
+      "source_sha256": "bb69da6f9072e0c2c16a675bc38e535adff1cbdc2c33c2042eb2d1d7021f16ef",
+      "page_count": 1,
+      "chunk_count": 7,
+      "table_count": 1,
+      "structural_errors": [],
+      "structural_warnings": [],
+      "visual_verification": {
+        "status": "passed",
+        "required": true,
+        "passed_pages": 1,
+        "total_pages": 1
+      },
+      "field_verification": {
+        "status": "passed",
+        "row_count": 2,
+        "report": "candidate/bill_of_lading_verification.json"
+      }
+    },
+    "seq": 49,
+    "at": "2026-11-20T18:08:03.845920+00:00"
+  }
+]
