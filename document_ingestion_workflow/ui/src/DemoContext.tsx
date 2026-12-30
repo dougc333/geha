@@ -6,11 +6,19 @@ interface DemoContextValue extends DemoState {
   startRun: (document?: string, provider?: VisionProvider) => Promise<void>
   selectModel: (provider: VisionProvider) => void
   selectLayout: (layout: BillOfLadingLayout) => void
+  toggleBolLayoutLines: () => void
   selectDocument: (document: string) => void
   selectView: (view: ViewMode) => void
   selectRunView: (view: RunView) => void
   selectComparisonPage: (page: number) => void
   artifactUrl: (path?: string) => string
+  bolLayoutPdfUrl: (sourcePdf?: string) => string
+  loadBendamustineCodeSpec: () => Promise<{
+    python_path: string
+    python_code: string
+    spec_path: string
+    spec_json: string
+  }>
 }
 
 const initialState: DemoState = {
@@ -20,6 +28,7 @@ const initialState: DemoState = {
   nousReady: false,
   provider: 'anthropic',
   layout: 'gpt4o_only_8block_ocr.py',
+  showBolLayoutLines: false,
   model: 'claude-sonnet-5-5',
   documents: [],
   selectedDocument: 'coverage-policies/geha-coverage-policy-datroway.pdf',
@@ -37,11 +46,14 @@ export const DemoContext = createContext<DemoContextValue>({
   startRun: async () => undefined,
   selectModel: () => undefined,
   selectLayout: () => undefined,
+  toggleBolLayoutLines: () => undefined,
   selectDocument: () => undefined,
   selectView: () => undefined,
   selectRunView: () => undefined,
   selectComparisonPage: () => undefined,
   artifactUrl: () => '',
+  bolLayoutPdfUrl: () => '',
+  loadBendamustineCodeSpec: async () => ({ python_path: '', python_code: '', spec_path: '', spec_json: '' }),
 })
 
 export class DemoProvider extends React.Component<React.PropsWithChildren, DemoState> {
@@ -50,6 +62,7 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
   private countdownTimer?: number
   private serverTimer?: number
   private runRequestPending = false
+  private liveEvents: AgentEvent[] = []
 
   componentDidMount(): void {
     void this.loadHealth()
@@ -126,6 +139,8 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
     this.runRequestPending = true
     this.client.close()
     window.clearInterval(this.countdownTimer)
+    const preferredSourceRun = this.state.runView !== 'current' ? this.state.runView : undefined
+    this.liveEvents = []
     this.setState({
       selectedDocument: document,
       provider,
@@ -149,7 +164,7 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
     }
     this.setState({ savedRuns: previous.runs })
     try {
-      const run = await this.client.start(document, provider, this.state.layout)
+      const run = await this.client.start(document, provider, this.state.layout, preferredSourceRun)
       this.setState({ status: 'running', runId: run.run_id })
       this.runRequestPending = false
       this.client.stream(
@@ -167,7 +182,10 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
   }
 
   private receiveEvent = (event: AgentEvent): void => {
-    this.setState((state) => ({ events: [...state.events, event] }))
+    this.liveEvents = [...this.liveEvents, event]
+    this.setState((state) => (
+      state.runView === 'current' ? { events: this.liveEvents } : null
+    ))
     if (event.type === 'native_page_ready') {
       const artifact = event as unknown as ComparisonArtifact
       this.storePageComparison(artifact.page, artifact, artifact)
@@ -239,12 +257,55 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
     })
   }
 
+  private async loadSavedRunTrace(document: string, runId: string): Promise<void> {
+    try {
+      const result = await this.client.trace(document, runId)
+      if (this.state.selectedDocument !== document || this.state.runView !== runId) return
+      this.setState({ events: result.events ?? [] })
+    } catch {
+      if (this.state.selectedDocument === document && this.state.runView === runId) {
+        this.setState({ events: [] })
+      }
+    }
+  }
+
   private async loadPreviousRun(document: string): Promise<void> {
     try {
       const previous = await this.client.previous(document)
       if (this.state.selectedDocument !== document) return
-      this.setState({
-        savedRuns: previous.runs,
+      let autoSelectedRunId: string | undefined
+      this.setState((state) => {
+        if (state.selectedDocument !== document) return null
+        const runs = previous.runs ?? []
+        const canAutoSelect = (
+          runs.length > 0
+          && state.status !== 'starting'
+          && state.status !== 'running'
+          && Object.keys(state.pageComparisons).length === 0
+        )
+        if (!canAutoSelect) {
+          return { ...state, savedRuns: runs }
+        }
+        const firstRun = runs[0]
+        autoSelectedRunId = firstRun.run_id
+        const pages = Object.keys(firstRun.pages).map(Number).sort((a, b) => a - b)
+        const selectedComparisonPage = pages[0]
+        const comparison = selectedComparisonPage !== undefined
+          ? firstRun.pages[selectedComparisonPage]
+          : undefined
+        return {
+          ...state,
+          savedRuns: runs,
+          runView: firstRun.run_id,
+          selectedComparisonPage,
+          before: comparison?.before ?? comparison?.after,
+          after: comparison?.after ?? comparison?.before,
+          activeView: comparison?.after ? 'after' as const : 'before' as const,
+        }
+      }, () => {
+        if (autoSelectedRunId) {
+          void this.loadSavedRunTrace(document, autoSelectedRunId)
+        }
       })
     } catch {
       if (this.state.selectedDocument === document) {
@@ -269,6 +330,7 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
 
   selectView = (activeView: ViewMode): void => this.setState({ activeView })
   selectRunView = (runView: RunView): void => {
+    const doc = this.state.selectedDocument
     this.setState((state) => {
       const comparisons = runView === 'current'
         ? state.pageComparisons
@@ -280,10 +342,16 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
         : undefined
       return {
         runView,
+        events: runView === 'current' ? this.liveEvents : state.events,
         selectedComparisonPage,
         before: comparison?.before ?? comparison?.after,
         after: comparison?.after ?? comparison?.before,
         activeView: comparison?.after ? 'after' : 'before',
+        error: undefined,
+      }
+    }, () => {
+      if (runView !== 'current') {
+        void this.loadSavedRunTrace(doc, runView)
       }
     })
   }
@@ -303,13 +371,19 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
     })
   }
   selectDocument = (selectedDocument: string): void => {
+    this.liveEvents = []
     this.setState({
       selectedDocument,
+      runId: undefined,
+      events: [],
+      pageComparisons: {},
       savedRuns: [],
       runView: 'current',
       selectedComparisonPage: undefined,
       before: undefined,
       after: undefined,
+      error: undefined,
+      showBolLayoutLines: false,
     })
     void this.loadPreviousRun(selectedDocument)
   }
@@ -325,7 +399,17 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
     if (this.state.status === 'starting' || this.state.status === 'running') return
     this.setState({ layout })
   }
+  toggleBolLayoutLines = (): void => {
+    this.setState((state) => ({ showBolLayoutLines: !state.showBolLayoutLines }))
+  }
   artifactUrl = (path?: string): string => this.client.artifact(path)
+  bolLayoutPdfUrl = (sourcePdf?: string): string => {
+    const effectiveLayout: BillOfLadingLayout = this.state.selectedDocument === 'forms/bill_of_lading_alt_2.pdf'
+      ? 'alt_2/layout.json'
+      : this.state.layout
+    return this.client.bolLayoutPdf(this.state.selectedDocument, sourcePdf, effectiveLayout)
+  }
+  loadBendamustineCodeSpec = () => this.client.bendamustineCodeSpec()
 
   render(): React.ReactNode {
     const value: DemoContextValue = {
@@ -333,11 +417,14 @@ export class DemoProvider extends React.Component<React.PropsWithChildren, DemoS
       startRun: this.startRun,
       selectModel: this.selectModel,
       selectLayout: this.selectLayout,
+      toggleBolLayoutLines: this.toggleBolLayoutLines,
       selectDocument: this.selectDocument,
       selectView: this.selectView,
       selectRunView: this.selectRunView,
       selectComparisonPage: this.selectComparisonPage,
       artifactUrl: this.artifactUrl,
+      bolLayoutPdfUrl: this.bolLayoutPdfUrl,
+      loadBendamustineCodeSpec: this.loadBendamustineCodeSpec,
     }
     return <DemoContext.Provider value={value}>{this.props.children}</DemoContext.Provider>
   }

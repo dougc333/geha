@@ -5,6 +5,7 @@ import { ControlStrip } from './components/ControlStrip'
 import { Header } from './components/Header'
 import { DocumentSelector } from './components/DocumentSelector'
 import { Summary } from './components/Summary'
+import { BendamustineCodeSpecPanel } from './components/BendamustineCodeSpecPanel'
 import { ScreenshotToolStats } from './components/ScreenshotToolStats'
 import { LayoutToolStats } from './components/LayoutToolStats'
 
@@ -24,6 +25,7 @@ export class App extends DemoComponent {
           </div>
         </main>
         <Summary />
+        <BendamustineCodeSpecPanel />
       </div>
     )
   }

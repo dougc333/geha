@@ -123,6 +123,74 @@ def _schema_manifest(layout: str) -> dict[str, Any]:
         graph.BLOCKS, graph.CELLS = original_blocks, original_cells
 
 
+def draw_bill_of_lading_layout_on_pdf(source_pdf: Path, layout: str) -> bytes:
+    """Return a copy of ``source_pdf`` with the selected Bill of Lading block and cell layout lines drawn on page 1."""
+    import fitz
+
+    if layout not in BILL_OF_LADING_LAYOUTS:
+        raise ValueError(f"Unknown bill-of-lading layout: {layout}")
+    manifest = _schema_manifest(layout)
+    canvas = manifest["source_canvas"]
+    canvas_w = float(canvas["width"])
+    canvas_h = float(canvas["height"])
+
+    doc = fitz.open(str(source_pdf))
+    try:
+        if len(doc) == 0:
+            raise ValueError(f"PDF has no pages: {source_pdf}")
+        page = doc[0]
+        rect = page.rect
+        sx = rect.width / canvas_w
+        sy = rect.height / canvas_h
+
+        block_color = (0.02, 0.71, 0.83)  # cyan
+        cell_color = (0.96, 0.45, 0.09)   # orange
+        label_bg = (0.03, 0.18, 0.29)     # dark slate-cyan
+
+        for block in manifest["blocks"]:
+            number = int(block["block"])
+            bbox = block["box"]
+            bx1 = bbox["x"] * sx
+            by1 = bbox["y"] * sy
+            bx2 = (bbox["x"] + bbox["width"]) * sx
+            by2 = (bbox["y"] + bbox["height"]) * sy
+
+            # Draw inner named-cell boxes first so outer block borders stay crisp on top.
+            for cell in block.get("cells", []):
+                cbox = cell["box"]
+                cx1 = (bbox["x"] + cbox["x"]) * sx
+                cy1 = (bbox["y"] + cbox["y"]) * sy
+                cx2 = (bbox["x"] + cbox["x"] + cbox["width"]) * sx
+                cy2 = (bbox["y"] + cbox["y"] + cbox["height"]) * sy
+                cell_rect = fitz.Rect(cx1, cy1, cx2, cy2)
+                page.draw_rect(cell_rect, color=cell_color, width=0.9, dashes="[3 2] 0")
+                cell_id = str(cell.get("id", ""))
+                if cell_id and cell_rect.height >= 8:
+                    page.insert_text(
+                        fitz.Point(cx1 + 2.5, min(cy1 + 7.5, cy2 - 1.5)),
+                        cell_id,
+                        fontsize=5.5,
+                        color=cell_color,
+                    )
+
+            block_rect = fitz.Rect(bx1, by1, bx2, by2)
+            page.draw_rect(block_rect, color=block_color, width=1.8)
+            label = f"B{number}: {BLOCK_LABELS.get(number, block.get('name', ''))}"
+            tag_w = min(block_rect.width, max(60.0, len(label) * 3.8 + 8.0))
+            tag_rect = fitz.Rect(bx1, max(0.0, by1 - 9.5), bx1 + tag_w, by1 + 0.5)
+            page.draw_rect(tag_rect, color=block_color, fill=label_bg, width=0.6)
+            page.insert_text(
+                fitz.Point(tag_rect.x0 + 3.0, tag_rect.y1 - 2.3),
+                label,
+                fontsize=6.2,
+                color=(1.0, 1.0, 1.0),
+            )
+
+        return doc.tobytes(deflate=True)
+    finally:
+        doc.close()
+
+
 def segment_bill_of_lading_with_schema(
     source_png: Path,
     output_dir: Path,

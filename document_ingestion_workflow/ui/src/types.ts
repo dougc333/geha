@@ -30,6 +30,7 @@ export interface PageComparison {
 
 export interface SavedRun {
   run_id: string
+  run_dir?: string
   pages: Record<number, PageComparison>
 }
 
@@ -51,6 +52,7 @@ export interface DemoState {
   nousReady: boolean
   provider: VisionProvider
   layout: BillOfLadingLayout
+  showBolLayoutLines: boolean
   model: string
   documents: DemoDocument[]
   selectedDocument: string

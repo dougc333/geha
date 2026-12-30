@@ -51,11 +51,13 @@ from document_ingestion_workflow.bill_of_lading_workflow import (
     segment_bill_of_lading_with_schema,
     verify_bill_of_lading_fields,
     BILL_OF_LADING_LAYOUTS,
+    draw_bill_of_lading_layout_on_pdf,
     use_bill_of_lading_layout,
 )
 from PDF_processing.bill_lading.alt_2 import react_workflow as alt2_workflow
 from document_ingestion_workflow.bill_of_lading_geometry import check_segmentation, record_in_qc
 from document_ingestion_workflow.job_queue import ElasticJobQueue
+from document_ingestion_workflow.mock_llm import SavedRunMockLLM, mock_llm_enabled
 from document_ingestion_workflow.run_store import RunStore
 
 DEFAULT_DOCUMENT = "coverage-policies/geha-coverage-policy-datroway.pdf"
@@ -375,7 +377,9 @@ class IngestionDemoAgent:
 
     def __init__(self, run: RunEventSink, document: str, delay_seconds: float = 5,
                  provider: str = "anthropic",
-                 layout: str = "gpt4o_only_8block_ocr.py") -> None:
+                 layout: str = "gpt4o_only_8block_ocr.py",
+                 source_run_id: str | None = None,
+                 use_mock_llm: bool | None = None) -> None:
         self.run = run
         self.document = document
         self.config = DEMO_DOCUMENTS[document]
@@ -388,19 +392,22 @@ class IngestionDemoAgent:
         self.layout = (BILL_OF_LADING_LAYOUTS[2] if self.config.get("workflow") == "bill_of_lading_alt_2"
                        else layout)
         self.vision_model = VISION_MODELS[provider]
+        self.source_run_id = source_run_id
+        self.use_mock_llm = mock_llm_enabled() if use_mock_llm is None else use_mock_llm
 
     def execute(self) -> None:
         try:
             self.run.emit({"type": "agent_started", "document": self.document,
                            "title": self.config["title"], "provider": self.provider,
                            "vision_model": self.vision_model,
+                           "mock_llm": self.use_mock_llm,
                            "layout": self.layout if self.config.get("workflow") in {"bill_of_lading_schema_graph", "bill_of_lading_alt_2"} else None})
-            if self.config.get("local_fixture"):
-                source = ROOT / "raw" / self.document
+            source = ROOT / "raw" / self.document
+            if self.config.get("local_fixture") or (self.use_mock_llm and source.is_file()):
                 if not source.is_file():
                     raise FileNotFoundError(source)
                 self.run.emit({"type": "source_ready", "status": self.config.get(
-                                   "source_status", "Local synthetic fixture"),
+                                   "source_status", "Local cached PDF (mock LLM mode)" if self.use_mock_llm else "Local synthetic fixture"),
                                "destination": str(source)})
             else:
                 self.run.emit({"type": "tool_selected", "tool": "download_public_pdf",
@@ -452,36 +459,61 @@ class IngestionDemoAgent:
                 self.run.emit({"type": "visual_pages_selected", "pages": visual_pages,
                                "count": len(visual_pages),
                                "method": "all pages in designed research report"})
+            mock_llm: SavedRunMockLLM | None = None
+            if self.use_mock_llm:
+                document_id = "--".join(Path(self.config["filename"]).with_suffix("").parts)
+                mock_llm = SavedRunMockLLM(
+                    ROOT,
+                    self.config["family"],
+                    document_id,
+                    source_run_id=self.source_run_id,
+                    allow_unfinished=bool(self.config.get("reuse_run_dir")),
+                    exclude_run_id=self.run.run_id,
+                )
+                self.run.emit({
+                    "type": "tool_selected",
+                    "tool": "saved_run_mock_llm",
+                    "source_run_id": mock_llm.source_run_id,
+                    "reason": f"Mock LLM enabled: replaying saved model outputs from run {mock_llm.source_run_id}.",
+                })
+                if not authored_specs and page_segmenter is not None:
+                    page_segmenter = mock_llm.segment_page
+                    segmented_generator = mock_llm.generate_segmented_html
             with use_model_provider(self.provider), use_bill_of_lading_layout(self.layout):
-                output = process_scanned_document(
-                    root=ROOT,
-                    family=self.config["family"],
-                    document=self.config["filename"],
-                    document_version=self.config["document_version"],
+                process_kwargs: dict[str, Any] = {
+                    "root": ROOT,
+                    "family": self.config["family"],
+                    "document": self.config["filename"],
+                    "document_version": self.config["document_version"],
                     # Segment text review still runs on OpenAI; cell OCR uses Claude Opus.
-                    model=(OPENAI_MODEL if is_bill_of_lading else
-                           FIGURE_SPEC_TOOL_ID if authored_specs else self.vision_model),
-                    max_corrections=(3 if is_bill_of_lading else 0 if authored_specs else 6),
-                    corrector=(alt2_workflow.correct if self.config.get("workflow") == "bill_of_lading_alt_2"
-                               else correct_bill_of_lading_cells if is_bill_of_lading else None),
-                    reviewer=(review_bill_of_lading if is_bill_of_lading else
-                              spec_reviewer if authored_specs else
-                              review_chart_html_with_claude if native_figure_report else None),
-                    source_renderer=renderer,
-                    source_renderer_name=renderer_name,
-                    source_renderer_cost_usd=0.0,
-                    page_segmenter=page_segmenter,
-                    segmented_generator=segmented_generator,
-                    segmentation_layout_hint=self.config.get("layout_hint", ""),
-                    additional_visual_pages=visual_pages,
-                    requested_run_id=self.run.run_id,
-                    event_sink=self.run.emit,
-                    demo_delay_seconds=self.delay_seconds,
-                    reuse_existing_run=bool(self.config.get("reuse_run_dir")),
-                    human_review_after_all_pages=bool(
+                    "model": (OPENAI_MODEL if is_bill_of_lading else
+                              FIGURE_SPEC_TOOL_ID if authored_specs else self.vision_model),
+                    "max_corrections": (3 if is_bill_of_lading else 0 if authored_specs else 6),
+                    "corrector": (mock_llm.correct_html if mock_llm is not None else
+                                  alt2_workflow.correct if self.config.get("workflow") == "bill_of_lading_alt_2"
+                                  else correct_bill_of_lading_cells if is_bill_of_lading else None),
+                    "reviewer": (spec_reviewer if authored_specs else
+                                 mock_llm.review_html if mock_llm is not None else
+                                 review_bill_of_lading if is_bill_of_lading else
+                                 review_chart_html_with_claude if native_figure_report else None),
+                    "source_renderer": renderer,
+                    "source_renderer_name": renderer_name,
+                    "source_renderer_cost_usd": 0.0,
+                    "page_segmenter": page_segmenter,
+                    "segmented_generator": segmented_generator,
+                    "segmentation_layout_hint": self.config.get("layout_hint", ""),
+                    "additional_visual_pages": visual_pages,
+                    "requested_run_id": self.run.run_id,
+                    "event_sink": self.run.emit,
+                    "demo_delay_seconds": self.delay_seconds,
+                    "reuse_existing_run": bool(self.config.get("reuse_run_dir")),
+                    "human_review_after_all_pages": bool(
                         self.config.get("human_review_after_all_pages")
                     ),
-                )
+                }
+                if mock_llm is not None:
+                    process_kwargs["initial_generator"] = mock_llm.generate_initial_html
+                output = process_scanned_document(**process_kwargs)
             if is_bill_of_lading:
                 verification = (alt2_workflow.verify(output) if self.config.get("workflow") == "bill_of_lading_alt_2"
                                 else verify_bill_of_lading_fields(output))
@@ -501,16 +533,18 @@ class IngestionDemoAgent:
 
 
 async def health(_: web.Request) -> web.Response:
+    mock_mode = mock_llm_enabled()
     return web.json_response({
-        "ready": claude_credentials_available(),
-        "nous_ready": bool(os.getenv("NOUS_API_KEY")),
-        "openai_ready": bool(os.getenv("OPENAI_API_KEY")),
+        "ready": True if mock_mode else claude_credentials_available(),
+        "nous_ready": True if mock_mode else bool(os.getenv("NOUS_API_KEY")),
+        "openai_ready": True if mock_mode else bool(os.getenv("OPENAI_API_KEY")),
+        "mock_llm": mock_mode,
         "build_revision": os.getenv("APP_BUILD_REVISION", "development"),
         "server_instance_id": SERVER_INSTANCE_ID,
         "document": DEFAULT_DOCUMENT,
         "delay_seconds": 5,
-        "model": CLAUDE_MODEL,
-        "nous_model": NOUS_VISION_MODEL,
+        "model": f"{CLAUDE_MODEL} (mock · saved data)" if mock_mode else CLAUDE_MODEL,
+        "nous_model": f"{NOUS_VISION_MODEL} (mock · saved data)" if mock_mode else NOUS_VISION_MODEL,
         "bill_of_lading_model": BILL_OF_LADING_OCR_MODEL,
         "bill_of_lading_ocr_effort": BILL_OF_LADING_OCR_EFFORT,
         "bill_of_lading_html_model": OPENAI_MODEL,
@@ -591,7 +625,7 @@ def _page_comparisons_for_run(run_dir: Path) -> dict[str, dict[str, Any]]:
 
 
 async def previous_run(request: web.Request) -> web.Response:
-    """Return the five most recent saved runs for one curated document."""
+    """Return all valid saved runs (with source.pdf + final.html) for one curated document."""
     document = request.query.get("document", DEFAULT_DOCUMENT)
     if document not in DEMO_DOCUMENTS:
         raise web.HTTPBadRequest(text="Unknown demo document")
@@ -602,10 +636,14 @@ async def previous_run(request: web.Request) -> web.Response:
     # A run that is resumed in place for human review has no QC report until it
     # is finished, but its completed pages are still worth opening.
     unfinished_ok = bool(config.get("reuse_run_dir"))
+    app = getattr(request, "app", None)
+    store: RunStore | None = app.get("run_store") if isinstance(app, (dict, web.Application)) else None
+    stored_run_ids = await asyncio.to_thread(store.run_ids_with_events) if store is not None else None
     candidates = sorted(
         (path for path in runs_dir.iterdir()
          if path.is_dir() and path.name != excluded
-         and (unfinished_ok or (path / "qc-report.json").is_file())),
+         and (unfinished_ok or (path / "qc-report.json").is_file())
+         and (stored_run_ids is None or path.name in stored_run_ids)),
         key=lambda path: path.name,
         reverse=True,
     ) if runs_dir.is_dir() else []
@@ -613,9 +651,7 @@ async def previous_run(request: web.Request) -> web.Response:
     for run_dir in candidates:
         comparisons = _page_comparisons_for_run(run_dir)
         if comparisons:
-            runs.append({"run_id": run_dir.name, "pages": comparisons})
-            if len(runs) == 5:
-                break
+            runs.append({"run_id": run_dir.name, "run_dir": str(run_dir), "pages": comparisons})
     return web.json_response({
         "available": bool(runs),
         "run_id": runs[0]["run_id"] if runs else None,
@@ -626,28 +662,30 @@ async def previous_run(request: web.Request) -> web.Response:
 
 async def start_run(request: web.Request) -> web.Response:
     body = await request.json() if request.can_read_body else {}
+    mock_mode = mock_llm_enabled()
     provider = str(body.get("provider", "anthropic"))
     if provider not in VISION_MODELS:
         raise web.HTTPBadRequest(
             text=json.dumps({"error": "provider must be anthropic, openai, or nous"}),
             content_type="application/json",
         )
-    if provider == "anthropic" and not claude_credentials_available():
-        raise web.HTTPConflict(
-            text=json.dumps({"error": "No Anthropic credentials: set ANTHROPIC_API_KEY or run "
-                                      "`ant auth login` in the backend environment."}),
-            content_type="application/json",
-        )
-    if provider == "nous" and not os.getenv("NOUS_API_KEY"):
-        raise web.HTTPConflict(
-            text=json.dumps({"error": "NOUS_API_KEY is not set in the backend environment."}),
-            content_type="application/json",
-        )
-    if provider == "openai" and not os.getenv("OPENAI_API_KEY"):
-        raise web.HTTPConflict(
-            text=json.dumps({"error": "OPENAI_API_KEY is not set in the backend environment."}),
-            content_type="application/json",
-        )
+    if not mock_mode:
+        if provider == "anthropic" and not claude_credentials_available():
+            raise web.HTTPConflict(
+                text=json.dumps({"error": "No Anthropic credentials: set ANTHROPIC_API_KEY or run "
+                                          "`ant auth login` in the backend environment."}),
+                content_type="application/json",
+            )
+        if provider == "nous" and not os.getenv("NOUS_API_KEY"):
+            raise web.HTTPConflict(
+                text=json.dumps({"error": "NOUS_API_KEY is not set in the backend environment."}),
+                content_type="application/json",
+            )
+        if provider == "openai" and not os.getenv("OPENAI_API_KEY"):
+            raise web.HTTPConflict(
+                text=json.dumps({"error": "OPENAI_API_KEY is not set in the backend environment."}),
+                content_type="application/json",
+            )
     layout = str(body.get("layout", BILL_OF_LADING_LAYOUTS[0]))
     if layout not in BILL_OF_LADING_LAYOUTS:
         raise web.HTTPBadRequest(
@@ -663,7 +701,8 @@ async def start_run(request: web.Request) -> web.Response:
             "error": "document must be one of the curated demo documents",
             "allowed": sorted(DEMO_DOCUMENTS),
         }), content_type="application/json")
-    if (DEMO_DOCUMENTS[document].get("workflow") in {"bill_of_lading_schema_graph", "bill_of_lading_alt_2"}
+    if (not mock_mode
+            and DEMO_DOCUMENTS[document].get("workflow") in {"bill_of_lading_schema_graph", "bill_of_lading_alt_2"}
             and not os.getenv("OPENAI_API_KEY")):
         raise web.HTTPConflict(
             text=json.dumps({"error": "OPENAI_API_KEY is not set; the bill-of-lading "
@@ -672,6 +711,9 @@ async def start_run(request: web.Request) -> web.Response:
         )
     if DEMO_DOCUMENTS[document].get("workflow") == "bill_of_lading_alt_2":
         layout = BILL_OF_LADING_LAYOUTS[2]
+    source_run_id = body.get("source_run_id")
+    if source_run_id is not None:
+        source_run_id = str(source_run_id) or None
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = f"agent-demo-{stamp}-{uuid.uuid4().hex[:6]}"
     store: RunStore = request.app["run_store"]
@@ -680,7 +722,7 @@ async def start_run(request: web.Request) -> web.Response:
         await asyncio.to_thread(
             request.app["job_queue"].send,
             {"run_id": run_id, "document": document, "delay_seconds": delay,
-             "provider": provider, "layout": layout},
+             "provider": provider, "layout": layout, "source_run_id": source_run_id},
         )
     except (BotoCoreError, ClientError, OSError) as exc:
         error = {"message": str(exc), "exception": type(exc).__name__}
@@ -694,6 +736,139 @@ async def start_run(request: web.Request) -> web.Response:
          "events": f"/api/runs/{run_id}/events"},
         status=202,
     )
+
+
+async def run_trace(request: web.Request) -> web.Response:
+    """Return stored trace events from SQLite RunStore, falling back to saved run artifacts."""
+    run_id = request.match_info["run_id"]
+    document = request.query.get("document", DEFAULT_DOCUMENT)
+    store: RunStore = request.app["run_store"]
+    record = await asyncio.to_thread(store.get, run_id)
+    if record is not None:
+        events, _ = await asyncio.to_thread(store.snapshot, run_id, 0)
+        if events:
+            return web.json_response({"run_id": run_id, "source": "sqlite", "events": events})
+
+    run_dir: Path | None = None
+    if document in DEMO_DOCUMENTS:
+        config = DEMO_DOCUMENTS[document]
+        document_id = "--".join(Path(config["filename"]).with_suffix("").parts)
+        candidate = ROOT / "runs" / config["family"] / document_id / run_id
+        if candidate.is_dir():
+            run_dir = candidate
+    if run_dir is None:
+        for doc_key, config in DEMO_DOCUMENTS.items():
+            document_id = "--".join(Path(config["filename"]).with_suffix("").parts)
+            candidate = ROOT / "runs" / config["family"] / document_id / run_id
+            if candidate.is_dir():
+                run_dir = candidate
+                document = doc_key
+                break
+    if run_dir is None:
+        return web.json_response({"run_id": run_id, "source": "none", "events": []})
+
+    events = await asyncio.to_thread(_reconstruct_trace_for_run, run_dir, document)
+    return web.json_response({"run_id": run_id, "source": "saved_artifacts", "events": events})
+
+
+def _reconstruct_trace_for_run(run_dir: Path, document: str) -> list[dict[str, Any]]:
+    """Build a Pipeline Trace event sequence from a saved run directory when SQLite has no events."""
+    now = datetime.now(timezone.utc).isoformat()
+    events: list[dict[str, Any]] = []
+    seq = 0
+
+    def emit(ev_type: str, **extra: Any) -> None:
+        nonlocal seq
+        seq += 1
+        events.append({"type": ev_type, "seq": seq, "at": now, **extra})
+
+    config = DEMO_DOCUMENTS.get(document, {})
+    title = config.get("title", run_dir.parent.name)
+    emit("agent_started", document=document, title=title, run_id=run_dir.name, source="saved_artifacts")
+
+    pages_dir = run_dir / "pages"
+    page_dirs = sorted(pages_dir.glob("page-[0-9][0-9][0-9]")) if pages_dir.is_dir() else []
+    image_only: list[int] = []
+    for pdir in page_dirs:
+        if (pdir / "iteration-00.html").is_file():
+            image_only.append(int(pdir.name.rsplit("-", 1)[-1]))
+    emit(
+        "split_complete",
+        page_count=len(page_dirs),
+        image_only_pages=image_only,
+        split_cache_hit=True,
+        run=str(run_dir),
+    )
+
+    for pdir in page_dirs:
+        page = int(pdir.name.rsplit("-", 1)[-1])
+        final_html = pdir / "final.html"
+        initial_html = pdir / "iteration-00.html"
+        if not final_html.is_file():
+            continue
+        regions_path = pdir / "segments" / "regions.json"
+        if regions_path.is_file():
+            try:
+                seg = json.loads(regions_path.read_text(encoding="utf-8"))
+                emit(
+                    "page_segmented",
+                    page=page,
+                    tool=seg.get("tool_id", "vision_layout_segmentation"),
+                    region_count=len(seg.get("regions", [])),
+                    latency_ms=0,
+                    reason=seg.get("reason", "Saved segmentation loaded"),
+                )
+            except (json.JSONDecodeError, OSError):
+                pass
+        if initial_html.is_file():
+            emit(
+                "initial_generation_complete",
+                page=page,
+                html_chars=initial_html.stat().st_size,
+            )
+            emit("before_ready", page=page, mode="vision")
+            history_path = pdir / "review-history.json"
+            reviews: list[dict[str, Any]] = []
+            if history_path.is_file():
+                try:
+                    loaded = json.loads(history_path.read_text(encoding="utf-8"))
+                    if isinstance(loaded, list):
+                        reviews = [item for item in loaded if isinstance(item, dict)]
+                except (json.JSONDecodeError, OSError):
+                    pass
+            for idx, rev in enumerate(reviews):
+                emit(
+                    "review",
+                    page=page,
+                    iteration=int(rev.get("iteration", idx)),
+                    verdict=str(rev.get("verdict", "match")),
+                    errors=list(rev.get("errors") or []),
+                )
+            md_path = pdir / "page.md"
+            emit(
+                "after_ready",
+                page=page,
+                mode="vision",
+                iterations=max(1, len(reviews)),
+                markdown_chars=md_path.stat().st_size if md_path.is_file() else 0,
+            )
+        else:
+            emit(
+                "native_page_ready",
+                page=page,
+                mode="native",
+                html_chars=final_html.stat().st_size,
+            )
+
+    qc_path = run_dir / "qc-report.json"
+    qc = None
+    if qc_path.is_file():
+        try:
+            qc = json.loads(qc_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
+    emit("agent_finished", run=str(run_dir), qc=qc)
+    return events
 
 
 async def stream_events(request: web.Request) -> web.StreamResponse:
@@ -749,6 +924,45 @@ async def artifact(request: web.Request) -> web.FileResponse:
     return response
 
 
+async def bill_of_lading_layout_pdf(request: web.Request) -> web.Response:
+    """Serve a Bill of Lading source PDF with the selected layout's block/cell lines drawn onto it."""
+    path = _artifact_path(request.query.get("path", ""))
+    if path.suffix.lower() != ".pdf":
+        raise web.HTTPBadRequest(text="Layout overlay requires a PDF artifact")
+    layout = request.query.get("layout", BILL_OF_LADING_LAYOUTS[0])
+    if layout not in BILL_OF_LADING_LAYOUTS:
+        raise web.HTTPBadRequest(text=f"Unknown bill-of-lading layout: {layout}")
+    pdf_bytes = await asyncio.to_thread(draw_bill_of_lading_layout_on_pdf, path, layout)
+    return web.Response(
+        body=pdf_bytes,
+        content_type="application/pdf",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+async def bendamustine_code_spec(_: web.Request) -> web.Response:
+    """Return the Docling Python extraction code and Docling JSON spec for Bendamustine."""
+    pdf_conv = ROOT / "src" / "pipeline" / "pdf_conversion.py"
+    scanned = ROOT / "src" / "pipeline" / "scanned_ingestion.py"
+    docling_spec = ROOT / "coverage_tables" / "specs" / "docling" / "geha-coverage-policy-bendamustine.json"
+
+    parts: list[str] = []
+    if pdf_conv.is_file():
+        parts.append(f"# === {pdf_conv.relative_to(ROOT.parent)} ===\n" + pdf_conv.read_text(encoding="utf-8"))
+    if scanned.is_file():
+        lines = scanned.read_text(encoding="utf-8").splitlines()
+        snippet = "\n".join(lines[511:575])
+        parts.append(f"# === {scanned.relative_to(ROOT.parent)} (lines 512-575) ===\n" + snippet)
+
+    spec_text = docling_spec.read_text(encoding="utf-8") if docling_spec.is_file() else "{}"
+    return web.json_response({
+        "python_path": "crawl_dir/src/pipeline/pdf_conversion.py + scanned_ingestion.py",
+        "python_code": "\n\n".join(parts),
+        "spec_path": "crawl_dir/coverage_tables/specs/docling/geha-coverage-policy-bendamustine.json",
+        "spec_json": spec_text,
+    })
+
+
 async def index(_: web.Request) -> web.FileResponse:
     if not (UI_DIST / "index.html").exists():
         raise web.HTTPServiceUnavailable(text="Build the UI first with: npm run build")
@@ -764,7 +978,10 @@ def create_app() -> web.Application:
     app.router.add_get("/api/previous-run", previous_run)
     app.router.add_post("/api/runs", start_run)
     app.router.add_get("/api/runs/{run_id}/events", stream_events)
+    app.router.add_get("/api/runs/{run_id}/trace", run_trace)
     app.router.add_get("/api/artifact", artifact)
+    app.router.add_get("/api/bill-of-lading/layout-pdf", bill_of_lading_layout_pdf)
+    app.router.add_get("/api/bendamustine-code-spec", bendamustine_code_spec)
     if UI_DIST.exists():
         app.router.add_static("/assets", UI_DIST / "assets", show_index=False)
     app.router.add_get("/{tail:.*}", index)
