@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import ConflictGuardrail from './ConflictGuardrail'
 
 type TriState = 'yes' | 'no' | 'not_known'
-type Tab = 'sim' | 'cases' | 'proofs'
+type Tab = 'sim' | 'cases' | 'proofs' | 'conflicts'
 
 interface RuleMeta {
   id: string
@@ -279,6 +280,9 @@ export default function App() {
         </button>
         <button className={`tab-btn ${tab === 'proofs' ? 'active' : ''}`} onClick={() => setTab('proofs')}>
           Lean 4 Proofs ({meta?.theorems.length} Theorems)
+        </button>
+        <button className={`tab-btn ${tab === 'conflicts' ? 'active' : ''}`} onClick={() => setTab('conflicts')}>
+          Top-k Conflict Guardrail (4 Scenarios)
         </button>
       </nav>
 
@@ -575,6 +579,8 @@ export default function App() {
           <pre className="lean-code"><code>{meta.lean_source}</code></pre>
         </section>
       )}
+
+      {tab === 'conflicts' && <ConflictGuardrail />}
     </div>
   )
 }
