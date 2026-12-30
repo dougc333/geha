@@ -4,6 +4,10 @@ function docSlug(document: string): string {
   return document.replace(/[^a-zA-Z0-9._-]+/g, '__')
 }
 
+// Saved files sit beside index.html, which is not always at the top of the host: GitHub Pages serves the site
+// from /geha/document-ingestion/. The saved JSON still says /saved/..., so put the site's own path in front.
+const savedUrl = (path: string): string => `${import.meta.env.BASE_URL}${path.slice(1)}`
+
 export class RunClient {
   private source?: EventSource
   private replayTimers: number[] = []
@@ -69,7 +73,7 @@ export class RunClient {
   async documents(): Promise<{ documents: DemoDocument[]; default: string }> {
     const isStatic = await this.ensureMode()
     if (isStatic) {
-      const res = await fetch('/saved/documents.json')
+      const res = await fetch(savedUrl('/saved/documents.json'))
       if (!res.ok) throw new Error(`Could not load saved documents (${res.status})`)
       return res.json()
     }
@@ -89,7 +93,7 @@ export class RunClient {
       const slug = docSlug(document)
       return {
         run_id: `sim-${provider}-${Date.now()}`,
-        events: `/saved/events/${slug}.json`,
+        events: savedUrl(`/saved/events/${slug}.json`),
         layout,
       }
     }
@@ -118,7 +122,7 @@ export class RunClient {
     const isStatic = await this.ensureMode()
     if (isStatic) {
       const slug = docSlug(document)
-      const res = await fetch(`/saved/previous/${slug}.json`)
+      const res = await fetch(savedUrl(`/saved/previous/${slug}.json`))
       if (!res.ok) return { available: false, pages: {}, runs: [] }
       return res.json()
     }
@@ -134,7 +138,7 @@ export class RunClient {
   }> {
     const isStatic = await this.ensureMode()
     if (isStatic) {
-      const res = await fetch(`/saved/traces/${docSlug(document)}__${docSlug(runId)}.json`)
+      const res = await fetch(savedUrl(`/saved/traces/${docSlug(document)}__${docSlug(runId)}.json`))
       if (!res.ok) return { run_id: runId, source: 'static', events: [] }
       return res.json()
     }
@@ -150,7 +154,7 @@ export class RunClient {
     spec_json: string
   }> {
     const isStatic = await this.ensureMode()
-    const url = isStatic ? '/saved/bendamustine-code-spec.json' : '/api/bendamustine-code-spec'
+    const url = isStatic ? savedUrl('/saved/bendamustine-code-spec.json') : '/api/bendamustine-code-spec'
     const res = await fetch(url)
     if (!res.ok) throw new Error(`Could not load Bendamustine code/spec (${res.status})`)
     return res.json()
@@ -199,7 +203,8 @@ export class RunClient {
 
   artifact(path?: string): string {
     if (!path) return ''
-    if (path.startsWith('/saved/') || path.startsWith('http://') || path.startsWith('https://')) {
+    if (path.startsWith('/saved/')) return savedUrl(path)
+    if (path.startsWith('http://') || path.startsWith('https://')) {
       return path
     }
     return `/api/artifact?path=${encodeURIComponent(path)}`
@@ -208,7 +213,7 @@ export class RunClient {
   bolLayoutPdf(document: string, sourcePdf: string | undefined, layout: BillOfLadingLayout): string {
     if (!sourcePdf) return ''
     if (this.staticMode || sourcePdf.startsWith('/saved/')) {
-      return `/saved/layout-overlays/${docSlug(document)}__${docSlug(layout)}.pdf`
+      return savedUrl(`/saved/layout-overlays/${docSlug(document)}__${docSlug(layout)}.pdf`)
     }
     return `/api/bill-of-lading/layout-pdf?path=${encodeURIComponent(sourcePdf)}&layout=${encodeURIComponent(layout)}`
   }
