@@ -242,6 +242,7 @@ export default function App() {
           <p className="subtitle">
             Exhaustive Lean 4 proof oracle (<span className="mono">Eligibility.lean</span>) linked directly to verbatim sentences highlighted in <span className="mono">{meta?.brochure}</span>
           </p>
+          <p className="subtitle">This is not a GEHA website. For enrollment decisions, use the brochure or contact BENEFEDS.</p>
         </div>
         <span className="verdict-pill v-yes">✓ lean Eligibility.lean verified</span>
       </header>
