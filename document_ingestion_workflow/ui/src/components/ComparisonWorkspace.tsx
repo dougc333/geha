@@ -36,16 +36,21 @@ export class ComparisonWorkspace extends DemoComponent<Record<string, never>, { 
 
   render() {
     const {
-      before, after, activeView, selectView, artifactUrl, countdown,
+      before, after, activeView, selectView, artifactUrl, bolLayoutPdfUrl, countdown,
       pageComparisons, savedRuns, runView, selectRunView,
       selectedComparisonPage, selectComparisonPage, status,
+      selectedDocument, showBolLayoutLines, toggleBolLayoutLines,
     } = this.context
+    const isBillOfLading = selectedDocument === 'forms/bill-of-lading.pdf' || selectedDocument === 'forms/bill_of_lading_alt_2.pdf'
     const artifact = activeView === 'before' ? before : after
     const native = artifact?.mode === 'native'
     const waiting = !artifact
+    const selectedSavedRun = runView === 'current'
+      ? undefined
+      : savedRuns.find((run) => run.run_id === runView)
     const comparisons = runView === 'current'
       ? pageComparisons
-      : savedRuns.find((run) => run.run_id === runView)?.pages ?? {}
+      : selectedSavedRun?.pages ?? {}
     const pages = Object.entries(comparisons)
       .filter(([, comparison]) => comparison.before && comparison.after)
       .map(([page]) => Number(page))
@@ -81,11 +86,18 @@ export class ComparisonWorkspace extends DemoComponent<Record<string, never>, { 
             </div>
           )}
           {savedRuns.length > 0 && (
-            <select value={runView} onChange={(event) => selectRunView(event.target.value)}
-              className="rounded-xl border border-white/10 bg-slate-950 px-3 py-2 text-xs font-bold text-slate-300">
-              <option value="current">Current run</option>
-              {savedRuns.map((run) => <option key={run.run_id} value={run.run_id}>Saved run · {run.run_id}</option>)}
-            </select>
+            <div className="flex min-w-0 flex-col gap-1">
+              <select value={runView} onChange={(event) => selectRunView(event.target.value)}
+                className="rounded-xl border border-white/10 bg-slate-950 px-3 py-2 text-xs font-bold text-slate-300">
+                <option value="current">Current run</option>
+                {savedRuns.map((run) => <option key={run.run_id} value={run.run_id}>Saved run · {run.run_id}</option>)}
+              </select>
+              {selectedSavedRun?.run_dir && (
+                <div className="max-w-xl select-all break-all font-mono text-[10px] text-slate-400" title={selectedSavedRun.run_dir}>
+                  {selectedSavedRun.run_dir}
+                </div>
+              )}
+            </div>
           )}
           {native ? (
             <div className="rounded-xl bg-emerald-300/10 px-4 py-2 text-xs font-bold text-emerald-200">Local extraction · no correction loop</div>
@@ -99,6 +111,18 @@ export class ComparisonWorkspace extends DemoComponent<Record<string, never>, { 
               After correction
             </button>
           </div> : null}
+          {artifact && isBillOfLading && (
+            <button type="button"
+              onClick={toggleBolLayoutLines}
+              aria-pressed={showBolLayoutLines}
+              className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                showBolLayoutLines
+                  ? 'border-cyan-300 bg-cyan-300/20 text-cyan-100 hover:bg-cyan-300/30'
+                  : 'border-cyan-300/30 text-cyan-200 hover:bg-cyan-300/10'
+              }`}>
+              {showBolLayoutLines ? 'Hide layout lines' : 'Draw layout lines'}
+            </button>
+          )}
           {artifact && <button type="button"
             onClick={() => this.setState({ sourceMinimized: !this.state.sourceMinimized })}
             aria-pressed={this.state.sourceMinimized}
@@ -110,7 +134,11 @@ export class ComparisonWorkspace extends DemoComponent<Record<string, never>, { 
           <div ref={this.splitRef} className={this.state.sourceMinimized ? 'min-h-[640px]' : 'comparison-split min-h-[640px]'}
             style={{ '--pdf-pane-width': `${this.state.sourceWidth}%` } as React.CSSProperties}>
             {!this.state.sourceMinimized && <>
-              <ArtifactPanel label="Authoritative source" kind="PDF page" url={artifactUrl(artifact.source_pdf)} />
+              <ArtifactPanel
+                label={isBillOfLading && showBolLayoutLines ? 'Authoritative source · layout lines' : 'Authoritative source'}
+                kind="PDF page"
+                url={isBillOfLading && showBolLayoutLines ? bolLayoutPdfUrl(artifact.source_pdf) : artifactUrl(artifact.source_pdf)}
+              />
               <div role="separator" aria-label="Resize PDF and HTML panes" aria-orientation="vertical"
                 aria-valuemin={20} aria-valuemax={80} aria-valuenow={this.state.sourceWidth}
                 tabIndex={0} title="Drag to resize PDF and HTML panes"

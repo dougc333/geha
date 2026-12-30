@@ -40,6 +40,7 @@ COPY crawl_dir/raw/forms /app/crawl_dir/raw/forms
 COPY crawl_dir/raw/research/ey-limra-workforce-benefits-study-final-2025.pdf /app/crawl_dir/raw/research/ey-limra-workforce-benefits-study-final-2025.pdf
 COPY crawl_dir/raw/benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf /app/crawl_dir/raw/benefits_research/files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey.pdf
 COPY bounding_box/annotations/research/ey-limra-workforce-benefits-study-final-2025/figure-specs /app/bounding_box/annotations/research/ey-limra-workforce-benefits-study-final-2025/figure-specs
+COPY crawl_dir/coverage_tables/specs/docling/geha-coverage-policy-bendamustine.json /app/crawl_dir/coverage_tables/specs/docling/geha-coverage-policy-bendamustine.json
 COPY PDF_processing/bill_lading /app/PDF_processing/bill_lading
 
 ARG APP_BUILD_REVISION=unknown

@@ -41,6 +41,9 @@ def main() -> None:
         delay = float(job.payload.get("delay_seconds", 0))
         provider = str(job.payload.get("provider", "anthropic"))
         layout = str(job.payload.get("layout", "gpt4o_only_8block_ocr.py"))
+        source_run_id = job.payload.get("source_run_id")
+        if source_run_id is not None:
+            source_run_id = str(source_run_id) or None
         run_record = store.get(run_id)
 
         if run_record is None:
@@ -66,7 +69,14 @@ def main() -> None:
         heartbeat.start()
         try:
             LOGGER.info("Starting run %s for %s", run_id, document)
-            IngestionDemoAgent(DurableRun(store, run_id), document, delay, provider, layout).execute()
+            IngestionDemoAgent(
+                DurableRun(store, run_id),
+                document,
+                delay,
+                provider,
+                layout,
+                source_run_id=source_run_id,
+            ).execute()
             queue.acknowledge(job)
             LOGGER.info("Finished run %s", run_id)
         except Exception as exc:

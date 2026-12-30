@@ -86,6 +86,13 @@ class RunStore:
             ).fetchone()
         return dict(row) if row is not None else None
 
+    def run_ids_with_events(self) -> set[str]:
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT run_id FROM runs WHERE last_event_seq > 0"
+            ).fetchall()
+        return {str(row["run_id"]) for row in rows}
+
     def mark_running(self, run_id: str) -> None:
         now = _utc_now()
         with self._connect() as connection:
