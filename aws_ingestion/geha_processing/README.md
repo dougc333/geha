@@ -23,7 +23,7 @@ provider adapters, and user interfaces; shared mechanics live here.
 ## Consumers
 
 The shared package is used by `advanced_rag`, `aws_rag`, `crawl_dir`,
-`chunking_benchmarks_RAG`, `bounding_box`, `e2e_RAG`, `e2e_bm25vector`,
+`chunking_benchmarks_RAG`, `bounding_box`,
 `contextual_retrieval_dashboard`, `finetuning`, `finetuning_LLM_LORA`, and
 `hybrid_docling_chunking`.
 

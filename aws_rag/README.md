@@ -113,8 +113,8 @@ The query side, the UI plus the search API with BM25, vector, hybrid, the LLM
 reranker and grounded answers, is a FastAPI app in a Lambda behind a public
 Function URL.
 
-This project started as a port of `../e2e_bm25vector`, and that Vercel
-deployment has been retired. The code here is now the source of truth.
+This project started as a port of `e2e_bm25vector`, a Vercel app that has since
+been removed from this repo. The code here is now the source of truth.
 
 ```
 S3 raw bucket (*.pdf)
