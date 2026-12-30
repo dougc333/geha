@@ -98,13 +98,6 @@ right row but the assembled prompt omits its table, qualifier, note or
 exception. It holds child-row ranking constant while comparing flat rows,
 parent tables and parent tables with attached explanatory text.
 
-### [`context_compiler`](context_compiler/README.md)
-
-A demonstration comparing a plain agent that resends full history with agents
-that compile each prompt from a complete event log. It measures cumulative
-cost, recall and prompt-cache behavior to show when selective context saves
-tokens and when breaking a cached prefix makes it more expensive.
-
 ### [`contextual_retrieval_dashboard`](contextual_retrieval_dashboard/README.md)
 
 A React workbench for generating and inspecting contextual retrieval over the
