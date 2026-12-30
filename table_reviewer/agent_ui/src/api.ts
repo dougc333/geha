@@ -38,7 +38,7 @@ type Recording = { agents: Record<Mode, Agent[]>; status: Status; states: Machin
 export const FIXED = import.meta.env.MODE === 'fixed';
 
 let recording: Promise<Recording> | undefined;
-const recorded = () => (recording ??= fetch('/fixed_chats.json').then((response) => {
+const recorded = () => (recording ??= fetch(`${import.meta.env.BASE_URL}fixed_chats.json`).then((response) => {
   if (!response.ok) throw new Error('The recorded chats could not be loaded.');
   return response.json();
 }).catch((error) => { recording = undefined; throw error; }));
