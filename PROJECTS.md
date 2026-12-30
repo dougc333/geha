@@ -143,13 +143,6 @@ plans and premiums, while policy Q&A combines local retrieval, structured
 benefit data, DSPy generation, citations and safety checks. It also includes a
 retrieval-comparison workspace and evaluation suites.
 
-### [`duplicate_chunks`](duplicate_chunks/README.md)
-
-A React/Vite/TypeScript application for finding, measuring and reviewing
-duplicate chunks in the canonical corpus. It separates corpus analysis from UI
-serving and uses validated data files plus shared client state to make overlap
-and duplication inspectable.
-
 ### [`finetuning`](finetuning/README.md)
 
 A small demonstration of contrastively fine-tuning `BAAI/bge-base-en-v1.5` for

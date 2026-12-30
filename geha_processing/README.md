@@ -43,7 +43,3 @@ Project directories may retain Python only when it is an application boundary:
 a CLI entrypoint, Streamlit/UI adapter, Lambda or MCP handler, deployment glue,
 test, or a compatibility import. Reusable algorithms and services belong under
 `geha_processing`.
-
-The `legacy/` subtree contains centralized rollback copies from mechanical
-migrations. Nothing should import from it; active compatibility modules import
-the canonical packages above.
