@@ -37,7 +37,7 @@ async def temporal_client() -> Client:
     try:
         return await Client.connect(ADDRESS)
     except RPCError as error:
-        raise ToolError("Temporal is unavailable at 127.0.0.1:7243") from error
+        raise ToolError(f"Temporal is unavailable at {ADDRESS}") from error
 
 
 @server.tool()
