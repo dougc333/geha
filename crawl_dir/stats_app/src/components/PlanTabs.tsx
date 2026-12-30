@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { apiJson, errorText } from '../http'
+import { apiJson, errorText, fileUrl } from '../http'
 import { card, errorBox, field, okBox, primary, secondary } from '../ui'
 import { useAuth } from '../useAuth'
 import { QueueCard } from './QueueCard'
@@ -169,7 +169,7 @@ function IndexCard({ index }: { index: Index }) {
             <ul className="mt-2 grid gap-2">
               {index.documents.map((doc) => (
                 <li key={doc.sha256} className="text-xs">
-                  <a className="break-words text-sky-800 underline" href={`/api/plan-indexes/pdf?sha256=${doc.sha256}`}>{fileName(doc.rel_path)}</a>
+                  <a className="break-words text-sky-800 underline" href={fileUrl(`/api/plan-indexes/pdf?sha256=${doc.sha256}`)}>{fileName(doc.rel_path)}</a>
                   <span className="block text-slate-500">
                     {doc.pages} pages {doc.long && <LongBadge />}
                     {doc.pages_without_text > 0 && ` · ${doc.pages_without_text} pages have no chunks and can't be searched`}
@@ -281,7 +281,7 @@ function Results({ index, hits }: { index: Index; hits: Hit[] | null }) {
       <ol className="grid min-w-0 grid-cols-1 gap-2">
         {hits?.map((hit, i) => (
           <li key={i} className="rounded-lg border border-slate-200 p-3 text-sm">
-            <a className="font-semibold break-words text-sky-800 underline" href={`/api/plan-indexes/pdf?sha256=${hit.sha256}#page=${pageList(hit.page)[0]}`}>
+            <a className="font-semibold break-words text-sky-800 underline" href={fileUrl(`/api/plan-indexes/pdf?sha256=${hit.sha256}#page=${pageList(hit.page)[0]}`)}>
               {fileName(hit.rel_path)}, {pageText(hit.page)}
             </a>
             <p className="text-xs text-slate-500">

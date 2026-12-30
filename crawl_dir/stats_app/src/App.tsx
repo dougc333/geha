@@ -12,7 +12,8 @@ import { JsonInspectorTab } from './components/JsonInspectorTab'
 import { LabelsTab } from './components/LabelsTab'
 import { ParetoSchedulerTab } from './components/ParetoSchedulerTab'
 import { PipelineTab } from './components/PipelineTab'
-import { errorText } from './http'
+import { READ_ONLY, errorText } from './http'
+import { recordedAt } from './saved'
 import { fetchRawAnalysis, saveReviewUpdates, scanRawAnalysis } from './rawApi'
 import type { ReviewUpdateInput } from './rawApi'
 import type { IngestionSchedule, RawAnalysisBundle } from './rawTypes'
@@ -46,7 +47,8 @@ export default function App() {
   const { me, can, signOut } = useAuth()
   const [changingPassword, setChangingPassword] = useState(false)
   const route = useRoute()
-  const tabs = TABS.filter((t) => can(t.needs))
+  // The State Machine RAG tab is empty for now, so the website leaves it out.
+  const tabs = TABS.filter((t) => can(t.needs) && !(READ_ONLY && t.id === 'state-machine'))
   const activeTab = tabs.find((t) => t.id === route.tab)?.id ?? tabs[0].id
   const [bundle, setBundle] = useState<RawAnalysisBundle | null>(null)
   const [loading, setLoading] = useState(true)
@@ -119,9 +121,17 @@ export default function App() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-slate-600">{me.username} · {me.role}</span>
-            <button type="button" className={secondary} onClick={() => setChangingPassword(true)}>Change password</button>
-            <button type="button" className={secondary} onClick={() => void signOut()}>Sign out</button>
+            {READ_ONLY ? (
+              <p className="text-slate-600">
+                Read-only copy, recorded {new Date(recordedAt()).toLocaleDateString()}. This is not a GEHA website.
+              </p>
+            ) : (
+              <>
+                <span className="text-slate-600">{me.username} · {me.role}</span>
+                <button type="button" className={secondary} onClick={() => setChangingPassword(true)}>Change password</button>
+                <button type="button" className={secondary} onClick={() => void signOut()}>Sign out</button>
+              </>
+            )}
           {RAW_TABS.includes(activeTab) && can('corpus.scan') && (
             <button
               type="button"
