@@ -98,7 +98,6 @@ repo's PRs already do that ("Not run against a real model"); keep doing it.
 |---|---|---|
 | Agentic search retrieval | `agentic_search/evals/retrieval_benchmark.py`, `check_retrieval_thresholds.py` | `retrieval_questions.jsonl`, `multipaper_retrieval_questions.jsonl`, `retrieval_results.md` |
 | Agentic search corpus answers | `agentic_search_corpus/evals/{compare,gemma_answer_benchmark,mimo_answer_benchmark,retrieval_benchmark}.py` | `queries.jsonl`, `*_results.md` |
-| AWS RAG | `aws_rag/evals/run_eval.py`; guard: `run_guard_eval.py` | see `aws_rag/tests/test_eval_runner.py` |
 | Chunking | `chunking_benchmarks_RAG/benchmark_chunkers.py`, `evaluate_*.py` | billing codes, policy sections, conditions |
 | Table RAG | `avoid_failed_rag/table_RAG/evaluate.py`, `evaluate_preference_rows.py` | |
 | Dental chatbot | `dspy_dental_chatbot/src/{compare_jev_dspy,compare_trajectories,compare_parsers,evaluate_policy_qa,agent_member,agent_member_browser}.py` | `dspy_dental_chatbot/runs/` |

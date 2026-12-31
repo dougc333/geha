@@ -21,7 +21,6 @@ Each subfolder has its own README with setup and results.
 | [`agentic_search_corpus`](agentic_search_corpus/README.md) | The agentic search code over canonical dental page Markdown | BM25 / vector / hybrid + agentic answers |
 | [`dspy_dental_chatbot`](dspy_dental_chatbot/README.md) | FEDVIP enrollment state machine, DSPy/JEV normalizers, and cited dental policy Q&A | Deterministic workflow + DSPy programs |
 | [`mcp_benefits_server`](mcp_benefits_server/README.md) | MCP server for dental and coverage-policy tools with a promotion standard | Deterministic tools, tiered by deployment |
-| [`aws_rag`](aws_rag/README.md) | Serverless AWS RAG over 203 ML papers | Hybrid BM25/pgvector + RRF + rerank |
 | [`hapi`](hapi/README.md) | Local HAPI FHIR server with Synthea patients; claim insights, fraud and agent demos | FHIR tools, tool-calling agents |
 | `finetuning` | Slides: fine-tuning EmbeddingGemma for insurance retrieval | — |
 | `docs` | Shared diagrams (RAG variants, agent loop vs harness, context window) and slide decks | — |
@@ -92,12 +91,6 @@ corpus variant runs the same loop over the canonical dental page Markdown with
 BM25, vector or hybrid retrieval. The chat UI and PDF viewer come from the
 [Lightning AI document chat template](https://lightning.ai/lightning-ai/templates/document-chat-assistant-using-rag?section=featured).
 
-### Cloud RAG
-
-- `aws_rag`: hybrid BM25 + pgvector, RRF and Bedrock reranking reach hit@5 0.95
-  and MRR@10 0.88. Chat endpoint:
-  https://pdh62b4ddxm6mw7aokdbtwream0nupph.lambda-url.us-west-2.on.aws/chat
-
 ## Chatbots and tools
 
 - **Enrollment** (`dspy_dental_chatbot`): matching a member to a plan is a
@@ -117,8 +110,7 @@ BM25, vector or hybrid retrieval. The chat UI and PDF viewer come from the
 
 [GEHA CI](.github/workflows/ci.yml) runs on pull requests and pushes to `main`:
 `chunking_benchmarks_RAG` and `agentic_search` unit tests, the `crawl_dir` MCP
-server tests, the standalone table RAG and `aws_rag` unit
-tests, and retrieval benchmarks for `aws_rag` (62 questions) and
+server tests, the standalone table RAG tests, and a retrieval benchmark for
 `agentic_search`. Tests use local fixtures and need no API key, live database or
 model download. Database-backed evaluations, vision review and deployment
 tests stay manual. CI does not certify clinical correctness or HIPAA compliance.

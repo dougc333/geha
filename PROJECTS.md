@@ -38,8 +38,8 @@ no implementation or README yet and should not be treated as an active system.
 Two bounded search workflows over scientific papers: a fixed corrective-RAG
 LangGraph loop inspired by CRAG/Self-RAG and a model-directed ReAct loop. The
 corrective workflow retrieves, reranks, grades evidence, rewrites weak queries,
-checks support and can use either a local Chroma corpus or the deployed
-`aws_rag` retrieval service.
+checks support and can use either a local Chroma corpus or the deployed AWS
+retrieval service (stack `sam-app`; its code was removed from this repo).
 
 ### [`agentic_search_corpus`](agentic_search_corpus/README.md)
 
@@ -59,14 +59,6 @@ documented reusable application.
 
 An empty placeholder reserved for future AWS context-management work. It has no
 implementation or README yet.
-
-### [`aws_rag`](aws_rag/README.md)
-
-A serverless multimodal RAG platform over 203 public machine-learning papers.
-It combines BM25 and pgvector retrieval with reciprocal-rank fusion, Bedrock
-reranking, cited generation, Langfuse tracing and Docling-derived text, table
-and figure chunks. It also exposes retrieval without generation for other
-bounded agent workflows.
 
 ### [`bounding_box`](bounding_box/README.md)
 

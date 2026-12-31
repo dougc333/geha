@@ -6,7 +6,7 @@ This project implements two bounded search workflows over scientific papers:
 - a model-directed ReAct loop in `src/react_rag.py`.
 
 The corrective loop can search either locally indexed PDFs or the deployed
-`aws_rag` paper corpus. AWS mode uses the existing hybrid retrieval and reranking
+AWS paper corpus (stack `sam-app`, whose code was removed from this repo). AWS mode uses the existing hybrid retrieval and reranking
 service and does not open the local Chroma index.
 
 ## Corrective-RAG workflow
@@ -328,10 +328,6 @@ incorrectly-unanswerable label.
 22. **Orca training cost** (`unanswerable`) — How many dollars did it cost to
     train Orca?
     - Correct behavior: abstain; the answer is not present in the benchmark corpus.
-
-`aws_rag/scripts/load_local_aws_env.sh` is separate and is needed only for local
-database administration, such as applying `schema.sql` with `psql`. It is not
-needed by `run_aws_agentic.sh`.
 
 ## Multi-part demonstration query
 
