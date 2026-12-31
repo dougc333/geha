@@ -92,7 +92,7 @@ class RagasEvaluator:
             )
         except ImportError as error:
             raise RuntimeError(
-                "Ragas is not installed. Install aws_ingestion/evals/requirements.txt first."
+                "Ragas is not installed. Install advanced_rag/evals/requirements.txt first."
             ) from error
 
         client = OpenAI()
