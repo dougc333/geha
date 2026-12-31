@@ -342,12 +342,11 @@ before/after stage remains visible during a live run.
 
 ## Tests
 
-Run the backend unit tests from the repository root:
+Run all tests from the repository root (GitHub runs them on every pull request):
 
 ```bash
 cd /Users/dc/geha
-source .venv/bin/activate
-python -m unittest document_ingestion_workflow.test_backend
+uv run --no-sync --with pytest --with playwright --with 'mcp>=1.30,<2' python -m pytest -q document_ingestion_workflow
 ```
 
 Build the frontend as its compile-time check:

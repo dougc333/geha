@@ -110,8 +110,8 @@ BM25, vector or hybrid retrieval. The chat UI and PDF viewer come from the
 
 [GEHA CI](.github/workflows/ci.yml) runs on pull requests and pushes to `main`:
 `chunking_benchmarks_RAG` and `agentic_search` unit tests, the `crawl_dir` MCP
-server tests, the standalone table RAG tests, and a retrieval benchmark for
-`agentic_search`. Tests use local fixtures and need no API key, live database or
+server tests, the standalone table RAG tests, all `temporal_crawler` and
+`document_ingestion_workflow` tests, and a retrieval benchmark for `agentic_search`. Tests use local fixtures and need no API key, live database or
 model download. Database-backed evaluations, vision review and deployment
 tests stay manual. CI does not certify clinical correctness or HIPAA compliance.
 

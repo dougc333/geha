@@ -236,8 +236,7 @@ def verify_review_queues(fixture):
         expect(page.get_by_role("button", name="table 1 Docling")).to_be_visible()
         assert not (target / "review.json").exists()
         extract = page.get_by_role("button", name="Extract", exact=True)
-        extract.click()
-        expect(page.get_by_role("alert")).to_have_text("Approve the current boxes before extracting.")
+        expect(extract).to_be_disabled()
         address = "http://127.0.0.1:4191/api/documents/microsoft/pages/34/extract"
         response = page.request.post(address, data={"revision": 0})
         assert response.status == 409 and response.json()["detail"] == "Approve the current boxes before extracting."
@@ -292,9 +291,9 @@ def verify_review_queues(fixture):
         rerun = page.get_by_role("button", name="Re-extract", exact=True)
         expect(rerun).to_be_enabled()
         expect(page.get_by_text("Review needed", exact=True)).to_be_visible()
-        expect(timeline.get_by_text("Writing verification.json", exact=True)).to_be_visible()
-        timeline.get_by_text("Extraction progress", exact=True).click()
         expect(timeline.get_by_text("Writing verification.json", exact=True)).to_be_hidden()
+        timeline.get_by_text("Extraction progress", exact=True).click()
+        expect(timeline.get_by_text("Writing verification.json", exact=True)).to_be_visible()
         with page.expect_response(address) as second_response:
             rerun.click()
         assert second_response.value.json()["attempt"] == 2
@@ -352,7 +351,7 @@ def verify_document_drawing(fixture):
         existing = common.read_json(fixture / "pages" / "page-0034" / "review.json")
         frame = second.bounding_box()
         assert frame and frame["y"] + 150 < 1050
-        page.get_by_label("New box type").select_option("figure")
+        page.get_by_role("button", name="Add figure", exact=True).click()
         page.mouse.move(frame["x"] + 65, frame["y"] + 45)
         page.mouse.down()
         page.mouse.move(frame["x"] + 270, frame["y"] + 150, steps=6)

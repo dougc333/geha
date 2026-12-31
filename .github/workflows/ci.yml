@@ -68,6 +68,46 @@ jobs:
         run: uv run --no-sync --with 'mcp>=1.2,<2' python -m unittest crawl_dir.tests.test_mcp_server -v
       - name: Check context-assembly dashboard data matches the answer results
         run: uv run --no-sync python -m unittest context_assembly_benchmarks.test_dashboard_data -v
+      - name: Run document_ingestion_workflow tests (fake queue and models)
+        run: uv run --no-sync --with pytest --with playwright --with 'mcp>=1.30,<2' python -m pytest -q document_ingestion_workflow
+
+  temporal-crawler-tests:
+    name: temporal_crawler tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.28"
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: temporal_crawler/src/ui/package-lock.json
+      - name: Build the review page
+        working-directory: temporal_crawler/src/ui
+        run: |
+          npm ci
+          npm run build
+      - name: Install the test packages and a browser
+        env:
+          # Where the app itself looks for its browser.
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/temporal_crawler/src/.cache/browsers
+        run: |
+          uv venv --python 3.12
+          uv pip install -r temporal_crawler/src/requirements-test.txt
+          .venv/bin/playwright install --with-deps chromium
+      - name: Run every test file (no Docling, model or network)
+        run: |
+          result=0
+          for test in temporal_crawler/src/test_*.py; do
+            echo "::group::$test"
+            .venv/bin/python -B "$test" || { result=1; echo "::error::$test failed"; }
+            echo "::endgroup::"
+          done
+          exit $result
 
   agentic-search-retrieval-benchmark:
     name: agentic_search dense retrieval benchmark
