@@ -39,6 +39,16 @@ class EnrollmentState(TypedDict, total=False):
     newly_eligible_signal: bool
 
 
+RESTART = {"restart", "start over", "reset"}
+# The checkpointer merges updates into the saved state, so a new session must blank every old answer.
+CLEARED: EnrollmentState = {
+    "member_type": "", "status": "", "enrollment_opportunity": "",
+    "enrollment_reason": "", "eligibility_status": "", "enrollment": "",
+    "state_code": "", "zip_code": "", "rate_code": "", "dental_need": "",
+    "recommended_plan": "", "selected_plan": "", "premium": "", "qle_event": "",
+    "qle_decision": {}, "jev_diagnostic": {}, "newly_eligible_signal": False,
+}
+
 MEMBER_TYPES = {
     "1": "active_employee",
     "2": "federal_retiree",
@@ -409,12 +419,10 @@ class DentalEnrollmentGraph:
                 + ", ".join(options[:-1]) + " or " + options[-1] + ".")
 
     def start(self, _: EnrollmentState) -> EnrollmentState:
-        return {"stage": "member_type", "response": self._prompt("member_type"), "complete": False}
+        return {**CLEARED, "stage": "member_type", "response": self._prompt("member_type"), "complete": False}
 
     def process(self, state: EnrollmentState) -> EnrollmentState:
         stage, message = state.get("stage", "member_type"), state.get("message", "")
-        if message.strip().lower() in {"restart", "start over", "reset"}:
-            return self.start({})
         update: EnrollmentState = {
             "jev_diagnostic": {},
             "newly_eligible_signal": bool(
@@ -637,15 +645,7 @@ class DentalEnrollmentGraph:
             " Select an allowed action through BENEFEDS.gov or call 1-877-888-3337."
             f"\n\n{policy_table}\n\nThis QLE session is complete. Click **Start over** to begin a new enrollment session."
         )
-        cleared: EnrollmentState = {
-            "stage": "complete", "response": result,
-            "complete": True, "member_type": "", "status": "", "enrollment_opportunity": "",
-            "enrollment_reason": "", "eligibility_status": "", "enrollment": "",
-            "state_code": "", "zip_code": "", "rate_code": "", "dental_need": "",
-            "recommended_plan": "", "selected_plan": "", "premium": "", "qle_event": "",
-            "qle_decision": {},
-        }
-        return cleared
+        return {**CLEARED, "stage": "complete", "response": result, "complete": True}
 
     @staticmethod
     def route_after_start(_: EnrollmentState) -> str:
@@ -660,7 +660,7 @@ class DentalEnrollmentGraph:
 
         def entry(state: EnrollmentState) -> str:
             stage = state.get("stage", "")
-            if not stage:
+            if not stage or state.get("message", "").strip().lower() in RESTART:
                 return "start"
             if stage == "qle_event":
                 return "qle_route_event"

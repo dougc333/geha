@@ -35,7 +35,7 @@ from dspy_dental_chatbot.src.guide_tables import GuideTables  # noqa: E402
 
 @lru_cache(maxsize=1)
 def _guide() -> GuideTables:
-    return GuideTables(page_root("dental", GUIDE_DOCUMENT, allow_candidate=True))
+    return GuideTables()
 
 
 # --- production: deterministic lookups ------------------------------------------------

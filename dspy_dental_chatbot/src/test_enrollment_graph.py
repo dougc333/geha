@@ -15,12 +15,41 @@ class GuideTableTests(unittest.TestCase):
         self.assertEqual(self.tables.rate_code("MO", "72601"), "1")
         self.assertEqual(self.tables.rate_code("MO", "64063"), "2")
 
+    def test_rows_that_wrap_or_follow_a_wrapped_row(self):
+        for state, zip_code, code in [("TX", "75201", "2"), ("TX", "77002", "2"), ("OH", "44113", "2"), ("OH", "43701", "2"),
+                                      ("MD", "20814", "4"), ("MD", "21201", "4"), ("MD", "21801", "2"), ("MA", "02108", "4"),
+                                      ("KY", "40202", "1"), ("MN", "55901", "2"), ("MN", "56301", "3")]:
+            with self.subTest(state=state, zip_code=zip_code):
+                self.assertEqual(self.tables.rate_code(state, zip_code), code)
+
+    def test_every_prefix_has_at_most_one_listed_row(self):
+        for state in {row["state"] for row in self.tables.rate_rows}:
+            rows = [row for row in self.tables.rate_rows if row["state"] == state]
+            self.assertLessEqual(sum(row["rest"] for row in rows), 1, state)
+            for prefix in range(1000):
+                self.assertLessEqual(sum(low <= prefix <= high for row in rows for low, high in row["prefixes"]), 1, (state, prefix))
+
+    def test_every_premium_exists(self):
+        self.assertEqual(len(self.tables.premiums), 60)
+
     def test_premiums(self):
         self.assertEqual(self.tables.premium("High", "Retired", "Self Plus One", "4"), "$112.84")
         self.assertEqual(self.tables.premium("Standard", "Employed", "Self Only", "1"), "$10.82")
 
 
 class EnrollmentFlowTests(unittest.TestCase):
+    def test_start_over_forgets_every_answer(self):
+        fresh = DentalEnrollmentGraph(jev=lambda *_: None).reply("", "fresh")[1]
+        for messages in (["1", "I was just hired"], ["1", "2", "2"], ["1", "1", "3", "TX", "75201", "1", "2"]):
+            for word in ("start over", "Restart", "reset"):
+                with self.subTest(messages=messages, word=word):
+                    bot = DentalEnrollmentGraph(jev=lambda *_: None)
+                    for message in ["", *messages]:
+                        bot.reply(message, "t")
+                    state = bot.reply(word, "t")[1]
+                    self.assertEqual({**state, "message": ""}, {**fresh, "message": ""})
+                    self.assertEqual([bot.reply(m, "t")[1]["stage"] for m in ("1", "2", "2")][-1], "qle_event")
+
     def test_standard_flow(self):
         bot = DentalEnrollmentGraph(jev=lambda *_: None)
         thread = "standard"
