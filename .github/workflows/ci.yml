@@ -92,6 +92,9 @@ jobs:
           npm ci
           npm run build
       - name: Install the test packages and a browser
+        env:
+          # Where the app itself looks for its browser.
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/temporal_crawler/src/.cache/browsers
         run: |
           uv venv --python 3.12
           uv pip install -r temporal_crawler/src/requirements-test.txt
