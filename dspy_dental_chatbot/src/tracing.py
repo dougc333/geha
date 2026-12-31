@@ -7,7 +7,7 @@ as generations with token usage. Traces are tagged "dental-enrollment" plus the
 parsing mode and anything in TRACE_TAGS (e.g. "simulated").
 
 Off unless DENTAL_TRACING=1. Keys then come from LANGFUSE_PUBLIC_KEY /
-LANGFUSE_SECRET_KEY, or, if those aren't set, from the aws_rag SSM parameters
+LANGFUSE_SECRET_KEY, or, if those aren't set, from the SSM parameters
 /rag-demo/langfuse-public-key and -secret-key. With no keys, tracing stays off.
 """
 

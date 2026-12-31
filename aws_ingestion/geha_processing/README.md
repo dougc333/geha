@@ -22,7 +22,7 @@ provider adapters, and user interfaces; shared mechanics live here.
 
 ## Consumers
 
-The shared package is used by `advanced_rag`, `aws_rag`, `crawl_dir`,
+The shared package is used by `advanced_rag`, `crawl_dir`,
 `chunking_benchmarks_RAG`, `bounding_box`,
 `contextual_retrieval_dashboard`, `finetuning`, and `finetuning_LLM_LORA`.
 
