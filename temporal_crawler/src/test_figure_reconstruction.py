@@ -57,3 +57,8 @@ def test_correction_loop_and_deterministic_spec():
         assert reconstruction["spec_verification"]["status"] == "passed"
         assert reconstruction["spec_verification"]["uses_llm"] is False
         assert final["spec_approval"]["approved"] is True
+
+
+if __name__ == "__main__":
+    test_correction_loop_and_deterministic_spec()
+    print("ok")

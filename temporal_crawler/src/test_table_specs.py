@@ -1,5 +1,9 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+
+import pymupdf as fitz
 
 import documents
 import review
@@ -34,9 +38,26 @@ class TableSpecTests(unittest.TestCase):
         self.assertEqual(table_specs.place({**box, "t": 100, "b": 150, "coord_origin": "TOPLEFT"}, 800), [10, 100, 90, 150])
 
     def test_building_does_not_read_a_saved_pdf_again(self):
-        with patch.object(table_specs, "converter", side_effect=AssertionError("Docling started")):
-            for document in table_specs.DOCUMENTS:
-                self.assertTrue(table_specs.read_pdf(document)["files"])
+        class Started(Exception):
+            """Docling was asked to read the PDF."""
+
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "small.pdf"
+            with fitz.open() as pdf:
+                pdf.new_page()
+                pdf.save(source)
+            name = "pages-0001-0001.json"
+            table_specs.write_json(Path(folder) / name, {})
+            table_specs.write_json(Path(folder) / "read.json", {
+                "source_sha256": table_specs.file_sha256(source), "settings": table_specs.SETTINGS, "pages": 1,
+                "docling": "1", "files": [name]})
+            with patch.object(table_specs, "converter", side_effect=Started), patch.object(table_specs, "version", return_value="1"), \
+                    patch.object(table_specs, "source_pdf", return_value=source), \
+                    patch.object(table_specs, "docling_folder", return_value=Path(folder)):
+                self.assertEqual(table_specs.read_pdf("microsoft")["files"], [name])
+                (Path(folder) / name).unlink()
+                with self.assertRaises(Started):
+                    table_specs.read_pdf("microsoft")
 
     def test_saved_specs_have_unique_names_and_cells_inside_the_table(self):
         for document in ("microsoft", "alphabet", "airbnb"):

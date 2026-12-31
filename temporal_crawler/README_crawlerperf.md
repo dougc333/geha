@@ -165,6 +165,15 @@ reports, 192 of 210 tables come from specs, 4 from `aligned_tables.py`, and 14 g
 To test, run `.venv/bin/python test_table_specs.py`
 from `src`.
 
+## Tests
+
+GitHub runs every `src/test_*.py` on each pull request. They need no Docling, model or API key. To run them all here:
+
+```sh
+cd temporal_crawler
+for test in src/test_*.py; do src/.venv/bin/python -B "$test" || echo "FAILED $test"; done
+```
+
 ## Run locally
 
 Create the local runtime after cloning. Install the Python dependencies into a virtual environment, install the React dependencies, and make the [Temporal CLI](https://docs.temporal.io/cli) available on `PATH`.
