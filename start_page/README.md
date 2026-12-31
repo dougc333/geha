@@ -263,7 +263,7 @@ PATH="/Users/dc/.nvm/versions/node/v22.23.5/bin:$PATH" npm --prefix /Users/dc/ge
 
 ## Stopping a site
 
-Press Ctrl+C in its Terminal window, or run this with the site's port:
+Press Stop on the start page, press Ctrl+C in its Terminal window, or run this with the site's port:
 
 ```bash
 kill $(lsof -ti tcp:PORT -sTCP:LISTEN)

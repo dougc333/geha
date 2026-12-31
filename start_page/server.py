@@ -7,17 +7,20 @@ Then open:
 
 Only this Mac can open it. The sites and their start commands are in sites.json.
 Start runs only those commands, and only when nothing uses the site's port.
-This page never stops a site. Output of started sites goes to logs/.
+Stop ends only a program that uses the site's port and runs from /Users/dc/geha.
+Output of started sites goes to logs/.
 After a change in sites.json: run `python3 /Users/dc/geha/start_page/server.py readme`
 to regenerate README.md, then restart this page.
 """
 import http.client
 import json
 import os
+import signal
 import socket
 import subprocess
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -76,6 +79,51 @@ def start(site):
     return ""
 
 
+def run(*command):
+    return subprocess.run(command, capture_output=True, text=True).stdout
+
+
+def listeners(port):
+    return [int(p) for p in run("lsof", "-nP", "-t", f"-iTCP:{port}", "-sTCP:LISTEN").split()]
+
+
+def ours(pid):
+    """True when the program runs from this repo, so Stop can't end another project's program on the same port."""
+    root = str(HERE.parent)
+    folder = next((x[1:] for x in run("lsof", "-a", "-p", str(pid), "-d", "cwd", "-Fn").splitlines() if x[:1] == "n"), "")
+    if folder == root or folder.startswith(root + "/"):
+        return True
+    # Other projects can borrow this repo's Python, so .venv paths don't count.
+    words = run("ps", "-ww", "-o", "command=", "-p", str(pid)).split()
+    return any(w.startswith(root + "/") and not w.startswith(root + "/.venv/") for w in words)
+
+
+def stop(site):
+    with LOCK:
+        pids = listeners(site["port"])
+        if not pids:
+            return "It is not running."
+        if os.getpid() in pids or not all(ours(p) for p in pids):
+            return f"Port {site['port']} is used by a program from another folder, so it was not stopped."
+        # Ask politely first. A server with an open page can wait forever, so force it after 6 seconds.
+        for sign, seconds in ((signal.SIGTERM, 6), (signal.SIGKILL, 3)):
+            for pid in pids:
+                try:
+                    os.kill(pid, sign)
+                except ProcessLookupError:
+                    pass
+                except PermissionError:
+                    return "This Mac did not allow it to be stopped."
+            end = time.time() + seconds
+            while time.time() < end:
+                time.sleep(0.2)
+                left = listeners(site["port"])
+                if not left:
+                    return ""
+            pids = [p for p in left if ours(p)]
+        return "It did not stop."
+
+
 def readme():
     out = [
         "# GEHA sites",
@@ -110,7 +158,7 @@ def readme():
     out += [
         "## Stopping a site",
         "",
-        "Press Ctrl+C in its Terminal window, or run this with the site's port:",
+        "Press Stop on the start page, press Ctrl+C in its Terminal window, or run this with the site's port:",
         "",
         "```bash",
         "kill $(lsof -ti tcp:PORT -sTCP:LISTEN)",
@@ -154,12 +202,12 @@ class Handler(BaseHTTPRequestHandler):
         }:
             return self.send({"error": "local only"}, code=403)
         site = next(
-            (s for s in SITES if self.path == "/start/" + s["id"] and s.get("button", True)),
+            (s for s in SITES if self.path in ("/start/" + s["id"], "/stop/" + s["id"]) and s.get("button", True)),
             None,
         )
         if not site:
             return self.send({"error": "not found"}, code=404)
-        error = start(site)
+        error = stop(site) if self.path.startswith("/stop/") else start(site)
         self.send({"error": error}, code=409 if error else 200)
 
 
