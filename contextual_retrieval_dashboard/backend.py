@@ -20,12 +20,11 @@ from crawl_dir.src.pipeline.claude_client import CLAUDE_MODEL, claude_credential
 from crawl_dir.src.pipeline.artifact_io import atomic_json
 from crawl_dir.src.pipeline.contextual_retrieval import (
     PROMPT_VERSION,
-    SYSTEM_PROMPT,
-    USER_TEMPLATE,
     contextualize_candidate,
     make_claude_context_generator,
 )
 from crawl_dir.src.process_all import process_all
+from geha_processing.contextual import SYSTEM_PROMPT, USER_TEMPLATE
 from contextual_retrieval_dashboard.visual_context import (
     VISUAL_PROMPT_VERSION,
     VISUAL_SYSTEM_PROMPT,
