@@ -12,7 +12,7 @@ python3 /Users/dc/geha/start_page/server.py
 
 ## Corpus, Ingestion & Review Apps
 
-### Crawl Dir Stats & Pareto Analysis
+### GEHA Corpus(crawl_dir) Analysis & Table Workflow
 
 - Address: http://127.0.0.1:8520
 - Harness: http://127.0.0.1:8520/#harness
@@ -41,7 +41,7 @@ cd /Users/dc/geha/document_ingestion_workflow/scan_app && /Users/dc/geha/.venv/b
 - Folder: document_ingestion_workflow
 
 ```bash
-cd /Users/dc/geha/document_ingestion_workflow && PORT=8510 /Users/dc/geha/.venv/bin/python backend.py
+cd /Users/dc/geha/document_ingestion_workflow && PYTHONPATH=/Users/dc/geha PORT=8510 /Users/dc/geha/.venv/bin/python backend.py
 ```
 
 ### Advanced RAG Control Plane
@@ -51,7 +51,7 @@ cd /Users/dc/geha/document_ingestion_workflow && PORT=8510 /Users/dc/geha/.venv/
 - Folder: advanced_rag/src/aws_data_workflow + advanced_rag/web
 
 ```bash
-cd /Users/dc/geha/advanced_rag && PYTHONPATH=src /Users/dc/geha/.venv/bin/python -m uvicorn aws_data_workflow.server:app --host 127.0.0.1 --port 8000
+cd /Users/dc/geha/advanced_rag && PYTHONPATH=/Users/dc/geha:src /Users/dc/geha/.venv/bin/python -m uvicorn aws_data_workflow.server:app --host 127.0.0.1 --port 8000
 ```
 
 ### Coverage Policy Kit Inspector
@@ -91,7 +91,7 @@ cd /Users/dc/geha/bounding_box/figure_bbox_app && /Users/dc/geha/.venv/bin/pytho
 - Folder: contextual_retrieval_dashboard
 
 ```bash
-cd /Users/dc/geha/contextual_retrieval_dashboard && PORT=8513 /Users/dc/geha/.venv/bin/python backend.py
+cd /Users/dc/geha/contextual_retrieval_dashboard && PYTHONPATH=/Users/dc/geha PORT=8513 /Users/dc/geha/.venv/bin/python backend.py
 ```
 
 ### Temporal Crawler Artifact Review
