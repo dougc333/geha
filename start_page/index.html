@@ -14,6 +14,7 @@ h1{font-size:26px;margin:0}h2{font-size:17px;margin:32px 0 10px}p{margin:0}.mute
 .cmd{display:flex;gap:8px;align-items:flex-start;margin-top:10px}code{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
 button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}button:hover{border-color:var(--link)}button:disabled{opacity:.6;cursor:default}
 button.active{border-color:var(--link);color:var(--link)}
+button.stop{margin-left:12px;padding:3px 12px}
 details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
 </style></head><body>
 <h1>GEHA sites</h1>
@@ -24,10 +25,10 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
 </div>
 <main id="list"></main>
 <h2>Stopping a site</h2>
-<p class="mute">This page doesn't stop sites. If you started one in Terminal, press Ctrl+C there. Otherwise run this with the site's port:</p>
+<p class="mute">Press Stop next to it. Anything it is doing at that moment is cut off. If Stop doesn't work, run this with the site's port:</p>
 <div class="cmd"><code id="stop">kill $(lsof -ti tcp:PORT -sTCP:LISTEN)</code></div>
 <script>
-let sites=[], now={}, busy={}, said={}, filterText='', onlyUp=false;
+let sites=[], now={}, busy={}, said={}, stopping={}, stopSaid={}, filterText='', onlyUp=false;
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 function command(s){
   const copy=el('button',{textContent:'Copy',onclick:async()=>{try{await navigator.clipboard.writeText(s.start);copy.textContent='Copied'}catch{copy.textContent='Select and copy'}setTimeout(()=>copy.textContent='Copy',1500)}});
@@ -40,10 +41,13 @@ function card(s){
   let text='○ Not running',cls='';
   if(st==='up'&&missing.length){text='▲ Running, but without data';cls='warn'}else if(st==='up'){text='● Running';cls='up'}else if(st==='broken'){text='▲ Not answering';cls='warn'}
   const title=el('span',{},el('span',{className:'name',textContent:s.name}),el('span',{className:'port',textContent:':'+s.port}));
-  const c=el('div',{className:'site'},el('div',{className:'top'},title,el('span',{className:'state '+cls,textContent:text})),el('p',{className:'mute',textContent:s.about}));
+  const right=el('span',{className:'state '+cls,textContent:text});
+  if((st==='up'||st==='broken')&&s.button!==false){const b=el('button',{className:'stop',textContent:stopping[s.id]?'Stopping…':'Stop',disabled:!!stopping[s.id],onclick:()=>stop(s)});b.setAttribute('aria-label','Stop '+s.name);right.append(b)}
+  const c=el('div',{className:'site'},el('div',{className:'top'},title,right),el('p',{className:'mute',textContent:s.about}));
   if(s.url&&st==='up'){const l=el('div',{className:'links'});for(const [n,u] of [[s.url.replace('http://',''),s.url],...Object.entries(s.links||{})])l.append(el('a',{href:u,target:'_blank',rel:'noopener',textContent:n}));c.append(l)}
   if(missing.length)c.append(el('p',{className:'note',textContent:'It also needs '+missing.map(m=>`${m.name} (${m.port})`).join(', ')+', which isn\'t running now.'}));
   if(s.note&&st!=='up')c.append(el('p',{className:'note',textContent:s.note}));
+  if(stopSaid[s.id]&&st!=='down')c.append(el('p',{className:'note',role:'alert',textContent:stopSaid[s.id]}));
   if(said[s.id])c.append(el('p',{className:'note',textContent:said[s.id]}));
   if(st==='up'){const d=el('details',{open:!!openIds[s.id],ontoggle:e=>openIds[s.id]=e.target.open},el('summary',{textContent:'Start command'}),command(s));c.append(d)}else c.append(command(s));
   c.append(el('p',{className:'mute',style:'font-size:13px;margin-top:8px',textContent:'Folder: '+s.folder}));return c}
@@ -55,7 +59,7 @@ function matches(s){
   return hay.includes(filterText);
 }
 function draw(force){
-  const key=JSON.stringify([now,busy,said,filterText,onlyUp]);if(key===last&&!force)return;last=key;
+  const key=JSON.stringify([now,busy,said,stopping,stopSaid,filterText,onlyUp]);if(key===last&&!force)return;last=key;
   const list=document.getElementById('list');list.replaceChildren();
   const visible=sites.filter(matches);
   for(const g of [...new Set(visible.map(s=>s.group))]){list.append(el('h2',{textContent:g}));visible.filter(s=>s.group===g).forEach(s=>list.append(card(s)))}
@@ -67,6 +71,9 @@ async function check(){
 async function start(s){delete said[s.id];busy[s.id]=Date.now();draw();
   try{const r=await fetch('/start/'+s.id,{method:'POST'});if(!r.ok){said[s.id]=(await r.json()).error;delete busy[s.id]}}catch{said[s.id]='The start page\'s server did not answer.';delete busy[s.id]}
   draw();setTimeout(check,1500)}
+async function stop(s){delete stopSaid[s.id];stopping[s.id]=true;draw();
+  try{const r=await fetch('/stop/'+s.id,{method:'POST'});if(!r.ok)stopSaid[s.id]=(await r.json()).error}catch{stopSaid[s.id]='The start page\'s server did not answer.'}
+  await check();delete stopping[s.id];draw()}
 document.getElementById('q').addEventListener('input',e=>{filterText=e.target.value.trim().toLowerCase();draw(true)});
 document.getElementById('onlyUp').addEventListener('click',e=>{onlyUp=!onlyUp;e.target.classList.toggle('active',onlyUp);draw(true)});
 (async()=>{sites=await (await fetch('/sites')).json();await check();setInterval(check,5000)})();
